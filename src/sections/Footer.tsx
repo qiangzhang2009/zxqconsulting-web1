@@ -150,16 +150,23 @@ const Footer = () => {
         <div className="grid gap-10 md:grid-cols-4">
           {/* 品牌栏 */}
           <div>
-            <Link to="/" className="group flex items-center gap-3 mb-5">
+            <Link to="/" className="group flex items-start gap-3 mb-5">
               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C2473B]/25 bg-[#C2473B] text-white">
                 <Heart className="h-[18px] w-[18px] fill-white" />
                 <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#D9A66B]" />
               </div>
-              <div>
-                <div className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#C2473B]/60">
+              <div className="min-w-0">
+                {/* 品牌行 — 两家主体公司并列 */}
+                <div
+                  className="text-[11px] font-bold leading-[1.6] tracking-tight text-[#C2473B]"
+                  style={{ fontFamily: 'var(--font-serif)' }}
+                >
+                  {t('footer2_text.brandLegalNames', '上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司')}
+                </div>
+                <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.28em] text-[#C2473B]/60">
                   {t('footer2_text.brandName')}
                 </div>
-                <div className="text-sm font-semibold tracking-tight text-[#2A1F18]" style={{ fontFamily: 'var(--font-serif)' }}>
+                <div className="mt-0.5 text-sm font-semibold tracking-tight text-[#2A1F18]" style={{ fontFamily: 'var(--font-serif)' }}>
                   {t('footer2_text.brandTagline')}
                 </div>
               </div>
