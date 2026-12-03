@@ -58,11 +58,11 @@ const AGENT_BADGE_KEY: Record<string, string> = {
   finance: 'reviews2.agentFinance',
   logistics: 'reviews2.agentLogistics',
 };
-const AGENT_INFO: Record<string, { emoji: string; badge: string; color: string }> = {
-  consultant: { emoji: '💼', badge: '商务顾问', color: '#3b82f6' },
-  legal:      { emoji: '⚖️', badge: '法律顾问', color: '#10b981' },
-  finance:    { emoji: '💰', badge: '财税顾问', color: '#f59e0b' },
-  logistics:  { emoji: '🚢', badge: '物流顾问', color: '#06b6d4' },
+const AGENT_INFO: Record<string, { emoji: string; color: string }> = {
+  consultant: { emoji: '💼', color: '#3b82f6' },
+  legal:      { emoji: '⚖️', color: '#10b981' },
+  finance:    { emoji: '💰', color: '#f59e0b' },
+  logistics:  { emoji: '🚢', color: '#06b6d4' },
 };
 
 // ─── Time formatting ────────────────────────────────────────────────────────────
@@ -80,15 +80,23 @@ const localeTag = () => LOCALE_TAG[i18n.language] ?? LOCALE_TAG[i18n.language?.s
 function fmtRelative(isoOrTs: string | number): string {
   let ms: number;
   if (typeof isoOrTs === 'string') ms = new Date(isoOrTs).getTime();
-  else ms = isoOrTs;
-  const diff = Date.now() - ms;
-  const abs = Math.abs(diff);
+  else ms = Number(isoOrTs);
+  if (!Number.isFinite(ms)) return '';
+
   const rtf = new Intl.RelativeTimeFormat(localeTag(), { numeric: 'auto' });
   const MIN = 60_000, HOUR = 3_600_000, DAY = 86_400_000;
+
+  // format(value, unit) 的 value 是相对偏移量: 负数=过去, 正数=未来。
+  // 因此必须用 ms - Date.now(); 用反的会把过去的时间显示成 "in 4 hours"/"明天"。
+  const raw = ms - Date.now();
+  // 未来时间(时钟漂移 / 脏数据)不显示为 "in X hours", 统一夹到"刚刚"。
+  const offset = raw > 0 ? Math.min(raw, MIN) : raw;
+  const abs = Math.abs(offset);
+
   if (abs < MIN) return rtf.format(0, 'second');
-  if (abs < HOUR) return rtf.format(Math.round(diff / MIN), 'minute');
-  if (abs < DAY) return rtf.format(Math.round(diff / HOUR), 'hour');
-  if (abs < 30 * DAY) return rtf.format(Math.round(diff / DAY), 'day');
+  if (abs < HOUR) return rtf.format(Math.round(offset / MIN), 'minute');
+  if (abs < DAY) return rtf.format(Math.round(offset / HOUR), 'hour');
+  if (abs < 30 * DAY) return rtf.format(Math.round(offset / DAY), 'day');
   return new Date(ms).toLocaleDateString(localeTag(), { month: 'short', day: 'numeric' });
 }
 
@@ -182,77 +190,95 @@ export default function ReviewComments() {
   const [guestName, setGuestName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitMsg, setSubmitMsg] = useState('');
+  const [submitError, setSubmitError] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
+  // 发布后轮询 AI 回复的定时器; 卸载时统一清理, 避免对已卸载组件 setState
+  const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
 
   const loadComments = useCallback(async () => {
-    console.log('[ReviewComments] loadComments called, sort:', sort, 'page:', page, 'pageSize:', pageSize);
     try {
-      const r = await fetch(`https://www.zxqconsulting.com/api/comments?sort=${sort}&page=${page}&limit=${pageSize}`);
+      const r = await fetch(`/api/comments?sort=${sort}&page=${page}&limit=${pageSize}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const data = await r.json();
-      console.log('[ReviewComments] API response:', { total: data.total, count: Array.isArray(data) ? data.length : data.comments?.length });
       const list = Array.isArray(data) ? data : (data.comments || []);
-      console.log('[ReviewComments] Setting comments:', list.length);
       setComments(list);
       setTotal(data.total || 0);
       setTotalPages(data.totalPages || 0);
     } catch (e) {
-      console.error('[ReviewComments] Error:', e);
+      console.error('[ReviewComments] load failed:', e);
     }
   }, [sort, page, pageSize]);
 
   useEffect(() => {
-    console.log('[ReviewComments] useEffect triggered');
-    loadComments().then(() => {
-      console.log('[ReviewComments] loadComments completed');
-      setLoading(false);
-      console.log('[ReviewComments] loading set to false');
-    });
+    loadComments().finally(() => setLoading(false));
   }, [loadComments]);
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+    };
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!content.trim()) return;
     setSubmitting(true);
     setSubmitMsg('');
+    setSubmitError(false);
     try {
       // Direct call to the API worker
-      const r = await fetch('https://www.zxqconsulting.com/api/comments', {
+      const r = await fetch('/api/comments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: content.trim(), user_name: guestName.trim() || '游客' }),
+        body: JSON.stringify({ content: content.trim(), user_name: guestName.trim() || t('reviews2.guest', 'Guest') }),
       });
       if (r.ok) {
         setContent('');
-        setSubmitMsg('发布成功！AI 顾问正在准备专业回复…');
+        setSubmitMsg(t('reviews2.submitSuccess', 'Posted! The AI advisor is preparing a reply…'));
         setPage(1);
         await loadComments();
+        // 轮询等待 AI 回复生成; 组件卸载时必须清理, 否则会对已卸载组件 setState
         let pollCount = 0;
         const pollTimer = setInterval(async () => {
           pollCount++;
           await loadComments();
           if (pollCount >= 6) clearInterval(pollTimer);
         }, 1500);
-        setTimeout(() => { clearInterval(pollTimer); setSubmitMsg(''); }, 12000);
+        timersRef.current.push(pollTimer);
+        const clearTimer = setTimeout(() => {
+          clearInterval(pollTimer);
+          setSubmitMsg('');
+        }, 12000);
+        timersRef.current.push(clearTimer);
       } else {
         const d = await r.json();
-        setSubmitMsg(`发布失败: ${d.error || '未知错误'}`);
+        setSubmitError(true);
+        setSubmitMsg(t('reviews2.submitFailed', 'Post failed: {{error}}', { error: d.error || t('reviews2.unknownError', 'Unknown error') }));
       }
-    } catch { setSubmitMsg('网络错误，请重试'); }
-    finally { setSubmitting(false); }
+    } catch {
+      setSubmitError(true);
+      setSubmitMsg(t('reviews2.networkError', 'Network error, please retry'));
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   async function handleLike(comment: Comment) {
     try {
-      const r = await fetch(`https://www.zxqconsulting.com/api/comments/${comment.id}/like`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+      const r = await fetch(`/api/comments/${comment.id}/like`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
       if (r.ok) {
         const d = await r.json();
         setComments(prev => prev.map(c => c.id === comment.id ? { ...c, likes: d.likes } : c));
       }
-    } catch {}
+    } catch (e) {
+      console.error('[ReviewComments] like failed:', e);
+    }
   }
 
   function parseReplies(comment: Comment): Reply[] {
@@ -292,7 +318,7 @@ export default function ReviewComments() {
           borderRadius: 16, padding: 28, marginBottom: 40, boxShadow: '0 4px 16px rgba(47, 93, 87, 0.06)',
         }}>
           <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-            <Avatar name={guestName || '游客'} />
+            <Avatar name={guestName || t('reviews2.guest', 'Guest')} />
             <div style={{ flex: 1 }}>
               <div style={{ display: 'flex', gap: 10, marginBottom: 12 }}>
                 <input
@@ -331,7 +357,7 @@ export default function ReviewComments() {
                 </button>
               </div>
               {submitMsg && (
-                <div style={{ marginTop: 10, fontSize: '0.85rem', color: submitMsg.includes('失败') || submitMsg.includes('错误') ? '#f87171' : '#10b981' }}>
+                <div style={{ marginTop: 10, fontSize: '0.85rem', color: submitError ? '#C2473B' : '#2F5D57' }}>
                   {submitMsg}
                 </div>
               )}
@@ -375,6 +401,7 @@ export default function ReviewComments() {
               const replies = parseReplies(comment);
               const flag = GEO_FLAG[comment.geo_country] || '';
               const countryName = geoName(comment.geo_country, i18n.language);
+              // location 里已经含 flag, 不要再单独渲染一次, 否则会出现 "🇲🇾 🇲🇾 Malaysia"
               const location = [flag, countryName, comment.geo_region, comment.geo_city].filter(Boolean).join(' ');
 
               return (
@@ -386,7 +413,7 @@ export default function ReviewComments() {
                       {/* Header: name + location + time */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
                         <span style={{ fontWeight: 600, color: '#1B2520', fontSize: '0.88rem' }}>
-                          {comment.user_name || '游客'}
+                          {comment.user_name || t('reviews2.guest', 'Guest')}
                         </span>
                         {location && (
                           <span style={{
@@ -396,7 +423,7 @@ export default function ReviewComments() {
                             border: '1px solid rgba(47, 93, 87, 0.12)',
                             borderRadius: 999, padding: '2px 8px',
                           }}>
-                            {flag} {location}
+                            {location}
                           </span>
                         )}
                         <TimeBadge time={comment.timestamp} />
@@ -438,7 +465,7 @@ export default function ReviewComments() {
                                 paddingLeft: 14,
                                 borderLeft: `2px solid ${agentInfo?.color || 'rgba(16,185,129,0.3)'}`,
                               }}>
-                                <div style={{ marginLeft: 38, marginTop: 10 }}>
+                                <div style={{ marginLeft: 38, marginTop: 10, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                                   <span style={{ fontWeight: 700, fontSize: '0.82rem', color: agentInfo ? agentInfo.color : '#2F5D57' }}>
                                     {reply.user_name}
                                   </span>
@@ -454,6 +481,7 @@ export default function ReviewComments() {
                                       {agentInfo.emoji} {t(AGENT_BADGE_KEY[reply.agent_id!] || 'reviews2.agentConsultant')}
                                     </span>
                                   )}
+                                  {reply.timestamp ? <TimeBadge time={reply.timestamp} /> : null}
                                 </div>
                                 <div style={{
                                   marginLeft: 38,
@@ -486,36 +514,36 @@ export default function ReviewComments() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 32, flexWrap: 'wrap', gap: 12 }}>
             {/* Page size selector */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: '0.78rem', color: '#4a6080' }}>每页</span>
+              <span style={{ fontSize: '0.78rem', color: '#5b6661' }}>{t('reviews2.perPage', 'Per page')}</span>
               <select
                 value={pageSize}
                 onChange={e => { setPageSize(Number(e.target.value)); setPage(1); }}
-                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
-                  borderRadius: 8, padding: '5px 10px', color: '#c0d0e0', fontSize: '0.82rem',
+                style={{ background: '#FFFFFF', border: '1px solid rgba(47, 93, 87, 0.18)',
+                  borderRadius: 8, padding: '5px 10px', color: '#1B2520', fontSize: '0.82rem',
                   outline: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
               >
-                <option value={10}>10 条</option>
-                <option value={20}>20 条</option>
-                <option value={50}>50 条</option>
+                <option value={10}>{t('reviews2.perPageCount', '{{count}} per page', { count: 10 })}</option>
+                <option value={20}>{t('reviews2.perPageCount', '{{count}} per page', { count: 20 })}</option>
+                <option value={50}>{t('reviews2.perPageCount', '{{count}} per page', { count: 50 })}</option>
               </select>
             </div>
 
             {/* Page info + nav */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: '0.8rem', color: '#4a6080' }}>
-                第 <span style={{ color: '#10b981', fontWeight: 600 }}>{page}</span> / {totalPages} 页
+              <span style={{ fontSize: '0.8rem', color: '#5b6661' }}>
+                {t('reviews2.pageInfo', 'Page {{page}} / {{total}}', { page, total: totalPages })}
               </span>
               <div style={{ display: 'flex', gap: 4 }}>
                 <button
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page <= 1}
                   style={{ padding: '5px 12px', borderRadius: 8, border: 'none',
-                    background: page <= 1 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.06)',
-                    color: page <= 1 ? '#2a3a50' : '#8899aa',
+                    background: page <= 1 ? 'rgba(47, 93, 87, 0.05)' : 'rgba(47, 93, 87, 0.10)',
+                    color: page <= 1 ? '#a8b3ad' : '#2F5D57',
                     fontSize: '0.82rem', cursor: page <= 1 ? 'not-allowed' : 'pointer',
                     transition: 'all 0.15s', fontFamily: 'inherit' }}
                 >
-                  ‹ 上一页
+                  ‹ {t('reviews2.prevPage', 'Prev')}
                 </button>
                 {/* Page number dots */}
                 {Array.from({ length: Math.min(7, totalPages) }, (_, i) => {
@@ -536,8 +564,8 @@ export default function ReviewComments() {
                       key={p}
                       onClick={() => setPage(p)}
                       style={{ padding: '5px 10px', borderRadius: 8, border: 'none',
-                        background: page === p ? '#10b981' : 'rgba(255,255,255,0.06)',
-                        color: page === p ? 'white' : '#8899aa',
+                        background: page === p ? '#2F5D57' : 'rgba(47, 93, 87, 0.10)',
+                        color: page === p ? 'white' : '#2F5D57',
                         fontSize: '0.82rem', fontWeight: page === p ? 600 : 400,
                         cursor: 'pointer', transition: 'all 0.15s', fontFamily: 'inherit',
                         minWidth: 34 }}
@@ -550,12 +578,12 @@ export default function ReviewComments() {
                   onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                   disabled={page >= totalPages}
                   style={{ padding: '5px 12px', borderRadius: 8, border: 'none',
-                    background: page >= totalPages ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.06)',
-                    color: page >= totalPages ? '#2a3a50' : '#8899aa',
+                    background: page >= totalPages ? 'rgba(47, 93, 87, 0.05)' : 'rgba(47, 93, 87, 0.10)',
+                    color: page >= totalPages ? '#a8b3ad' : '#2F5D57',
                     fontSize: '0.82rem', cursor: page >= totalPages ? 'not-allowed' : 'pointer',
                     transition: 'all 0.15s', fontFamily: 'inherit' }}
                 >
-                  下一页 ›
+                  {t('reviews2.nextPage', 'Next')} ›
                 </button>
               </div>
             </div>

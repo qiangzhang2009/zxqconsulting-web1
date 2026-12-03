@@ -1215,7 +1215,17 @@
     "agentFinance": "Tư vấn tài chính",
     "agentLogistics": "Tư vấn hậu cần",
     "replyCount": "{{count}} trả lời",
-    "like": "Thích"
+    "like": "Thích",
+    "perPage": "Mỗi trang",
+    "perPageCount": "{{count}} mỗi trang",
+    "pageInfo": "Trang {{page}} / {{total}}",
+    "prevPage": "Trước",
+    "nextPage": "Sau",
+    "guest": "Khách",
+    "submitSuccess": "Đã đăng! Cố vấn AI đang chuẩn bị trả lời…",
+    "submitFailed": "Đăng thất bại: {{error}}",
+    "unknownError": "Lỗi không xác định",
+    "networkError": "Lỗi mạng, vui lòng thử lại"
   },
   "research": {
     "hubTitle": "Dữ liệu Nói · Thư viện Nghiên cứu",

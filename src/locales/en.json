@@ -1215,7 +1215,17 @@
     "agentFinance": "Finance Advisor",
     "agentLogistics": "Logistics Advisor",
     "replyCount": "{{count}} replies",
-    "like": "Like"
+    "like": "Like",
+    "perPage": "Per page",
+    "perPageCount": "{{count}} per page",
+    "pageInfo": "Page {{page}} / {{total}}",
+    "prevPage": "Prev",
+    "nextPage": "Next",
+    "guest": "Guest",
+    "submitSuccess": "Posted! The AI advisor is preparing a reply…",
+    "submitFailed": "Post failed: {{error}}",
+    "unknownError": "Unknown error",
+    "networkError": "Network error, please retry"
   },
   "research": {
     "hubTitle": "Data Speaks · Research Library",

@@ -1215,7 +1215,17 @@
     "agentFinance": "Assessor financeiro",
     "agentLogistics": "Assessor logístico",
     "replyCount": "{{count}} respostas",
-    "like": "Gosto"
+    "like": "Gosto",
+    "perPage": "Por página",
+    "perPageCount": "{{count}} por página",
+    "pageInfo": "Página {{page}} / {{total}}",
+    "prevPage": "Anterior",
+    "nextPage": "Próxima",
+    "guest": "Convidado",
+    "submitSuccess": "Publicado! O consultor de IA está preparando uma resposta…",
+    "submitFailed": "Falha ao publicar: {{error}}",
+    "unknownError": "Erro desconhecido",
+    "networkError": "Erro de rede, tente novamente"
   },
   "research": {
     "hubTitle": "Dados Falam · Biblioteca de Pesquisa",

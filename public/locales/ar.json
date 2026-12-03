@@ -1215,7 +1215,17 @@
     "agentFinance": "مستشار مالي",
     "agentLogistics": "مستشار لوجستي",
     "replyCount": "{{count}} ردود",
-    "like": "إعجاب"
+    "like": "إعجاب",
+    "perPage": "لكل صفحة",
+    "perPageCount": "{{count}} لكل صفحة",
+    "pageInfo": "صفحة {{page}} / {{total}}",
+    "prevPage": "السابق",
+    "nextPage": "التالي",
+    "guest": "زائر",
+    "submitSuccess": "تم النشر! المستشار الذكي يستعد للرد…",
+    "submitFailed": "فشل النشر: {{error}}",
+    "unknownError": "خطأ غير معروف",
+    "networkError": "خطأ في الشبكة، يرجى المحاولة مرة أخرى"
   },
   "research": {
     "hubTitle": "الأرقام تتحدث · مكتبة التقارير",

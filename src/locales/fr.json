@@ -1215,7 +1215,17 @@
     "agentFinance": "Conseiller financier",
     "agentLogistics": "Conseiller logistique",
     "replyCount": "{{count}} réponses",
-    "like": "J'aime"
+    "like": "J'aime",
+    "perPage": "Par page",
+    "perPageCount": "{{count}} par page",
+    "pageInfo": "Page {{page}} / {{total}}",
+    "prevPage": "Préc.",
+    "nextPage": "Suiv.",
+    "guest": "Invité",
+    "submitSuccess": "Publié ! Le conseiller IA prépare une réponse…",
+    "submitFailed": "Échec de la publication : {{error}}",
+    "unknownError": "Erreur inconnue",
+    "networkError": "Erreur réseau, veuillez réessayer"
   },
   "research": {
     "hubTitle": "Les données parlent · Bibliothèque de rapports",

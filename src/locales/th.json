@@ -1215,7 +1215,17 @@
     "agentFinance": "ที่ปรึกษาการเงิน",
     "agentLogistics": "ที่ปรึกษาโลจิสติกส์",
     "replyCount": "{{count}} ความคิดเห็นตอบกลับ",
-    "like": "ถูกใจ"
+    "like": "ถูกใจ",
+    "perPage": "ต่อหน้า",
+    "perPageCount": "{{count}} ต่อหน้า",
+    "pageInfo": "หน้า {{page}} / {{total}}",
+    "prevPage": "ก่อนหน้า",
+    "nextPage": "ถัดไป",
+    "guest": "ผู้เยี่ยมชม",
+    "submitSuccess": "โพสต์แล้ว! ที่ปรึกษา AI กำลังจัดเตรียมคำตอบ…",
+    "submitFailed": "โพสต์ไม่สำเร็จ: {{error}}",
+    "unknownError": "ข้อผิดพลาดที่ไม่รู้จัก",
+    "networkError": "ข้อผิดพลาดเครือข่าย กรุณาลองใหม่"
   },
   "research": {
     "hubTitle": "ข้อมูลพูดได้ · ห้องสมุดรายงาน",

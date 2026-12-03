@@ -1215,7 +1215,17 @@
     "agentFinance": "Asesor financiero",
     "agentLogistics": "Asesor logístico",
     "replyCount": "{{count}} respuestas",
-    "like": "Me gusta"
+    "like": "Me gusta",
+    "perPage": "Por página",
+    "perPageCount": "{{count}} por página",
+    "pageInfo": "Página {{page}} / {{total}}",
+    "prevPage": "Anterior",
+    "nextPage": "Siguiente",
+    "guest": "Invitado",
+    "submitSuccess": "¡Publicado! El asesor de IA está preparando una respuesta…",
+    "submitFailed": "Error al publicar: {{error}}",
+    "unknownError": "Error desconocido",
+    "networkError": "Error de red, inténtalo de nuevo"
   },
   "research": {
     "hubTitle": "Los datos hablan · Biblioteca de informes",

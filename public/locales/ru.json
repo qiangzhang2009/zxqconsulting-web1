@@ -1215,7 +1215,17 @@
     "agentFinance": "Финансовый консультант",
     "agentLogistics": "Логистический консультант",
     "replyCount": "Ответов: {{count}}",
-    "like": "Нравится"
+    "like": "Нравится",
+    "perPage": "На странице",
+    "perPageCount": "{{count}} на странице",
+    "pageInfo": "Страница {{page}} / {{total}}",
+    "prevPage": "Назад",
+    "nextPage": "Вперёд",
+    "guest": "Гость",
+    "submitSuccess": "Опубликовано! ИИ-консультант готовит ответ…",
+    "submitFailed": "Не удалось опубликовать: {{error}}",
+    "unknownError": "Неизвестная ошибка",
+    "networkError": "Ошибка сети, попробуйте ещё раз"
   },
   "research": {
     "hubTitle": "Данные говорят · Библиотека отчётов",

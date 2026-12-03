@@ -57,6 +57,17 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    // 本地开发时 /api/* 在 vite 没有对应 worker, 直接请求会 404。
+    // 代理到线上站点, 让本地开发与生产行为一致。
+    proxy: {
+      "/api": {
+        target: "https://www.zxqconsulting.com",
+        changeOrigin: true,
+        secure: true,
+      },
+    },
+  },
   build: {
     rollupOptions: {
       output: {

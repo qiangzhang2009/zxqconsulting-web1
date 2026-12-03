@@ -1215,7 +1215,17 @@
     "agentFinance": "Penasihat Keuangan",
     "agentLogistics": "Penasihat Logistik",
     "replyCount": "{{count}} balasan",
-    "like": "Suka"
+    "like": "Suka",
+    "perPage": "Per halaman",
+    "perPageCount": "{{count}} per halaman",
+    "pageInfo": "Halaman {{page}} / {{total}}",
+    "prevPage": "Sebelumnya",
+    "nextPage": "Berikutnya",
+    "guest": "Tamu",
+    "submitSuccess": "Berhasil diposting! penasihat AI sedang menyiapkan balasan…",
+    "submitFailed": "Gagal memposting: {{error}}",
+    "unknownError": "Kesalahan tidak dikenal",
+    "networkError": "Kesalahan jaringan, silakan coba lagi"
   },
   "research": {
     "hubTitle": "Data Berbicara · Pustaka Riset",

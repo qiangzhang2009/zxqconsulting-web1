@@ -1215,7 +1215,17 @@
     "agentFinance": "Finanzberater",
     "agentLogistics": "Logistikberater",
     "replyCount": "{{count}} Antworten",
-    "like": "Gefällt mir"
+    "like": "Gefällt mir",
+    "perPage": "Pro Seite",
+    "perPageCount": "{{count}} pro Seite",
+    "pageInfo": "Seite {{page}} / {{total}}",
+    "prevPage": "Zurück",
+    "nextPage": "Weiter",
+    "guest": "Gast",
+    "submitSuccess": "Veröffentlicht! Der KI-Berater bereitet eine Antwort vor…",
+    "submitFailed": "Veröffentlichung fehlgeschlagen: {{error}}",
+    "unknownError": "Unbekannter Fehler",
+    "networkError": "Netzwerkfehler, bitte erneut versuchen"
   },
   "research": {
     "hubTitle": "Daten sprechen · Research-Bibliothek",

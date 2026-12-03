@@ -1215,7 +1215,17 @@
     "agentFinance": "Consulente finanziario",
     "agentLogistics": "Consulente logistica",
     "replyCount": "{{count}} risposte",
-    "like": "Mi piace"
+    "like": "Mi piace",
+    "perPage": "Per pagina",
+    "perPageCount": "{{count}} per pagina",
+    "pageInfo": "Pagina {{page}} / {{total}}",
+    "prevPage": "Prec.",
+    "nextPage": "Pross.",
+    "guest": "Ospite",
+    "submitSuccess": "Pubblicato! Il consulente IA sta preparando una risposta…",
+    "submitFailed": "Pubblicazione non riuscita: {{error}}",
+    "unknownError": "Errore sconosciuto",
+    "networkError": "Errore di rete, riprova"
   },
   "research": {
     "hubTitle": "I dati parlano · Biblioteca di ricerca",

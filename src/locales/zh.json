@@ -1215,7 +1215,17 @@
     "agentFinance": "财税顾问",
     "agentLogistics": "物流顾问",
     "replyCount": "{{count}} 条回复",
-    "like": "赞"
+    "like": "赞",
+    "perPage": "每页",
+    "perPageCount": "{{count}} 条",
+    "pageInfo": "第 {{page}} / {{total}} 页",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "guest": "游客",
+    "submitSuccess": "发布成功！AI 顾问正在准备专业回复…",
+    "submitFailed": "发布失败：{{error}}",
+    "unknownError": "未知错误",
+    "networkError": "网络错误，请重试"
   },
   "research": {
     "hubTitle": "数据会说话 · 报告库",
