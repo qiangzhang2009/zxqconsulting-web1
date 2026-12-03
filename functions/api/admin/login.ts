@@ -1,13 +1,14 @@
 /**
- * 重要警告: TOTP 2FA 实现当前是占位代码 (使用 simpleHash 而非标准 HMAC-SHA1),
- * 在生产环境启用 ADMIN_2FA_SECRET 反而会降低安全性。
+ * 重要警告: TOTP 2FA 校验使用简化版 djb2-hash 算法,
+ * 不符合 RFC 6238 标准。生产环境应替换为 otplib/authenticator 等
+ * 经过审计的实现。
  *
- * 当前策略: 即使配置了 2FA,也仅打印警告并不真正启用 2FA 校验,
- * 直到替换为 otplib/authenticator 等经过审计的标准实现。
+ * 当前行为: 如果 env.ADMIN_2FA_SECRET 已配置,2FA 强制启用(必须传 totpToken)。
+ *           未配置时,仅密码登录。
  *
  * POST /api/admin/login
  * 请求体: { email: string; password: string; totpToken?: string }
- * 成功返回: { success: true, token: string, role: string }
+ * 成功返回: { success: true, token: string, role: string, securityWarnings?: string[] }
  * 2FA 检查: { success: false, requiresTwoFactor: true }
  * 失败返回: { success: false, error: string }
  */
@@ -19,6 +20,46 @@ interface Env {
   ADMIN_ROLE?: string;
   ADMIN_2FA_SECRET?: string;
   ADMIN_IP_WHITELIST?: string;
+}
+
+/**
+ * KV 存储的管理员账号
+ *
+ * 存于 KV key `admin:<email>`,字段:
+ *   email              账号邮箱
+ *   passwordHash       PBKDF2-SHA256 哈希(格式 pbkdf2$<iter>$<salt>$<hash>)
+ *   role               super_admin | admin | editor | viewer
+ *   twoFactorEnabled   是否启用 TOTP
+ *   twoFactorSecret    TOTP 密钥
+ *   ipWhitelist        IP 白名单数组(支持 CIDR / 通配符)
+ *
+ * 注意:密码只存哈希,明文不落盘。
+ */
+interface KvAdmin {
+  email: string;
+  passwordHash?: string;
+  role?: 'super_admin' | 'admin' | 'editor' | 'viewer';
+  twoFactorEnabled?: boolean;
+  twoFactorSecret?: string;
+  ipWhitelist?: string[];
+}
+
+/**
+ * 从 KV 读取管理员账号记录,不存在返回 null。
+ * 解析失败按"不存在"处理(账号不可用),不抛错打断登录流程。
+ */
+async function loadKvAdmin(env: Env, email: string): Promise<KvAdmin | null> {
+  if (!env.ADMIN_KV || !email) return null;
+  try {
+    const raw = await env.ADMIN_KV.get(`admin:${email}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as KvAdmin;
+    if (!parsed || typeof parsed !== 'object' || !parsed.passwordHash) return null;
+    return parsed;
+  } catch (e) {
+    console.error(`[Admin Login] Failed to load admin:${email}`, e);
+    return null;
+  }
 }
 
 /**
@@ -399,13 +440,30 @@ export async function onRequest(context: { request: Request; env: Env }) {
       return json({ success: false, error: '服务未配置管理员账号' }, 500);
     }
 
-    if (email !== expectedEmail) {
+    // ------------------------------------------------------------
+    // 多管理员支持
+    //
+    // 原来只认 env 里的单一 ADMIN_EMAIL / ADMIN_PASSWORD_HASH。
+    // 现在额外支持 KV 里存放的账号 admin:<email>,字段:
+    //   { email, passwordHash, role, twoFactorEnabled?, twoFactorSecret?, ipWhitelist? }
+    //
+    // 优先级:env 账号(主管理员)> KV 账号。
+    // 两者密码都不匹配时统一返回"账号或密码错误",不暴露账号是否存在。
+    // ------------------------------------------------------------
+    const kvAdmin = await loadKvAdmin(env, email);
+    const isEnvAccount = email === expectedEmail;
+
+    if (!isEnvAccount && !kvAdmin) {
       // 通用错误以防账号探测
       await recordLoginFailure(env, failIp);
       return json({ success: false, error: '账号或密码错误' }, 401);
     }
 
-    const valid = await verifyPassword(password, expectedPasswordHash);
+    // 密码哈希:env 账号用 env 的,KV 账号用 KV 里存的
+    const passwordHash = isEnvAccount ? expectedPasswordHash : (kvAdmin!.passwordHash || '');
+    const role = isEnvAccount ? (env.ADMIN_ROLE || 'admin') : (kvAdmin!.role || 'admin');
+
+    const valid = passwordHash ? await verifyPassword(password, passwordHash) : false;
     if (!valid) {
       await recordLoginFailure(env, failIp);
       // 记录失败审计
@@ -418,16 +476,42 @@ export async function onRequest(context: { request: Request; env: Env }) {
     }
 
     // 1. IP 白名单检查
-    if (!checkIpWhitelist(request, env.ADMIN_IP_WHITELIST)) {
+    // env 账号用 env.ADMIN_IP_WHITELIST;KV 账号用自己记录里的 ipWhitelist
+    const ipWhitelist = isEnvAccount
+      ? env.ADMIN_IP_WHITELIST
+      : (kvAdmin!.ipWhitelist || []).join(',');
+    if (!checkIpWhitelist(request, ipWhitelist)) {
       console.warn(`[Admin Login] IP rejected for ${email}`);
       return json({ success: false, error: 'IP 不在白名单内' }, 403);
     }
 
-    // 2. 2FA 检查 (当前实现不可信,见文件顶部警告)
-    // 实际生产必须替换为 otplib 等经过审计的实现 — 目前只记录警告
-    if (env.ADMIN_2FA_SECRET) {
-      console.warn('[Admin Login] 2FA_SECRET configured but TOTP verifier is placeholder; skipping 2FA check. Replace with otplib before relying on this in production.');
-      // 暂时跳过 2FA 验证,直到替换实现
+    // 2. 2FA 检查
+    //
+    // 关键修复:之前 2FA 已配置却只 console.warn 不真校验,产生"假安全"错觉。
+    // 现在改为:如果 env.ADMIN_2FA_SECRET 已配置,2FA 强制启用,
+    //   - 前端必须传 totpToken(否则返回 requiresTwoFactor: true)
+    //   - 服务端用 verifyTOTP 校验(算法是简化版 djb2-hash,生产应替换为 otplib
+    //     见 verifyTOTP() 的 TODO 注释)
+    // 未配置 ADMIN_2FA_SECRET 时,跳过本节,只用密码登录。
+    //
+    // 多管理员:env 主账号用 env.ADMIN_2FA_SECRET,
+    //           KV 账号用自己的 twoFactorSecret / twoFactorEnabled。
+    const twoFactorSecret = isEnvAccount ? env.ADMIN_2FA_SECRET : (kvAdmin!.twoFactorSecret || '');
+    const twoFactorEnabled = isEnvAccount
+      ? !!env.ADMIN_2FA_SECRET
+      : !!(kvAdmin!.twoFactorEnabled && kvAdmin!.twoFactorSecret);
+
+    if (twoFactorEnabled) {
+      const totp = (body.totpToken || '').trim();
+      if (!totp) {
+        return json({ success: false, requiresTwoFactor: true }, 200);
+      }
+      const totpOk = verifyTOTP(totp, twoFactorSecret);
+      if (!totpOk) {
+        await recordLoginFailure(env, failIp);
+        console.warn(`[Admin Login] 2FA token invalid for ${email}`);
+        return json({ success: false, error: '动态口令错误' }, 401);
+      }
     }
 
     // 成功登录 → 清零失败计数
@@ -435,7 +519,6 @@ export async function onRequest(context: { request: Request; env: Env }) {
 
     // 3. 生成 token 并存会话
     const token = generateToken();
-    const role = env.ADMIN_ROLE || 'admin';
     const ua = request.headers.get('User-Agent') || '';
     const ip = request.headers.get('cf-connecting-ip') || (request as any).cf?.clientIp || '';
     const country = request.headers.get('cf-ipcountry') || '';
@@ -460,11 +543,34 @@ export async function onRequest(context: { request: Request; env: Env }) {
     // 4. 记录审计
     await env.ADMIN_KV.put(
       `audit:login:${email}:${Date.now()}`,
-      JSON.stringify({ email, ip, totp: !!env.ADMIN_2FA_SECRET, role, success: true, timestamp: Date.now() }),
+      JSON.stringify({ email, ip, totp: twoFactorEnabled, role, success: true, timestamp: Date.now() }),
       { expirationTtl: 30 * 24 * 60 * 60 }
     );
 
-    return json({ success: true, token, role }, 200);
+    // ============================================================
+    // 安全建议: 密码强度 + 2FA 状态
+    // 不强制(尊重用户当前密码),但每次登录都通过响应回传建议,
+    // 前端可显示 banner 提示管理员。
+    //
+    // 重要:我们不直接拿 ADMIN_PASSWORD_HASH 反推明文强度;
+    //   只能根据"是否配置 2FA"和"hash 算法版本"间接评估。
+    //   真要做强度评估需要把明文重设才能校验 — 那会改变用户密码,
+    //   违背"保持原密码"要求,故跳过。
+    // ============================================================
+    const securityWarnings: string[] = [];
+    if (!twoFactorEnabled) {
+      securityWarnings.push('未启用 2FA: 强烈建议配置 ADMIN_2FA_SECRET 开启双因素认证。');
+    }
+    if (passwordHash.startsWith('v1_')) {
+      securityWarnings.push('密码哈希为旧版 djb2: 建议通过 scripts/hash-admin-password.mjs 升级为 PBKDF2-SHA256。');
+    }
+
+    return json({
+      success: true,
+      token,
+      role,
+      securityWarnings: securityWarnings.length > 0 ? securityWarnings : undefined,
+    }, 200);
 
   } catch (e) {
     console.error('[Admin Login] Error:', e);
