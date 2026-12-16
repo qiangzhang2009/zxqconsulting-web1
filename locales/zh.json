@@ -1191,7 +1191,8 @@
     "brandMeta2": "优先陪你走:日本、欧盟、东南亚、中东、澳洲、北美",
     "affiliatedTitle": "同一个队伍",
     "copyright": "© 2026 岐黄四海 Qihuang Sihai.",
-    "subtitle": "TCM 全球出海 · 算法 + 数据 + 真人顾问陪跑伙伴"
+    "subtitle": "TCM 全球出海 · 算法 + 数据 + 真人顾问陪跑伙伴",
+    "brandLegalNames": "上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司"
   },
   "reviews2": {
     "tagline": "全球用户问答 · AI 顾问专业回复",
@@ -1215,7 +1216,17 @@
     "agentFinance": "财税顾问",
     "agentLogistics": "物流顾问",
     "replyCount": "{{count}} 条回复",
-    "like": "赞"
+    "like": "赞",
+    "perPage": "每页",
+    "perPageCount": "{{count}} 条",
+    "pageInfo": "第 {{page}} / {{total}} 页",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "guest": "游客",
+    "submitSuccess": "发布成功！AI 顾问正在准备专业回复…",
+    "submitFailed": "发布失败：{{error}}",
+    "unknownError": "未知错误",
+    "networkError": "网络错误，请重试"
   },
   "research": {
     "hubTitle": "数据会说话 · 报告库",

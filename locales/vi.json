@@ -1191,7 +1191,8 @@
     "brandMeta2": "Ưu tiên đồng hành: Nhật Bản, EU, Đông Nam Á, Trung Đông, Úc, Bắc Mỹ",
     "affiliatedTitle": "Cùng một đội ngũ",
     "copyright": "© 2026 Qihuang Sihai.",
-    "subtitle": "YHCT ra quốc tế · Đối tác đồng hành thuật toán + dữ liệu + tư vấn chuyên nghiệp"
+    "subtitle": "YHCT ra quốc tế · Đối tác đồng hành thuật toán + dữ liệu + tư vấn chuyên nghiệp",
+    "brandLegalNames": "上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司"
   },
   "reviews2": {
     "tagline": "Hỏi đáp người dùng toàn cầu · Tư vấn viên AI trả lời chuyên nghiệp",
@@ -1215,7 +1216,17 @@
     "agentFinance": "Tư vấn tài chính",
     "agentLogistics": "Tư vấn hậu cần",
     "replyCount": "{{count}} trả lời",
-    "like": "Thích"
+    "like": "Thích",
+    "perPage": "Mỗi trang",
+    "perPageCount": "{{count}} mỗi trang",
+    "pageInfo": "Trang {{page}} / {{total}}",
+    "prevPage": "Trước",
+    "nextPage": "Sau",
+    "guest": "Khách",
+    "submitSuccess": "Đã đăng! Cố vấn AI đang chuẩn bị trả lời…",
+    "submitFailed": "Đăng thất bại: {{error}}",
+    "unknownError": "Lỗi không xác định",
+    "networkError": "Lỗi mạng, vui lòng thử lại"
   },
   "research": {
     "hubTitle": "Dữ liệu Nói · Thư viện Nghiên cứu",

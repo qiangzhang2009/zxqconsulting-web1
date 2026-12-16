@@ -1191,7 +1191,8 @@
     "brandMeta2": "Prioridade: Japão, UE, Sudeste Asiático, Oriente Médio, Austrália, América do Norte",
     "affiliatedTitle": "Mesma equipe",
     "copyright": "© 2026 Qihuang Sihai (岐黄四海).",
-    "subtitle": "Expansão global de MTC · parceiro de acompanhamento com algoritmo + dados + consultoria real"
+    "subtitle": "Expansão global de MTC · parceiro de acompanhamento com algoritmo + dados + consultoria real",
+    "brandLegalNames": "上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司"
   },
   "reviews2": {
     "tagline": "Q&A de usuários globais · Resposta profissional de consultoria IA",
@@ -1215,7 +1216,17 @@
     "agentFinance": "Assessor financeiro",
     "agentLogistics": "Assessor logístico",
     "replyCount": "{{count}} respostas",
-    "like": "Gosto"
+    "like": "Gosto",
+    "perPage": "Por página",
+    "perPageCount": "{{count}} por página",
+    "pageInfo": "Página {{page}} / {{total}}",
+    "prevPage": "Anterior",
+    "nextPage": "Próxima",
+    "guest": "Convidado",
+    "submitSuccess": "Publicado! O consultor de IA está preparando uma resposta…",
+    "submitFailed": "Falha ao publicar: {{error}}",
+    "unknownError": "Erro desconhecido",
+    "networkError": "Erro de rede, tente novamente"
   },
   "research": {
     "hubTitle": "Dados Falam · Biblioteca de Pesquisa",

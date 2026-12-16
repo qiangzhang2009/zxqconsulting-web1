@@ -1191,7 +1191,8 @@
     "brandMeta2": "Priority walks: Japan, EU, Southeast Asia, Middle East, Australia, North America",
     "affiliatedTitle": "Same team",
     "copyright": "© 2026 Qihuang Sihai.",
-    "subtitle": "TCM global expansion · AI + data + advisor coaching partner"
+    "subtitle": "TCM global expansion · AI + data + advisor coaching partner",
+    "brandLegalNames": "上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司"
   },
   "reviews2": {
     "tagline": "Community Q&A · AI advisor responds in real time",
@@ -1215,7 +1216,17 @@
     "agentFinance": "Finance Advisor",
     "agentLogistics": "Logistics Advisor",
     "replyCount": "{{count}} replies",
-    "like": "Like"
+    "like": "Like",
+    "perPage": "Per page",
+    "perPageCount": "{{count}} per page",
+    "pageInfo": "Page {{page}} / {{total}}",
+    "prevPage": "Prev",
+    "nextPage": "Next",
+    "guest": "Guest",
+    "submitSuccess": "Posted! The AI advisor is preparing a reply…",
+    "submitFailed": "Post failed: {{error}}",
+    "unknownError": "Unknown error",
+    "networkError": "Network error, please retry"
   },
   "research": {
     "hubTitle": "Data Speaks · Research Library",

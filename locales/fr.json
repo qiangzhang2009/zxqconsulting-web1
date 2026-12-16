@@ -1191,7 +1191,8 @@
     "brandMeta2": "Accompagnement prioritaire : Japon, UE, Asie du Sud-Est, Moyen-Orient, Australie, Amérique du Nord",
     "affiliatedTitle": "Une même équipe",
     "copyright": "© 2026 Qihuang Sihai.",
-    "subtitle": "Accompagnement à l'internationalisation de la MTC · Algorithme + données + conseiller réel"
+    "subtitle": "Accompagnement à l'internationalisation de la MTC · Algorithme + données + conseiller réel",
+    "brandLegalNames": "上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司"
   },
   "reviews2": {
     "tagline": "Questions-réponses mondiales · Réponse professionnelle du conseiller IA",
@@ -1215,7 +1216,17 @@
     "agentFinance": "Conseiller financier",
     "agentLogistics": "Conseiller logistique",
     "replyCount": "{{count}} réponses",
-    "like": "J'aime"
+    "like": "J'aime",
+    "perPage": "Par page",
+    "perPageCount": "{{count}} par page",
+    "pageInfo": "Page {{page}} / {{total}}",
+    "prevPage": "Préc.",
+    "nextPage": "Suiv.",
+    "guest": "Invité",
+    "submitSuccess": "Publié ! Le conseiller IA prépare une réponse…",
+    "submitFailed": "Échec de la publication : {{error}}",
+    "unknownError": "Erreur inconnue",
+    "networkError": "Erreur réseau, veuillez réessayer"
   },
   "research": {
     "hubTitle": "Les données parlent · Bibliothèque de rapports",

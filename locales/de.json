@@ -1191,7 +1191,8 @@
     "brandMeta2": "Prioritäre Begleitung: Japan, EU, Südostasien, Naher Osten, Australien, Nordamerika",
     "affiliatedTitle": "Ein Team",
     "copyright": "© 2026 Qihuang Sihai.",
-    "subtitle": "TCM globaler Markteintritt · Algorithmus + Daten + unsere Experten begleiten Sie"
+    "subtitle": "TCM globaler Markteintritt · Algorithmus + Daten + unsere Experten begleiten Sie",
+    "brandLegalNames": "上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司"
   },
   "reviews2": {
     "tagline": "Globale Benutzer Q&A · KI-Berater antworten automatisch",
@@ -1215,7 +1216,17 @@
     "agentFinance": "Finanzberater",
     "agentLogistics": "Logistikberater",
     "replyCount": "{{count}} Antworten",
-    "like": "Gefällt mir"
+    "like": "Gefällt mir",
+    "perPage": "Pro Seite",
+    "perPageCount": "{{count}} pro Seite",
+    "pageInfo": "Seite {{page}} / {{total}}",
+    "prevPage": "Zurück",
+    "nextPage": "Weiter",
+    "guest": "Gast",
+    "submitSuccess": "Veröffentlicht! Der KI-Berater bereitet eine Antwort vor…",
+    "submitFailed": "Veröffentlichung fehlgeschlagen: {{error}}",
+    "unknownError": "Unbekannter Fehler",
+    "networkError": "Netzwerkfehler, bitte erneut versuchen"
   },
   "research": {
     "hubTitle": "Daten sprechen · Research-Bibliothek",

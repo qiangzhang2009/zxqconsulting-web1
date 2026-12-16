@@ -1340,7 +1340,8 @@
         ]
       }
     ],
-    "brandMeta1": "役割：中医药海外展開のパートナー"
+    "brandMeta1": "役割：中医药海外展開のパートナー",
+    "brandLegalNames": "上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司"
   },
   "reviews2": {
     "tagline": "グローバルユーザーQ&A·AI専門家返信",
@@ -1364,7 +1365,17 @@
     "agentFinance": "財務アドバイザー",
     "agentLogistics": "物流アドバイザー",
     "replyCount": "返信 {{count}} 件",
-    "like": "いいね"
+    "like": "いいね",
+    "perPage": "表示数",
+    "perPageCount": "{{count}} 件",
+    "pageInfo": "{{page}} / {{total}} ページ",
+    "prevPage": "前へ",
+    "nextPage": "次へ",
+    "guest": "ゲスト",
+    "submitSuccess": "投稿しました！AIアドバイザーが返信を準備しています…",
+    "submitFailed": "投稿に失敗しました：{{error}}",
+    "unknownError": "不明なエラー",
+    "networkError": "ネットワークエラー、再試行してください"
   },
   "research": {
     "hubTitle": "データが語る · レポートライブラリ",

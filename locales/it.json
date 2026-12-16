@@ -1191,7 +1191,8 @@
     "brandMeta2": "Accompagnamento prioritario: Giappone, UE, Sud-est Asiatico, Medio Oriente, Australia, Nord America",
     "affiliatedTitle": "La Stessa Squadra",
     "copyright": "© 2026 Qihuang Sihai.",
-    "subtitle": "Espansione Globale MTC · Partner di Accompagnamento con Algoritmo + Dati + Consulente Reale"
+    "subtitle": "Espansione Globale MTC · Partner di Accompagnamento con Algoritmo + Dati + Consulente Reale",
+    "brandLegalNames": "上海张小强企业咨询事务所 · 上海一源智鑫智能科技有限公司"
   },
   "reviews2": {
     "tagline": "Q&A Globale degli Utenti · Risposta Automatica dell'Advisor AI",
@@ -1215,7 +1216,17 @@
     "agentFinance": "Consulente finanziario",
     "agentLogistics": "Consulente logistica",
     "replyCount": "{{count}} risposte",
-    "like": "Mi piace"
+    "like": "Mi piace",
+    "perPage": "Per pagina",
+    "perPageCount": "{{count}} per pagina",
+    "pageInfo": "Pagina {{page}} / {{total}}",
+    "prevPage": "Prec.",
+    "nextPage": "Pross.",
+    "guest": "Ospite",
+    "submitSuccess": "Pubblicato! Il consulente IA sta preparando una risposta…",
+    "submitFailed": "Pubblicazione non riuscita: {{error}}",
+    "unknownError": "Errore sconosciuto",
+    "networkError": "Errore di rete, riprova"
   },
   "research": {
     "hubTitle": "I dati parlano · Biblioteca di ricerca",
