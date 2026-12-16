@@ -27,6 +27,33 @@ export type ResearchReport = {
 
 export const RESEARCH_REPORTS: ResearchReport[] = [
   {
+    id: 'canton-fair-140-exhibitors-2026',
+    title: '第 140 届广交会参展商全景透视',
+    subtitle:
+      '三届对比 · 规模延续性 · 地域集中度 · 品类长尾 · 质量画像 · 终极优质池 — 基于 138/139/140 届参展商名录实体级去重匹配',
+    date: '2026-10-21',
+    region: '中国',
+    category: '情报',
+    readMinutes: 35,
+    chapters: 6,
+    href: '/_reports/canton-fair-140-exhibitors-2026.html',
+    highlights: [
+      '第 140 届收录 3.0 万家独立参展商，较上届净增 +4,129 家（+15.7%）；但 99.997% 为回归型展商，首登新展商仅 1 家',
+      '连续三届参展「三连冠」展商 19,487 家（占本届 64.1%）；缺席一届后回归 10,911 家，贡献全部净增的 264%',
+      '地理高度集中：粤浙苏鲁闽五省合计 1.9 万家，占 62.7% — 前 5 省份额是第 6–10 名省份合计的 3.2 倍',
+      '高新展商 8,829 家（29.0%）、海关 AEO 认证 659 家、品牌展商 2,638 家、创新奖 724 家，四标交叉锁定终极优质池 640 家',
+      '品类长尾右偏：TOP 5 品类独占 25.6%，尾部 30 个品类合计不足 18%；出口结构正由「代工」向「自有品牌 + 智能硬件」迁移',
+    ],
+    metrics: [
+      { label: '独立参展商', value: '30,399 家' },
+      { label: '较上届净增', value: '+15.7%' },
+      { label: '三连冠占比', value: '64.1%' },
+      { label: '东南五省份额', value: '62.7%' },
+      { label: '高新展商', value: '29.0%' },
+      { label: '终极优质池', value: '640 家' },
+    ],
+  },
+  {
     id: 'germany-consumer-persona-tcm-2026',
     title: '德国消费者画像深度研究报告 · 东方本草市场进入战略',
     subtitle:
