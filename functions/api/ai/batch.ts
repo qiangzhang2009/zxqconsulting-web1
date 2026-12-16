@@ -1,4 +1,4 @@
-import { preflight as _preflight, rateLimit as _rateLimit } from '../_lib/security';
+import { preflight as _preflight, rateLimit as _rateLimit } from '../../_lib/security';
 /**
  * AI 批量分析 API - 市场分析工具专用
  * 提供可行性、成本、合规、洞察、渠道、风险六大模块的数据

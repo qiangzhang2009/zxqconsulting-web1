@@ -1,4 +1,4 @@
-import { preflight as _preflight, rateLimit as _rateLimit } from '../_lib/security';
+import { preflight as _preflight, rateLimit as _rateLimit } from '../../_lib/security';
 /**
  * AI 聊天代理 API
  * 通过 Cloudflare Worker 代理 DeepSeek API，保护 API 密钥不暴露在前端
