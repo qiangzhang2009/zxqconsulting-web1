@@ -1,3 +1,4 @@
+import { preflight } from '../_lib/security';
 /**
  * AI 翻译自动化 API
  * POST /api/translate
@@ -179,12 +180,4 @@ function hashContent(content: Record<string, unknown>): string {
   return Math.abs(hash).toString(36);
 }
 
-export async function onRequestOptions() {
-  return new Response(null, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
-}
+export async function onRequestOptions(context: { request: Request }) { return preflight(context.request); }

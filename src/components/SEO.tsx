@@ -11,7 +11,7 @@ type SeoEntry = {
 
 const DEFAULT_SEO: SeoEntry = {
   lang: 'en',
-  title: 'Qihuang Sihai | Steadily Guide Herding TCM Brands to the World',
+  title: 'Qihuang Sihai | Steadily Guide TCM Brands to the World',
   description:
     'Qihuang Sihai is the AI-powered, data-backed coaching partner for TCM, supplements, and Hanfang skincare brands. With a 35-country regulatory framework and real advisor feedback, we help teams make every decision on their global expansion journey steadily and confidently.',
   ogLocale: 'en_US',
@@ -32,7 +32,7 @@ const SEO_BY_LANGUAGE: Record<string, SeoEntry> = {
     lang: 'ja',
     title: '岐黄四海 | TCM海外展開の意思決定システム',
     description:
-      '岐黄四海は中医薬・健康食品・漢方のグローバル展開に向けたAI意思決定システムです。市場優先度、准入コンプライアンス、コストROI、チャネル適合、リスク判断为您提供全面的 решения.',
+      '岐黄四海は中医薬・健康食品・漢方スキンケアブランドの海外展開を支援するパートナーです。市場優先度、参入規制、コストROI、チャネル適合、リスクを評価し、真人アドバイザーが意思決定から実行まで伴走します.',
     ogLocale: 'ja_JP',
     siteName: '岐黄四海 QihuangSihai',
   },
@@ -54,9 +54,9 @@ const SEO_BY_LANGUAGE: Record<string, SeoEntry> = {
   },
   de: {
     lang: 'de',
-    title: '岐黄四海 | KI-Entscheidungssystem fur Globale TCM-Expansion',
+    title: '岐黄四海 | KI-Entscheidungssystem für Globale TCM-Expansion',
     description:
-      '岐黄四海 ist ein KI-gestutztes Entscheidungssystem fur TCM, Nahrungsergdnzungsmittel und Hanfang-Hautpflege. Bewerten Sie Marktprioritat, Compliance, ROI, Kanale und Risiken, bevor Sie sich zur globalen Expansion verpflichten.',
+      '岐黄四海 ist ein KI-gestutztes Entscheidungssystem für TCM, Nahrungsergänzungsmittel und Hanfang-Hautpflege. Bewerten Sie Marktpriorität, Compliance, ROI, Kanale und Risiken, bevor Sie sich zur globalen Expansion verpflichten.',
     ogLocale: 'de_DE',
     siteName: '岐黄四海 QihuangSihai',
   },
@@ -88,7 +88,7 @@ const SEO_BY_LANGUAGE: Record<string, SeoEntry> = {
     lang: 'ko',
     title: '岐黄四海 | TCM Global Jincheol AI Uisi Gyeoljeong Shisutem',
     description:
-      '岐黄四海는 TCM, geombohogsiyong pum, hanbang seukindea pum jjogi roun global jinchul-eul wihan AI uisi gyeoljeong haengtong sisteom-ibnida. Sijang yeoseon gwonjo, juyeok keompeullaieonsu, biyong ROI, cheneol jaryeog hwansong-eul peullaesaigi jeheom-eulo global jinchul-eul gyeoljeong-yeohamyeo.',
+      '岐黄四海는 중의약·건강식품·한방 스킨케어 브랜드의 해외 진출을 돕는 파트너입니다. 시장 우선순위, 진입 규제, 비용 ROI, 채널 적합성, 리스크를 평가하고 실제 어드바이저가 의사결정부터 실행까지 함께합니다.',
     ogLocale: 'ko_KR',
     siteName: '岐黄四海 QihuangSihai',
   },

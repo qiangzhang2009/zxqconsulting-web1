@@ -67,7 +67,7 @@ const Stats = () => {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/stats-bg.jpg"
+          loading="lazy" decoding="async" src="/stats-bg.webp"
           alt="Stats Background"
           className="w-full h-full object-cover"
         />

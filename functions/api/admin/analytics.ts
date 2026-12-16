@@ -56,7 +56,12 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const days = parseInt(url.searchParams.get('days') || '30');
 
     const today = new Date().toISOString().split('T')[0];
-    const sinceDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+    // 修复 Bug B: D1 里 created_at 存的是 'YYYY-MM-DD HH:MM:SS'(空格分隔)
+    //   如果用 ISO 字符串('YYYY-MM-DDTHH:MM:SS.sssZ')与它比较,
+    //   SQLite 字符串排序在边界附近会出现"T" > " " 的错配,
+    //   导致 7 月 17 号的访客被 7 月 21 号的 sinceDate 排除。
+    //   统一用 date() 函数截断到 'YYYY-MM-DD' 再比较。
+    const sinceDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
     const todayVisitorsResult = await DB.prepare(
       `SELECT COUNT(DISTINCT visitor_id) as count FROM visitors WHERE website_id = ? AND date(created_at) >= ?`
@@ -77,7 +82,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const trendResult = await DB.prepare(`
       SELECT date(created_at) as date, COUNT(DISTINCT visitor_id) as visitors
       FROM visitors
-      WHERE website_id = ? AND created_at >= ?
+      WHERE website_id = ? AND date(created_at) >= ?
       GROUP BY date(created_at)
       ORDER BY date
     `).bind(websiteId, sinceDate).all() as { results: Array<{ date: string; visitors: number }> };
@@ -85,7 +90,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const submissionsTrendResult = await DB.prepare(`
       SELECT date(created_at) as date, COUNT(*) as submissions
       FROM submissions
-      WHERE website_id = ? AND created_at >= ?
+      WHERE website_id = ? AND date(created_at) >= ?
       GROUP BY date(created_at)
       ORDER BY date
     `).bind(websiteId, sinceDate).all() as { results: Array<{ date: string; submissions: number }> };
@@ -109,7 +114,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const topCountriesResult = await DB.prepare(`
       SELECT country, COUNT(DISTINCT visitor_id) as visitors
       FROM visitors
-      WHERE website_id = ? AND created_at >= ? AND country IS NOT NULL AND country != ''
+      WHERE website_id = ? AND date(created_at) >= ? AND country IS NOT NULL AND country != ''
       GROUP BY country
       ORDER BY visitors DESC
       LIMIT 10
@@ -118,7 +123,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const topSourcesResult = await DB.prepare(`
       SELECT source, COUNT(*) as visits
       FROM visitors
-      WHERE website_id = ? AND created_at >= ? AND source IS NOT NULL AND source != ''
+      WHERE website_id = ? AND date(created_at) >= ? AND source IS NOT NULL AND source != ''
       GROUP BY source
       ORDER BY visits DESC
       LIMIT 10
@@ -154,7 +159,9 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const topMarketsResult = await DB.prepare(`
       SELECT market_id, market_name, COUNT(*) as count
       FROM diagnosis_reports
-      WHERE website_id = ? AND market_name IS NOT NULL
+      WHERE website_id = ?
+        AND market_name IS NOT NULL AND market_name != ''
+        AND market_id   IS NOT NULL AND market_id   != ''
       GROUP BY market_id, market_name
       ORDER BY count DESC
       LIMIT 10

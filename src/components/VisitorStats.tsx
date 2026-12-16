@@ -41,7 +41,6 @@ const fetchCloudflareStats = async (): Promise<{
       throw new Error('Invalid JSON response');
     }
     
-    console.log('[VisitorStats] API 响应:', data);
     
     const apiData = data as AnalyticsApiResponse;
 
@@ -142,21 +141,17 @@ const VisitorStats = () => {
     const loadData = async () => {
       setLoading(true);
       setError(null);
-      console.log('[VisitorStats] 开始获取数据...');
       
       try {
         const response = await fetch('/api/analytics');
-        console.log('[VisitorStats] API 响应状态:', response.status);
         
         if (!response.ok) {
           throw new Error(`API Error: ${response.status}`);
         }
         
         const apiData = await response.json();
-        console.log('[VisitorStats] 原始数据:', apiData);
         
         const stats = await fetchCloudflareStats();
-        console.log('[VisitorStats] 转换后数据:', stats);
         
         setData(stats);
       } catch (err) {

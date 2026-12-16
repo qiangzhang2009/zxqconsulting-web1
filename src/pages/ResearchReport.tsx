@@ -99,7 +99,7 @@ export default function ResearchReport() {
       try {
         const res = await fetch(report.href, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        let html = await res.text();
+        const html = await res.text();
         if (aborted) return;
 
         // 将所有相对路径的 <script src="*.js"> 替换为内联脚本

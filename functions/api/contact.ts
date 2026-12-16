@@ -1,3 +1,4 @@
+import { preflight, rateLimit, isHoneypotHit, verifyTurnstile } from '../_lib/security';
 /**
  * 联系表单提交 API
  * POST /api/contact
@@ -8,16 +9,27 @@
  */
 
 interface Env {
+  ADMIN_KV?: unknown;
+  TURNSTILE_SECRET_KEY?: string;
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
   BACKEND_URL: string;
+  // 修复 Bug A: 显式声明 D1 绑定,确保 /api/contact 数据进入 admin 后台
+  DB?: D1Database;
+  zxqconsulting_comments?: D1Database;
 }
 
 export async function onRequestPost(context: { request: Request; env: Env }) {
   const { request, env } = context;
+  const __rl = await rateLimit(env as { ADMIN_KV?: never }, request, 'contact', 5, 600);
+  if (__rl) return __rl;
+  
 
   try {
-    const body = await request.json();
+    const body = await request.json() as Record<string, unknown>;
+  const _hpCheck = () => isHoneypotHit(body as Record<string, unknown>);
+  if (_hpCheck()) return new Response(JSON.stringify({ success: true }), { headers: { 'Content-Type': 'application/json' } });
+  if (!(await verifyTurnstile(env as never, request, body as Record<string, unknown>))) return new Response(JSON.stringify({ success: false, error: 'Verification failed' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
 
     const {
       website_id,
@@ -62,6 +74,13 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       city: city,
       status: 'pending',
     };
+
+    // ================================================================
+    // 修复 Bug A: 先写入 admin 自己的 D1,确保 /api/admin/submissions 可见
+    //   必须在外部转发之前调用,这样即使外部故障,admin 仍能看到线索
+    //   失败不回滚外部转发(主链路是 Supabase/外部 backend,本地是镜像)
+    // ================================================================
+    await persistToD1(env, formData, ipAddress);
 
     // ================================================================
     // 方案1: 转发到本地后台 SQLite 数据库（主要）
@@ -166,13 +185,104 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
   }
 }
 
-// 处理 OPTIONS 预检请求
-export async function onRequestOptions() {
-  return new Response(null, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
+/**
+ * 修复 Bug A: 同步写入 admin 自己的 D1,确保 /api/admin/submissions 可见
+ *
+ * 表结构: submissions(website_id, visitor_id, name, email, phone, company,
+ *   product_stage, target_markets, timeline, challenge, budget, has_validation,
+ *   message, source_page, country, city, status, ip_address, created_at)
+ *
+ * - 失败不回滚外部转发(主链路是 Supabase,本地是镜像)
+ * - 写入失败只 console.warn,不阻塞响应(用户不该看到 D1 故障)
+ */
+async function persistToD1(env: Env, formData: Record<string, unknown>, ipAddress: string): Promise<void> {
+  const db = (env.DB as D1Database | undefined) || (env.zxqconsulting_comments as D1Database | undefined);
+  if (!db) {
+    console.warn('[Contact] No D1 binding configured, skipping local persist');
+    return;
+  }
+  try {
+    // 确保 submissions 表存在
+    // 实际 D1 schema(由 admin submissions.ts 的 SELECT 列决定):
+    //   id, website_id, visitor_id, name, email, phone, company,
+    //   product_stage, target_markets, timeline, challenge, budget, has_validation,
+    //   message, source_page, country, status, notes, assigned_to, created_at
+    // 注意: 没有 ip_address,没有 city
+    try {
+      await db
+        .prepare(
+          `CREATE TABLE IF NOT EXISTS submissions (
+            id TEXT PRIMARY KEY,
+            website_id TEXT,
+            visitor_id TEXT,
+            name TEXT,
+            email TEXT,
+            phone TEXT,
+            company TEXT,
+            product_stage TEXT,
+            target_markets TEXT,
+            timeline TEXT,
+            challenge TEXT,
+            budget TEXT,
+            has_validation TEXT,
+            message TEXT,
+            source_page TEXT,
+            country TEXT,
+            status TEXT DEFAULT 'new',
+            notes TEXT,
+            assigned_to TEXT,
+            created_at TEXT
+          )`,
+        )
+        .run();
+    } catch (schemaErr) {
+      console.log('[Contact] submissions table check (non-fatal):', (schemaErr as Error).message);
+    }
+
+    const id = crypto.randomUUID();
+    const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    const targetMarkets = Array.isArray(formData.target_markets)
+      ? JSON.stringify(formData.target_markets)
+      : (formData.target_markets as string | null) || null;
+
+    const safe = (v: unknown) => (v === undefined || v === '' ? null : v);
+
+    await db
+      .prepare(
+        `INSERT INTO submissions (
+          id, website_id, visitor_id, name, email, phone, company,
+          product_stage, target_markets, timeline, challenge, budget, has_validation,
+          message, source_page, country, status, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(
+        id,
+        safe(formData.website_id) ?? 'zxqconsulting',
+        safe(formData.visitor_id),
+        safe(formData.name),
+        safe(formData.email),
+        safe(formData.phone),
+        safe(formData.company),
+        safe(formData.project_stage),
+        targetMarkets,
+        safe(formData.timeline),
+        safe(formData.challenge),
+        safe(formData.budget),
+        safe(formData.has_validation),
+        safe(formData.message),
+        safe(formData.source_page) ?? '/',
+        safe(formData.country),
+        'new',
+        now,
+      )
+      .run();
+
+    console.log('[Contact] Persisted to D1 submissions:', id);
+  } catch (err) {
+    // D1 镜像失败不能影响外部转发结果
+    console.error('[Contact] D1 persist failed (non-fatal):', (err as Error).message);
+  }
 }
+
+// 处理 OPTIONS 预检请求
+export async function onRequestOptions(context: { request: Request }) { return preflight(context.request); }

@@ -1,3 +1,4 @@
+import { preflight, rateLimit, isHoneypotHit, verifyTurnstile } from '../_lib/security';
 /**
  * Lead Magnet 下载留资 API
  * POST /api/lead-magnet
@@ -9,6 +10,8 @@
  */
 
 interface Env {
+  ADMIN_KV?: unknown;
+  TURNSTILE_SECRET_KEY?: string;
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
   BACKEND_URL: string;
@@ -30,9 +33,15 @@ const DOWNLOAD_LINKS: Record<string, string> = {
 
 export async function onRequestPost(context: { request: Request; env: Env }) {
   const { request, env } = context;
+  const __rl = await rateLimit(env as { ADMIN_KV?: never }, request, 'leadmagnet', 5, 600);
+  if (__rl) return __rl;
+  
 
   try {
     const body: LeadMagnetRequest = await request.json();
+  const _hpCheck = () => isHoneypotHit(body as Record<string, unknown>);
+  if (_hpCheck()) return new Response(JSON.stringify({ success: true }), { headers: { 'Content-Type': 'application/json' } });
+  if (!(await verifyTurnstile(env as never, request, body as Record<string, unknown>))) return new Response(JSON.stringify({ success: false, error: 'Verification failed' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
 
     if (!body.email || !body.name) {
       return new Response(
@@ -203,12 +212,4 @@ async function sendEmail(
   });
 }
 
-export async function onRequestOptions() {
-  return new Response(null, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
-}
+export async function onRequestOptions(context: { request: Request }) { return preflight(context.request); }

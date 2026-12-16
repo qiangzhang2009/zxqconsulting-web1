@@ -1,9 +1,12 @@
+import { preflight, rateLimit, isHoneypotHit, verifyTurnstile } from '../_lib/security';
 /**
  * 行为追踪 API
  * POST /api/track
  */
 
 interface Env {
+  ADMIN_KV?: unknown;
+  TURNSTILE_SECRET_KEY?: string;
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
 }
@@ -39,6 +42,9 @@ function getClientInfo(request: Request): {
 
 export async function onRequestPost(context: { request: Request; env: Env }) {
   const { request, env } = context;
+  const __rl = await rateLimit(env as { ADMIN_KV?: never }, request, 'track', 120, 60);
+  if (__rl) return __rl;
+  
 
   console.log('[Track API] Request received');
   console.log('[Track API] SUPABASE_URL configured:', !!env.SUPABASE_URL);
@@ -131,7 +137,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     }), {
       headers: {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Origin': 'https://www.zxqconsulting.com',
       }
     });
     
@@ -141,19 +147,11 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       status: 500,
       headers: { 
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Origin': 'https://www.zxqconsulting.com',
       }
     });
   }
 }
 
 // 处理 CORS 预检请求
-export async function onRequestOptions() {
-  return new Response(null, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
-}
+export async function onRequestOptions(context: { request: Request }) { return preflight(context.request); }

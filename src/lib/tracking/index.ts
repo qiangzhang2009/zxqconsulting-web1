@@ -201,12 +201,10 @@ async function getGeoInfo(): Promise<Record<string, unknown>> {
             resolve({ latitude, longitude });
           }
         } catch (error) {
-          console.log('[Tracking] Geo reverse geocoding failed:', error);
           resolve({ latitude, longitude });
         }
       },
       (error) => {
-        console.log('[Tracking] Geolocation permission denied or failed:', error.message);
         resolve({});
       },
       { timeout: 5000, maximumAge: 3600000 }
@@ -251,7 +249,6 @@ async function track(eventType: string, eventData?: Record<string, unknown>): Pr
       event_data: eventData,
     };
     
-    console.log('[Tracking] Sending:', eventType, eventData);
     
     // 使用 sendBeacon 或 fetch 发送数据
     if (navigator.sendBeacon) {
@@ -409,7 +406,7 @@ export const tracking = {
 };
 
 // 页面访问历史（用于计算跳出率）
-let pageHistory: string[] = [];
+const pageHistory: string[] = [];
 
 // 自动追踪功能
 export function initAutoTracking(): void {

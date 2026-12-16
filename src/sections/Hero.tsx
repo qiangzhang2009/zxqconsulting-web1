@@ -15,7 +15,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
 import {
   ArrowRight,
   Compass,
@@ -55,7 +54,11 @@ const Hero = () => {
   ] as const;
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    let ctx: { revert: () => void } | undefined;
+    let cancelled = false;
+    import('gsap').then((m) => { const gsap = (m as {default: typeof import('gsap').default}).default || (m as unknown as typeof import('gsap').default);
+    if (cancelled) return;
+    ctx = gsap.context(() => {
       // 文案主体渐入
       gsap.fromTo(
         '.hero-fade',
@@ -99,8 +102,8 @@ const Hero = () => {
         }
       );
     }, heroRef);
-
-    return () => ctx.revert();
+    });
+    return () => { cancelled = true; ctx?.revert(); };
   }, []);
 
   return (

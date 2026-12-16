@@ -9,6 +9,7 @@
  */
 
 import { useTranslation } from 'react-i18next';
+import { richHtml } from '@/lib/sanitize';
 import { Link } from 'react-router-dom';
 import {
   Heart, ArrowRight, MapPinned, Building2, ChevronRight, ShieldCheck,
@@ -116,7 +117,7 @@ const Footer = () => {
             <p
               className="text-base font-medium text-[#2A1F18] leading-relaxed"
               style={{ fontFamily: 'var(--font-serif)' }}
-              dangerouslySetInnerHTML={{ __html: t('footer2_text.ctaPrimary') }}
+              dangerouslySetInnerHTML={richHtml(t('footer2_text.ctaPrimary'))}
             />
 
             <p className="mt-3 text-sm text-[#5A4A3C] leading-relaxed">

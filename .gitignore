@@ -50,3 +50,13 @@ Thumbs.db
 vite.config.ts.timestamp-*
 .vercel
 .gstack/
+
+# Local/tooling artifacts (P0 repo hygiene)
+.wrangler/
+.shots/
+.i18n-work/
+.i18n-fixes/
+.codegraph/
+.playwright-mcp/
+*.tgz
+public/_reports/tcm-fullstack-2026/

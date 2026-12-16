@@ -42,7 +42,6 @@ function getInitialLanguage(): string {
   return 'zh';
 }
 
-console.log('[i18n] init start, lng=', getInitialLanguage());
 
 i18n
   .use(HttpBackend)
@@ -55,7 +54,7 @@ i18n
       en: { translation: en },
     },
     lng: getInitialLanguage(),
-    fallbackLng: 'zh',
+    fallbackLng: 'en',
     debug: false,
     interpolation: {
       escapeValue: false,

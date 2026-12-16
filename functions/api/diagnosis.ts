@@ -1,3 +1,4 @@
+import { preflight, rateLimit, isHoneypotHit, verifyTurnstile } from '../_lib/security';
 /**
  * 保存诊断报告 API
  * POST /api/diagnosis
@@ -6,6 +7,8 @@
  */
 
 interface Env {
+  ADMIN_KV?: unknown;
+  TURNSTILE_SECRET_KEY?: string;
   DB?: D1Database;
   zxqconsulting_comments?: D1Database;
 }
@@ -16,9 +19,15 @@ function getDB(env: Env): D1Database | null {
 
 export async function onRequestPost(context: { request: Request; env: Env }) {
   const { request, env } = context;
+  const __rl = await rateLimit(env as { ADMIN_KV?: never }, request, 'diagnosis', 10, 600);
+  if (__rl) return __rl;
+  
 
   try {
     const body = await request.json();
+  const _hpCheck = () => isHoneypotHit(body as Record<string, unknown>);
+  if (_hpCheck()) return new Response(JSON.stringify({ success: true }), { headers: { 'Content-Type': 'application/json' } });
+  if (!(await verifyTurnstile(env as never, request, body as Record<string, unknown>))) return new Response(JSON.stringify({ success: false, error: 'Verification failed' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
     const {
       website_id,
       visitor_id,
@@ -97,12 +106,4 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
   }
 }
 
-export async function onRequestOptions() {
-  return new Response(null, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
-}
+export async function onRequestOptions(context: { request: Request }) { return preflight(context.request); }

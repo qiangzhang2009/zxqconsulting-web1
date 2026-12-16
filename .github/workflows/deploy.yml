@@ -26,11 +26,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test
+        run: npm test
+
+      - name: Lint (report-only until legacy 156 cleared; test+build are gating)
+        continue-on-error: true
+        run: npm run lint
+
       - name: Build
         run: npm run build
 
       - name: Bundle sanity check
         run: node scripts/verify-bundle.mjs
+
+      - name: Bundle budget (initial JS gzip)
+        run: |
+          node -e "const fs=require('fs');const files=fs.readdirSync('dist/assets');const idx=files.find(f=>/^index-.*\.js$/.test(f));const react=files.find(f=>f.startsWith('vendor-react'));const zlib=require('zlib');let total=0;for(const f of [idx,react]){if(f){const s=zlib.gzipSync(fs.readFileSync('dist/assets/'+f)).length;total+=s;console.log(f,s)}}console.log('initial gzip bytes',total);if(total>260000){console.error('BUDGET EXCEEDED');process.exit(1)}
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

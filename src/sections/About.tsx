@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useRef } from 'react';
+import { richHtml } from '@/lib/sanitize';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
@@ -141,7 +142,7 @@ const About = () => {
             </div>
             <p
               className="text-base md:text-[17px] leading-[1.85] text-[#2A1F18]"
-              dangerouslySetInnerHTML={{ __html: t('about2.dataParagraph') }}
+              dangerouslySetInnerHTML={richHtml(t('about2.dataParagraph'))}
             />
           </div>
         </div>
@@ -213,7 +214,7 @@ const About = () => {
                   <p
                     className="text-base md:text-lg leading-[1.85] text-[#2A1F18] font-medium mb-3"
                     style={{ fontFamily: 'var(--font-serif)' }}
-                    dangerouslySetInnerHTML={{ __html: t('about2.founderQuote') }}
+                    dangerouslySetInnerHTML={richHtml(t('about2.founderQuote'))}
                   />
                   <div className="flex items-center gap-2 text-sm text-[#5A4A3C]">
                     <span className="h-px w-6 bg-[#C2473B]/30" />
@@ -248,7 +249,7 @@ const About = () => {
                   <p
                     className="text-base md:text-lg leading-[1.85] text-[#2A1F18] font-medium mb-3"
                     style={{ fontFamily: 'var(--font-serif)' }}
-                    dangerouslySetInnerHTML={{ __html: t('about2.teammoteQuote') }}
+                    dangerouslySetInnerHTML={richHtml(t('about2.teammoteQuote'))}
                   />
                   <div className="flex items-center gap-2 text-sm text-[#5A4A3C]">
                     <span className="h-px w-6 bg-[#D9A66B]/40" />

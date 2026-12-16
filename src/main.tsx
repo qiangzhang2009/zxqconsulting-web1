@@ -10,10 +10,9 @@ import GA4 from './components/GA4';
 import SEO from './components/SEO';
 import FloatingContact from './components/FloatingContact';
 import { MarketProvider } from './sections/aiTools/marketContext';
-import { initAnalytics } from './utils/analytics';
 
 installGlobalErrorHandlers();
-initAnalytics();
+// Tracking converged: GA4 (events) + lib/tracking (/api/tracking) is the single self-built pipeline. Legacy utils/analytics removed.
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

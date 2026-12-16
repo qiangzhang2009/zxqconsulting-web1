@@ -17,23 +17,18 @@ import { visualizer } from "rollup-plugin-visualizer"
 // 按包大小切分，避免大依赖混入主 bundle
 const manualChunks = (id: string): string | undefined => {
   if (!id.includes('node_modules')) return undefined;
-
-  if (id.includes('react') || id.includes('scheduler')) return 'vendor-react';
-  if (id.includes('gsap')) return 'vendor-gsap';
-  if (id.includes('i18next') || id.includes('react-i18next') || id.includes('i18next-http-backend')) return 'vendor-i18n';
-  if (id.includes('lucide-react')) return 'vendor-lucide';
-  if (id.includes('@radix-ui')) return 'vendor-radix';
-  if (id.includes('sonner') || id.includes('next-themes')) return 'vendor-sonner';
-  if (id.includes('vaul') || id.includes('cmdk') || id.includes('embla-carousel') || id.includes('input-otp') || id.includes('react-day-picker') || id.includes('react-resizable-panels')) {
-    return 'vendor-ui';
-  }
-  if (id.includes('clsx') || id.includes('tailwind-merge') || id.includes('class-variance-authority')) {
-    return 'vendor-utils';
-  }
-  if (id.includes('matter-js')) return 'vendor-matter';
+  const pkg = (name:string)=> id.includes(`/node_modules/${name}/`)&& !id.includes(`/node_modules/${name}/node_modules/`);
+  // react only exact packages (avoid matching react-* libs into vendor-react)
+  if (pkg('react')||pkg('react-dom')||pkg('scheduler')) return 'vendor-react';
+  if (pkg('react-router-dom')||pkg('react-router')) return 'vendor-router';
+  if (id.includes('/node_modules/gsap')) return 'vendor-gsap';
+  if (pkg('i18next')||pkg('react-i18next')||pkg('i18next-http-backend')||pkg('i18next-browser-languagedetector')) return 'vendor-i18n';
+  if (id.includes('/node_modules/lucide-react')) return 'vendor-lucide';
+  if (id.includes('/node_modules/@radix-ui/')) return 'vendor-radix';
+  if (pkg('recharts')) return 'vendor-charts';
+  if (id.includes('/node_modules/matter-js')) return 'vendor-matter';
   return undefined;
 };
-
 const isAnalyze = process.env.ANALYZE === '1';
 
 export default defineConfig(({ mode }) => ({
@@ -77,7 +72,7 @@ export default defineConfig(({ mode }) => ({
         manualChunks,
       },
     },
-    chunkSizeWarningLimit: 800,
+    chunkSizeWarningLimit: 300,
     sourcemap: mode !== 'production',
   },
   esbuild: {

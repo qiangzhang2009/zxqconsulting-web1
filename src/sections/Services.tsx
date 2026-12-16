@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useRef } from 'react';
+import { richHtml } from '@/lib/sanitize';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
@@ -127,7 +128,7 @@ const Services = () => {
           </h2>
           <p
             className="mt-6 text-lg leading-[1.85] text-[#5A4A3C] max-w-2xl mx-auto"
-            dangerouslySetInnerHTML={{ __html: t('services2.intro') }}
+            dangerouslySetInnerHTML={richHtml(t('services2.intro'))}
           />
         </div>
 

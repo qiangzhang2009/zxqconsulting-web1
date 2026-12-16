@@ -1,3 +1,4 @@
+import { preflight as _preflight, rateLimit as _rateLimit } from '../_lib/security';
 /**
  * AI 批量分析 API - 市场分析工具专用
  * 提供可行性、成本、合规、洞察、渠道、风险六大模块的数据
@@ -98,6 +99,8 @@ async function fetchModule(toolType: string, market: string, marketEn: string, c
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const __rl = await _rateLimit(env, request, 'aibatch', 10, 60);
+  if (__rl) return __rl;
 
   console.log('[AI Batch] Request received');
 
@@ -178,13 +181,4 @@ export async function onRequestPost(context) {
   }
 }
 
-export async function onRequestOptions() {
-  return new Response(null, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Max-Age': '86400'
-    }
-  });
-}
+export async function onRequestOptions(context: { request: Request }) { return _preflight(context.request); }

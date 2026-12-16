@@ -1,3 +1,4 @@
+import { preflight as _preflight, rateLimit as _rateLimit } from '../_lib/security';
 /**
  * AI 聊天代理 API
  * 通过 Cloudflare Worker 代理 DeepSeek API，保护 API 密钥不暴露在前端
@@ -36,6 +37,8 @@ async function fetchWithRetry(url: string, options: RequestInit, retries: number
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const __rl = await _rateLimit(env, request, 'aichat', 20, 60);
+  if (__rl) return __rl;
   
   console.log('[AI Proxy] Request received');
   
@@ -60,7 +63,7 @@ export async function onRequestPost(context) {
       max_tokens = 2048 
     } = body;
 
-    if (!messages || !Array.isArray(messages)) {
+    if (!messages || !Array.isArray(messages) || messages.length > 20) {
       return new Response(JSON.stringify({ error: 'Missing or invalid messages parameter' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
@@ -79,7 +82,7 @@ export async function onRequestPost(context) {
         model,
         messages,
         temperature,
-        max_tokens
+        max_tokens: Math.min(Number(max_tokens) || 2048, 4096)
       })
     }, MAX_RETRIES);
 
@@ -125,13 +128,4 @@ export async function onRequestPost(context) {
   }
 }
 
-export async function onRequestOptions() {
-  return new Response(null, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Max-Age': '86400'
-    }
-  });
-}
+export async function onRequestOptions(context: { request: Request }) { return _preflight(context.request); }

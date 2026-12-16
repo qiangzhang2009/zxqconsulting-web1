@@ -1,3 +1,4 @@
+import { preflight, rateLimit, isHoneypotHit, verifyTurnstile } from '../_lib/security';
 /**
  * 客户信息采集表提交 API
  * POST /api/client-intake
@@ -6,6 +7,8 @@
  */
 
 interface Env {
+  ADMIN_KV?: unknown;
+  TURNSTILE_SECRET_KEY?: string;
   DB?: D1Database;
   zxqconsulting_comments?: D1Database;
 }
@@ -22,7 +25,8 @@ function parseJsonField(value: any): string {
 
 export async function onRequestPost(context: { request: Request; env: Env }) {
   const { request, env } = context;
-
+  const __rl = await rateLimit(env as { ADMIN_KV?: never }, request, 'intake', 5, 600);
+  if (__rl) return __rl;
   let body: Record<string, any> = {};
 
   try {
@@ -38,6 +42,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       });
     }
 
+    if (isHoneypotHit(body as Record<string, unknown>)) return new Response(JSON.stringify({ success: true }), { headers: { 'Content-Type': 'application/json' } });
+    if (!(await verifyTurnstile(env as never, request, body as Record<string, unknown>))) return new Response(JSON.stringify({ success: false, error: 'Verification failed' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
     // 获取客户端信息
     const cf = (request as any).cf || {};
     const ipAddress = cf.clientIp || '';
@@ -341,13 +347,46 @@ IP地址: ${ipAddress}
       console.error('[ClientIntake] Email to customer@zxqconsulting.com failed:', e);
     }
 
+    // ============================================================
+    // 修复 Bug F: 同邮箱去重检测(7 天内)
+    //  - 不阻断提交(用户可能确实填了两次不同目标市场)
+    //  - 在响应里返回 duplicateOf,前端可显示"已存在 N 份类似提交"提示
+    //  - admin 列表页可以根据这个标志高亮
+    // ============================================================
+    let duplicateOf: { count: number; latestId: string | null; latestAt: string | null } | null = null;
+    if (contactEmail && DB) {
+      try {
+        const dupResult = await DB
+          .prepare(
+            `SELECT id, created_at FROM client_intake
+             WHERE contact_email = ? AND created_at >= datetime('now', '-7 days')
+             ORDER BY created_at DESC LIMIT 5`,
+          )
+          .bind(contactEmail)
+          .all() as { results: Array<{ id: string; created_at: string }> };
+
+        if (dupResult.results && dupResult.results.length > 0) {
+          duplicateOf = {
+            count: dupResult.results.length,
+            latestId: dupResult.results[0].id,
+            latestAt: dupResult.results[0].created_at,
+          };
+          console.log(`[ClientIntake] Duplicate detected for ${contactEmail}: ${dupResult.results.length} prior submissions in 7 days`);
+        }
+      } catch (dupErr) {
+        // 去重查询失败不能影响主提交流程
+        console.error('[ClientIntake] Duplicate check failed (non-fatal):', (dupErr as Error).message);
+      }
+    }
+
     return new Response(JSON.stringify({
       success: true,
       message: '提交成功！我们将尽快审核并与您联系。',
+      duplicateOf,
     }), {
       headers: {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Origin': 'https://www.zxqconsulting.com',
       },
     });
 
@@ -360,19 +399,11 @@ IP地址: ${ipAddress}
       status: 500,
       headers: {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Origin': 'https://www.zxqconsulting.com',
       },
     });
   }
 }
 
 // 处理 OPTIONS 预检请求
-export async function onRequestOptions() {
-  return new Response(null, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
-}
+export async function onRequestOptions(context: { request: Request }) { return preflight(context.request); }

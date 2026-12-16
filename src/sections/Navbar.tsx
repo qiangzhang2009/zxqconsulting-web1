@@ -108,17 +108,6 @@ const Navbar = () => {
           <div className="hidden items-center gap-2 xl:flex">
             <LanguageSwitcher />
 
-            {/* 管理后台入口（低调） */}
-            <Link
-              to="/admin/login"
-              onClick={() => tracking.click('header_admin_entry', 'navigation')}
-              title={t('nav2.adminEntry', '管理后台')}
-              aria-label={t('nav2.adminEntry', '管理后台')}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C2473B]/15 bg-white/60 text-[#5A4A3C]/70 transition-all duration-200 hover:border-[#C2473B]/40 hover:bg-[#C2473B]/5 hover:text-[#C2473B]"
-            >
-              <ShieldCheck className="h-4 w-4" />
-            </Link>
-
             {/* 精致版 CTA */}
             <Link
               to="/diagnose"
@@ -209,16 +198,6 @@ const Navbar = () => {
               <Heart className="h-3.5 w-3.5 fill-white" />
               {t('nav2.ctaPrimary', '让小驼陪我稳稳走第一步')}
               <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-
-            {/* 管理后台入口（移动端） */}
-            <Link
-              to="/admin/login"
-              onClick={() => tracking.click('mobile_admin_entry', 'navigation')}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#C2473B]/25 bg-white px-5 py-3 text-sm font-semibold text-[#C2473B] transition-colors hover:bg-[#C2473B]/5"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              {t('nav2.adminEntry', '管理后台')}
             </Link>
           </div>
         )}

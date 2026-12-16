@@ -8,6 +8,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
+import { richHtml } from '@/lib/sanitize';
 import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -107,6 +108,7 @@ const Contact = () => {
       challenge: fd.get('challenge') as string,
       message: fd.get('message') as string,
       source_page: window.location.pathname,
+      _hp: (fd.get('_hp') as string) || '',
     };
 
     try {
@@ -166,7 +168,7 @@ const Contact = () => {
           </div>
           <h2
             className="mt-5 text-3xl font-semibold text-white md:text-5xl"
-            dangerouslySetInnerHTML={{ __html: t('contact2.title') }}
+            dangerouslySetInnerHTML={richHtml(t('contact2.title'))}
           />
           <p className="mt-5 text-lg leading-8 text-amber-50/70">
             {t('contact2.lead')}
@@ -177,7 +179,7 @@ const Contact = () => {
           {/* 左侧:联系方式 */}
           <div>
             <div ref={imageRef} className="relative mb-6 overflow-hidden rounded-[2rem] border border-[#C2473B]/25 shadow-xl">
-              <img src="/contact-bg.jpg" alt="Contact" className="h-[280px] w-full object-cover" />
+              <img loading="lazy" decoding="async" src="/contact-bg.webp" alt="Contact" className="h-[280px] w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a1612] via-[#0a1612]/20 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <div className="text-sm uppercase tracking-[0.2em] text-[#C2473B]/85">{t('brand.name', '岐黄四海')}</div>
@@ -229,6 +231,7 @@ const Contact = () => {
 
           {/* 右侧:简洁表单 */}
           <form ref={formRef} onSubmit={handleSubmit} className="rounded-[2rem] border border-[#C2473B]/20 bg-[#0d1f1a] p-6 shadow-xl backdrop-blur-sm md:p-8">
+            <input type="text" name="_hp" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <div className="mb-6">
               <h3 className="text-2xl font-semibold text-white mb-2">
                 {t('contact2.formTitle')}

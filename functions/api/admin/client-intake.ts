@@ -134,45 +134,51 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     ).bind(...params).first() as { total: number };
     const total = countResult?.total || 0;
     
-    // 获取列表 - 选择最重要的字段展示
+    // 修复 Bug F: 每行附 dup_count(同邮箱近 7 天提交数),便于在前端高亮
     const dataResult = await DB.prepare(`
-      SELECT 
-        id,
-        company_name,
-        company_name_en,
-        contact_name,
-        contact_title,
-        contact_phone,
-        contact_email,
-        contact_wechat,
-        industry,
-        product_category,
-        company_intro,
-        overseas_stage,
-        has_branch,
-        has_revenue,
-        overseas_experience,
-        target_markets,
-        priority_markets,
-        market_timeline,
-        business_model,
-        product_detail,
-        budget,
-        services,
-        service_detail,
-        advantages,
-        challenges,
-        additional_note,
-        status,
-        country,
-        ip_address,
-        created_at
-      FROM client_intake 
+      SELECT
+        ci.id,
+        ci.company_name,
+        ci.company_name_en,
+        ci.contact_name,
+        ci.contact_title,
+        ci.contact_phone,
+        ci.contact_email,
+        ci.contact_wechat,
+        ci.industry,
+        ci.product_category,
+        ci.company_intro,
+        ci.overseas_stage,
+        ci.has_branch,
+        ci.has_revenue,
+        ci.overseas_experience,
+        ci.target_markets,
+        ci.priority_markets,
+        ci.market_timeline,
+        ci.business_model,
+        ci.product_detail,
+        ci.budget,
+        ci.services,
+        ci.service_detail,
+        ci.advantages,
+        ci.challenges,
+        ci.additional_note,
+        ci.status,
+        ci.country,
+        ci.ip_address,
+        ci.created_at,
+        (SELECT COUNT(*) FROM client_intake ci2
+           WHERE ci2.contact_email = ci.contact_email
+             AND ci2.contact_email IS NOT NULL AND ci2.contact_email != ''
+             AND ci2.id != ci.id
+             AND datetime(ci2.created_at) >= datetime(ci.created_at, '-7 days')
+        ) AS dup_count
+      FROM client_intake ci
       ${whereClause}
-      ORDER BY created_at DESC
+      ORDER BY ci.created_at DESC
       LIMIT ? OFFSET ?
     `).bind(...params, limit, offset).all();
-    
+
     return new Response(JSON.stringify({
       total,
       page,

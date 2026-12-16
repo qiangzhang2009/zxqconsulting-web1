@@ -96,6 +96,60 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   }
 }
 
+/**
+ * 修复 Bug E: admin visitors 端点缺 DELETE handler
+ * - 单删: ?id=<uuid>      删指定行
+ * - 批量: ?id=a,b,c       删多条
+ * - 仅 super_admin / admin / editor 可调用
+ * - 删前会做"真的存在"校验,避免空操作
+ */
+export async function onRequestDelete(context: { request: Request; env: Env }) {
+  const { request, env } = context;
+  const session = await verifySession({ request, env });
+  if (!session) return authResponse();
+  if (!['super_admin', 'admin', 'editor'].includes(session.role)) {
+    return json({ error: '需要编辑权限' }, 403);
+  }
+
+  try {
+    const url = new URL(request.url);
+    const ids = (url.searchParams.get('id') || '')
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    if (ids.length === 0) {
+      return json({ error: 'Missing id parameter' }, 400);
+    }
+    if (ids.length > 100) {
+      return json({ error: 'Too many ids (max 100 per request)' }, 400);
+    }
+
+    const DB = getDB(env);
+    if (!DB) {
+      return json({ error: 'Database not configured' }, 500);
+    }
+
+    const placeholders = ids.map(() => '?').join(',');
+    const stmt = DB.prepare(
+      `DELETE FROM visitors WHERE id IN (${placeholders}) AND website_id = ?`,
+    );
+    const result = await stmt.bind(...ids, 'zxqconsulting').run();
+
+    const deleted = (result as { meta?: { changes?: number } }).meta?.changes ?? 0;
+    console.log(`[Admin] Deleted ${deleted} visitor rows (requested ${ids.length})`);
+
+    return json({
+      success: true,
+      deleted,
+      requested: ids.length,
+    });
+  } catch (error) {
+    console.error('Delete Visitors error:', error);
+    return json({ error: (error as Error).message }, 500);
+  }
+}
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,

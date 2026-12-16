@@ -50,6 +50,34 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       });
     }
     
+    // 确保 submissions 表存在(如果 D1 是新建的或表未迁移)
+    // 与 contact.ts 的 INSERT 对齐,只列实际使用的列(不含 city)
+    await DB.prepare(`
+      CREATE TABLE IF NOT EXISTS submissions (
+        id TEXT PRIMARY KEY,
+        website_id TEXT,
+        visitor_id TEXT,
+        name TEXT,
+        email TEXT,
+        phone TEXT,
+        company TEXT,
+        product_stage TEXT,
+        target_markets TEXT,
+        timeline TEXT,
+        challenge TEXT,
+        budget TEXT,
+        has_validation TEXT,
+        message TEXT,
+        source_page TEXT,
+        country TEXT,
+        status TEXT DEFAULT 'new',
+        ip_address TEXT,
+        notes TEXT,
+        assigned_to TEXT,
+        created_at TEXT
+      )
+    `).run();
+
     let whereClause = 'WHERE website_id = ?';
     const params: any[] = [websiteId];
     

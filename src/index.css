@@ -11,7 +11,7 @@
    📖 字体系统
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+/* Fonts loaded via <link> in index.html (parallel, non-blocking) */
 
 :root {
   --font-serif: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
@@ -27,6 +27,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* 正文 → 黑体 */
+html, body { overflow-x: clip; }
+img, video, canvas, svg { max-width: 100%; }
 body, p, span, div, button, input, select, textarea {
   font-family: var(--font-sans);
 }
@@ -831,4 +833,9 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* P1 touch targets: WCAG 2.5.8 minimum on coarse pointers */
+@media (pointer: coarse) {
+  a, button, input, select, textarea, [role="button"] { min-height: 44px; }
 }

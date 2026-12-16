@@ -1,3 +1,4 @@
+import { preflight } from '../_lib/security';
 /**
  * 报告页留言 API（仿微信公众号风格：昵称 + 内容）
  *
@@ -16,7 +17,7 @@
  */
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': 'https://www.zxqconsulting.com',
   'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With, Accept, Origin',
 };
@@ -224,6 +225,4 @@ export async function onRequest(context: { request: Request; env: Env }) {
   return err('Method not allowed', 405);
 }
 
-export async function onRequestOptions() {
-  return new Response(null, { status: 204, headers: corsHeaders });
-}
+export async function onRequestOptions(context: { request: Request }) { return preflight(context.request); }
