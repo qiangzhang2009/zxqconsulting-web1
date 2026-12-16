@@ -27,7 +27,8 @@ describe('errorReporter', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     sendBeaconMock = vi.fn().mockReturnValue(true);
-    originalSendBeacon = navigator.sendBeacon;
+    if (typeof navigator === 'undefined') vi.stubGlobal('navigator', { sendBeacon: sendBeaconMock, userAgent: 'test' });
+    originalSendBeacon = typeof navigator !== 'undefined' ? navigator.sendBeacon : undefined;
     if (typeof navigator !== 'undefined') {
       (navigator as any).sendBeacon = sendBeaconMock;
     }
