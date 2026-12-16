@@ -30,7 +30,9 @@ interface FooterGroup {
 const Footer = () => {
   const { t } = useTranslation();
 
-  const groups = t('footer2_text.groups', { returnObjects: true }) as FooterGroup[];
+  const groupsRaw = t('footer2_text.groups', { returnObjects: true }) as FooterGroup[];
+  // Hide admin entry from public footer (link lives in locale data)
+  const groups = groupsRaw.map(g => ({ ...g, links: g.links.filter(l => !l.isAdmin && !l.to.includes('/admin')) })).filter(g => g.links.length > 0);
 
   const affiliatedPlatforms = [
     {
@@ -205,7 +207,7 @@ const Footer = () => {
                     <Link
                       to={link.to}
                       onClick={() => tracking.click(`footer_${link.name}`, 'footer')}
-                      className={`group inline-flex items-center gap-1 text-sm transition-colors ${
+                      className={`group inline-flex min-h-[44px] items-center gap-1 py-2 text-sm transition-colors ${
                         link.isAdmin
                           ? 'text-[#C2473B] font-medium hover:text-[#A93B30]'
                           : 'text-[#5A4A3C] hover:text-[#2A1F18]'
