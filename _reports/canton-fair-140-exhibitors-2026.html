@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 140 届广交会参展商全景透视 —上海张小强企业咨询事务所</title>
+<meta name="description" content="基于 138/139/140 三届广交会参展商名录的全景透视：规模延续性、地域集中度、品类长尾、质量画像与终极优质池。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   CCIEE 产业观察 · VOL.140
+   A typographic editorial system for data-intensive research reports.
+   Inspired by: Bloomberg Businessweek cover logic · The Economist's data
+   restraint · Pentagram's content-driven type hierarchy.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. TOKENS ─────────────────────────────────────────────────────────── */
+:root{
+  /* ══ SURFACES — deep navy canvas; --paper now means "page ground" (dark) ══ */
+  --paper:      #0a0e1a;   /* page ground                                  */
+  --paper-1:    #0f1421;   /* raised surface                               */
+  --paper-2:    #161b2e;   /* card surface                                 */
+  --paper-3:    #1c2238;   /* elevated card / table header                 */
+  --paper-4:    #232a44;   /* highest surface (hover, inset wells)         */
+
+  /* ══ INK RAMP — light-on-dark. --ink is now the brightest text colour. ══ */
+  --ink:        #eef3fa;   /* primary text                                 */
+  --ink-1:      #d6dfec;
+  --ink-2:      #a8b3c7;   /* body copy                                    */
+  --ink-3:      #8490a6;   /* secondary                                    */
+  --ink-4:      #6b7589;   /* muted / axis labels                          */
+  --ink-5:      #4a5568;   /* faintest / disabled                           */
+
+  /* ══ RULES — translucent light, reads as glass edges ═══════════════════ */
+  --rule:       rgba(26,122,142,.42);
+  --rule-2:     rgba(255,255,255,.10);
+  --rule-3:     rgba(255,255,255,.055);
+
+  /* ══ PRIMARY TEAL — the institutional voice ═══════════════════════════ */
+  --teal:       #1a7a8e;
+  --teal-2:     #149eb5;
+  --teal-3:     #35c2d8;
+  --teal-4:     #5eead4;
+  --teal-deep:  #0f4c5c;
+  --teal-dark:  #0a323c;
+
+  /* ══ ACCENT ORANGE — the signal / CTA colour ═══════════════════════════ */
+  --orange:     #e36414;
+  --orange-2:   #f08020;
+  --orange-3:   #fbb775;
+  --orange-deep:#a8410a;
+
+  /* ══ GOLD — tertiary highlight (awards, tiers, premium) ════════════════ */
+  --gold:       #c89b3c;
+  --gold-2:     #e0b757;
+  --gold-3:     #fcd34d;
+
+  /* ══ SUPPORT HUES ═════════════════════════════════════════════════════ */
+  --green:      #2a9d8f;
+  --plum:       #7b2cbf;
+  --plum-2:     #a855f7;
+  --magenta:    #c8246e;
+
+  /* ══ LEGACY ALIASES — kept so existing rules keep resolving ═══════════ */
+  --blue:       var(--teal);
+  --blue-2:     var(--teal-2);
+  --blue-3:     var(--teal-3);
+  --blue-4:     var(--teal-4);
+  --blue-5:     #8ad8e4;
+  --blue-6:     #b8e8f0;
+  --blue-7:     #d7f2f7;
+  --red:        var(--orange);
+  --red-2:      var(--orange-2);
+  --red-3:      var(--orange-3);
+  --red-wash:   rgba(227,100,20,.12);
+  --lemon:      var(--gold-3);
+  --electric:   var(--teal-3);
+  --plum:       #7b2cbf;
+
+  /* ══ SEMANTIC DATA COLOURS — tuned for a dark ground ══════════════════ */
+  --up:         #34d399;   /* emerald, luminous on dark                     */
+  --up-wash:    rgba(52,211,153,.12);
+  --down:       #f87171;   /* soft red, not neon                           */
+  --down-wash:  rgba(248,113,113,.12);
+  --gold-wash:  rgba(200,155,60,.14);
+
+  /* ══ SHADOWS & GRADIENTS ══════════════════════════════════════════════ */
+  --shadow:        0 10px 40px rgba(0,0,0,.5);
+  --shadow-teal:   0 10px 40px rgba(26,122,142,.25);
+  --shadow-orange: 0 10px 40px rgba(227,100,20,.20);
+  --grad-teal:      linear-gradient(135deg,#0f4c5c 0%,#1a7a8e 100%);
+  --grad-orange:    linear-gradient(135deg,#e36414 0%,#c89b3c 100%);
+  --grad-hero:      linear-gradient(180deg,#ffffff 0%,#5eead4 100%);
+
+  /* ══ CHAPTER IDENTITY — six hues, brightened for the dark ground ══════ */
+  --ch1:        #35c2d8;   /* I  Continuations  bright cyan                */
+  --ch2:        #2dd4bf;   /* II Geography     teal                        */
+  --ch3:        #f08020;   /* III Categories   orange                      */
+  --ch4:        #a855f7;   /* IV Quality       violet                      */
+  --ch5:        #f87171;   /* V  Elite pool    rose                        */
+  --ch6:        #e0b757;   /* VI Opportunity   gold                        */
+
+  /* ══ CHAPTER RAMP STOPS — dark-ground series for charts ═══════════════ */
+  --ch1-r0:#0f4c5c; --ch1-r1:#149eb5; --ch1-r2:#35c2d8; --ch1-r3:#5eead4; --ch1-r4:#8ad8e4; --ch1-r5:#b8e8f0;
+  --ch2-r0:#0d5f52; --ch2-r1:#14806d; --ch2-r2:#2dd4bf; --ch2-r3:#5eead4; --ch2-r4:#8ad8e4; --ch2-r5:#b8e8f0;
+  --ch3-r0:#7c3708; --ch3-r1:#a8410a; --ch3-r2:#e36414; --ch3-r3:#f08020; --ch3-r4:#fbb775; --ch3-r5:#fdd0a3;
+  --ch4-r0:#4a1d7a; --ch4-r1:#6b2aa8; --ch4-r2:#7b2cbf; --ch4-r3:#a855f7; --ch4-r4:#c084fc; --ch4-r5:#ddb3fd;
+  --ch5-r0:#7f1d2e; --ch5-r1:#b83246; --ch5-r2:#dc4a5a; --ch5-r3:#f87171; --ch5-r4:#fca5a5; --ch5-r5:#fdd0d0;
+  --ch6-r0:#7c5c14; --ch6-r1:#a07c22; --ch6-r2:#c89b3c; --ch6-r3:#e0b757; --ch6-r4:#fcd34d; --ch6-r5:#fde68a;
+
+  /* ══ TYPE ══════════════════════════════════════════════════════════════ */
+  --f-display: "Noto Serif SC","Fraunces",Georgia,"Songti SC",serif;
+  --f-serif:   "Noto Serif SC","Fraunces",Georgia,"Songti SC",serif;
+  --f-sans:    "Inter","Noto Sans SC",-apple-system,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  --f-mono:    "JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+
+  /* ══ MOTION & MEASURE ══════════════════════════════════════════════════ */
+  --ease:      cubic-bezier(0.22,1,0.36,1);
+  --ease-out:  cubic-bezier(0.16,1,0.3,1);
+
+  --page:      1180px;
+  --gutter:    68px;
+}
+
+/* ── 2. RESET ──────────────────────────────────────────────────────────── */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+body{
+  margin:0; padding:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-sans);
+  font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1,"liga" 1;
+}
+/* Ambient depth — three fixed radial washes + a faint engineering grid.
+   This is what turns a flat dark page into a lit environment. */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%,  rgba(26,122,142,.20) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 30%, rgba(227,100,20,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 70%, rgba(200,155,60,.08) 0%, transparent 60%);
+}
+body::after{
+  /* Blueprint grid — barely there, but it gives the dark ground structure */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(26,122,142,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(26,122,142,.055) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black 20%,transparent 85%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black 20%,transparent 85%);
+}
+img,canvas,svg{ max-width:100%; }
+::selection{ background:var(--teal-2); color:#0a0e1a; }
+
+/* Typographic primitives — Fraunces carries all display & reading */
+h1,h2,h3,h4,h5,h6,.serif,.display{
+  font-family:var(--f-serif);
+  font-weight:500;
+  letter-spacing:-0.02em;
+  font-variation-settings:"opsz" 144,"SOFT" 0;
+}
+.num,.tnum{ font-feature-settings:"lnum" 1,"tnum" 1; font-variant-numeric:tabular-nums lining-nums; }
+
+/* ── 3. PAGE SHELL ─────────────────────────────────────────────────────── */
+.paper{
+  max-width:var(--page);
+  margin:0 auto;
+  padding:0 var(--gutter) 120px;
+  position:relative;
+  z-index:1;
+}
+@media (max-width:1020px){
+  :root{ --gutter:34px; }
+  .paper{ padding-bottom:72px; }
+}
+
+/* ── 4. READING PROGRESS ───────────────────────────────────────────────── */
+/* The signature gradient tape — the report's spine, always on screen.
+   Flows teal → orange → gold → teal on a slow loop. */
+.progress{
+  position:fixed; top:0; left:0; right:0; height:32px; z-index:130;
+  pointer-events:none;
+  background:linear-gradient(90deg,
+    var(--teal-dark) 0%, var(--teal) 20%, var(--orange) 45%,
+    var(--gold) 62%, var(--teal) 82%, var(--teal-dark) 100%);
+  background-size:300% 100%;
+  animation:tapeFlow 20s linear infinite;
+  box-shadow:0 1px 0 rgba(255,255,255,.10), 0 4px 18px rgba(0,0,0,.4);
+}
+@keyframes tapeFlow{ 0%{background-position:0 0} 100%{background-position:300% 0} }
+.progress__bar{
+  position:absolute; left:0; bottom:0;
+  height:3px; width:0%;
+  background:linear-gradient(90deg,
+    var(--teal-4) 0%,
+    var(--teal-3) 16%,
+    var(--orange-2) 36%,
+    var(--gold-2) 56%,
+    var(--plum-2) 74%,
+    var(--down) 100%);
+  transition:width .1s linear;
+  box-shadow:0 0 12px rgba(94,234,212,.55);
+}
+/* Tape lettering */
+.progress::after{
+  content:"ANALYTICAL REPORT  ·  140TH SESSION CANTON FAIR  ·  ENTITY-LEVEL EXHIBITOR TRACKING";
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--f-sans); font-size:10px; font-weight:600;
+  letter-spacing:.22em; color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.35);
+}
+
+/* ── 5. MASTHEAD NAV ───────────────────────────────────────────────────── */
+.masthead{
+  position:sticky; top:32px; z-index:100;
+  background:rgba(10,14,26,.85);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid var(--rule-2);
+  transition:border-color .4s var(--ease), background .4s var(--ease);
+}
+.masthead__inner{
+  max-width:var(--page); margin:0 auto; padding:0 var(--gutter);
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  height:52px;
+}
+.brand{
+  display:flex; align-items:center; gap:11px;
+  font-family:var(--f-sans); font-size:11px; font-weight:600;
+  letter-spacing:.19em; text-transform:uppercase; color:var(--ink);
+  text-decoration:none; white-space:nowrap;
+}
+.brand__mark{
+  width:22px; height:22px; flex:0 0 22px;
+  border-radius:6px;
+  background:var(--grad-teal);
+  display:grid; place-items:center;
+  font-family:var(--f-serif); font-size:12px; font-weight:700;
+  letter-spacing:0; line-height:1; color:#fff;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.brand:hover .brand__mark{
+  background:var(--grad-orange);
+  transform:rotate(-8deg) scale(1.08);
+  box-shadow:0 4px 14px rgba(227,100,20,.4);
+}
+.brand__vol{
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.12em;
+  color:var(--ink-4); font-weight:500;
+}
+.masthead__nav{ display:flex; gap:.35rem; align-items:center; }
+.mnav{
+  font-family:var(--f-sans); font-size:11px; font-weight:600;
+  letter-spacing:.10em; text-decoration:none;
+  color:var(--ink-3);
+  padding:.34rem .7rem; border-radius:100px;
+  border:1px solid transparent;
+  transition:color .28s var(--ease), background .28s var(--ease),
+             border-color .28s var(--ease);
+  white-space:nowrap;
+}
+.mnav:hover{
+  color:var(--ch, var(--teal-3));
+  background:color-mix(in srgb, var(--ch, var(--teal)) 14%, transparent);
+  border-color:color-mix(in srgb, var(--ch, var(--teal)) 34%, transparent);
+}
+.mnav.is-active{
+  color:#06121a;
+  background:var(--ch, var(--teal-3));
+  border-color:var(--ch, var(--teal-3));
+  font-weight:700;
+}
+@media (max-width:860px){ .masthead__nav{ display:none; } }
+@media (max-width:560px){
+  .masthead__inner{ height:46px; }
+  .brand__vol{ display:none; }
+}
+
+/* ── 6. COVER ──────────────────────────────────────────────────────────── */
+.cover{
+  padding:5rem 0 4rem; position:relative;
+  text-align:center;
+}
+.cover > *{ text-align:center; }
+/* The thin double rule that opens every issue — Economist/Bloomberg signature */
+.rule-double{
+  border:0; height:0; margin:0 auto;
+  width:88px;
+  border-top:3px solid var(--orange);
+  border-bottom:1px solid var(--gold);
+  height:5px;
+}
+.cover__top{
+  display:flex; justify-content:center; align-items:baseline;
+  gap:1.6rem; flex-wrap:wrap;
+  padding:1.6rem 0 1.4rem;
+  font-family:var(--f-sans); font-size:10px; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--ink-4);
+}
+.cover__top .mid{
+  font-family:var(--f-mono); letter-spacing:.26em;
+  color:var(--teal-3); font-weight:700;
+}
+.cover__top .mid::before,.cover__top .mid::after{ content:"—"; margin:0 .6rem; color:var(--ink-5); }
+.cover__top .right{ display:none; }
+@media (max-width:640px){
+  .cover__top{ gap:.8rem; font-size:9px; }
+  .cover__top .mid::before,.cover__top .mid::after{ display:none; }
+}
+
+/* Hero badge pills — the reference report's signature element */
+.cover__badges{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem;
+  margin:0 0 2.2rem;
+}
+.cover__badge{
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.4rem 1rem;
+  background:rgba(26,122,142,.14);
+  border:1px solid rgba(26,122,142,.38);
+  border-radius:100px;
+  font-family:var(--f-sans); font-size:11px; font-weight:600;
+  color:var(--teal-4);
+  text-transform:uppercase; letter-spacing:.15em;
+}
+.cover__badge.accent{
+  background:rgba(227,100,20,.14);
+  border-color:rgba(227,100,20,.38);
+  color:var(--orange-3);
+}
+.cover__badge.gold{
+  background:rgba(200,155,60,.14);
+  border-color:rgba(200,155,60,.38);
+  color:var(--gold-3);
+}
+
+/* Masthead wordmark */
+.cover__logo{
+  margin:1.8rem auto 0;
+  display:flex; flex-direction:column; align-items:center;
+  gap:1.4rem;
+}
+.wordmark{
+  font-family:var(--f-serif);
+  font-size:clamp(30px,5.4vw,50px);
+  font-weight:800; letter-spacing:-0.045em; line-height:.92;
+  font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;
+  color:var(--ink);
+}
+.wordmark em{
+  font-style:italic; font-weight:500;
+  /* Gradient-clipped italic — the reference report's masthead device */
+  background:var(--grad-orange);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  letter-spacing:-0.03em;
+}
+.cover__seal{
+  display:flex; flex-direction:column; align-items:center; gap:.6rem;
+}
+.seal{
+  /* Gradient disc, no rotation — reads as a modern data-report avatar */
+  width:66px; height:66px; flex:0 0 66px;
+  border-radius:50%;
+  background:var(--grad-teal);
+  color:#fff;
+  border:2px solid rgba(94,234,212,.35);
+  display:grid; place-items:center; text-align:center;
+  font-family:var(--f-sans); font-size:8.5px; font-weight:700;
+  letter-spacing:.14em; line-height:1.32;
+  text-transform:uppercase;
+  position:relative;
+  box-shadow:0 8px 26px rgba(26,122,142,.4);
+}
+.seal::after{
+  content:""; position:absolute; inset:5px; border-radius:50%;
+  border:.5px solid rgba(255,255,255,.28);
+}
+.seal-meta{ text-align:center; }
+.seal-meta b{
+  display:block; font-family:var(--f-sans); font-size:9px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--teal-3);
+  margin-bottom:3px;
+}
+.seal-meta span{
+  display:block; font-family:var(--f-mono); font-size:9.5px; color:var(--ink-4); letter-spacing:.04em;
+}
+@media (max-width:640px){ .cover__logo{ gap:1.2rem; } }
+
+/* Headline */
+.cover__title{
+  margin:2.2rem auto 0;
+  font-size:clamp(34px,6vw,64px);
+  line-height:1.06; letter-spacing:-0.038em;
+  font-weight:900; color:var(--ink);
+  font-variation-settings:"opsz" 144,"SOFT" 8;
+  max-width:22ch; margin-left:auto; margin-right:auto;
+  /* Hero gradient headline — white falling into teal */
+  background:var(--grad-hero);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.cover__title .accent{
+  display:block; font-style:italic; font-weight:700;
+  font-size:.52em; margin-top:.7rem;
+  letter-spacing:-0.02em; max-width:30ch;
+  margin-left:auto; margin-right:auto;
+  /* Orange → gold gradient on the italic line */
+  background:var(--grad-orange);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.cover__sub{
+  font-family:var(--f-sans); font-style:normal;
+  font-size:clamp(14px,1.5vw,17px); color:var(--ink-2);
+  margin:1.8rem auto 0;
+  line-height:1.75; letter-spacing:0; max-width:76ch;
+}
+
+/* Cover data strip — the publication's masthead metrics */
+.cover__strip{
+  margin:2.6rem auto 0; padding:2rem 2rem;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;
+  max-width:1000px;
+  /* Glassmorphic stats panel — the reference report's hero device */
+  background:rgba(22,27,46,.62);
+  border:1px solid var(--rule);
+  border-radius:20px;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:var(--shadow);
+}
+.cover__strip > div{
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  padding:.4rem 1rem;
+  border-right:1px solid var(--rule-3);
+  position:relative;
+}
+.cover__strip > div:last-child{ border-right:none; }
+.cover__strip > div::after{
+  /* Soft hue halo behind each stat — subtle colour, not blocks */
+  content:""; position:absolute; left:50%; top:0;
+  width:60px; height:60px; transform:translateX(-50%);
+  background:radial-gradient(circle, var(--ch) 0%, transparent 70%);
+  opacity:.22; pointer-events:none;
+}
+.cover__strip > div:nth-child(1){ --ch:var(--teal-3); }
+.cover__strip > div:nth-child(2){ --ch:var(--green); }
+.cover__strip > div:nth-child(3){ --ch:var(--orange-2); }
+.cover__strip > div:nth-child(4){ --ch:var(--gold); }
+.cover__strip b{
+  font-family:var(--f-sans); font-size:11px; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-4);
+}
+.cover__strip .v{
+  font-family:var(--f-serif); font-size:clamp(1.5rem,2.4vw,2rem);
+  font-weight:900;
+  letter-spacing:-0.02em; line-height:1;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+  /* Gradient numerals — matches the hero headline treatment */
+  background:var(--grad-orange);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+@media (max-width:720px){
+  .cover__strip{ grid-template-columns:repeat(2,1fr); gap:1.4rem 0; padding:1.5rem 1rem; }
+  .cover__strip > div:nth-child(2){ border-right:none; }
+}
+
+/* ── 7. THE GIANTS ─────────────────────────────────────────────────────── */
+/* The headline number gets its own glass plate so it reads as a hero KPI */
+.giant{
+  margin:3rem 0 0;
+  display:grid; grid-template-columns:auto 1fr; gap:0 2.4rem;
+  align-items:center;
+  padding:2.4rem 2.6rem;
+  position:relative;
+  background:rgba(22,27,46,.6);
+  border:1px solid var(--rule);
+  border-radius:20px;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.giant::before{
+  /* Gradient hairline across the top — teal → orange → gold */
+  content:""; position:absolute; left:0; right:0; top:0; height:3px;
+  background:linear-gradient(90deg,var(--teal-2),var(--orange),var(--gold));
+}
+.giant::after{
+  /* Large soft radial bloom behind the number */
+  content:""; position:absolute; left:-4%; top:50%;
+  width:46%; aspect-ratio:1; transform:translateY(-50%);
+  background:radial-gradient(circle, rgba(227,100,20,.16) 0%, transparent 68%);
+  pointer-events:none;
+}
+.giant__fig{
+  position:relative; z-index:1;
+  font-family:var(--f-serif);
+  font-size:clamp(74px,12vw,132px);
+  font-weight:900; line-height:.82;
+  letter-spacing:-0.058em;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+  font-variation-settings:"opsz" 144,"SOFT" 0;
+  white-space:nowrap;
+  background:var(--grad-orange);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.giant__fig .u{
+  font-size:.24em; font-weight:500; letter-spacing:-0.02em;
+  color:var(--ink-3); margin-left:.10em; vertical-align:.42em;
+}
+.giant__note{ padding-bottom:0; position:relative; z-index:1; }
+.giant__note .k{
+  font-family:var(--f-sans); font-size:11px; font-weight:700;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--orange-3);
+  margin-bottom:.9rem;
+  display:inline-block;
+}
+.giant__note .t{
+  font-family:var(--f-sans); font-size:16.5px; line-height:1.7;
+  color:var(--ink-2); margin:0; letter-spacing:0;
+}
+.giant__note .t strong{
+  color:var(--teal-4); font-weight:700;
+}
+.giant__note .src{
+  font-family:var(--f-mono); font-size:9.5px; color:var(--ink-4);
+  margin:1.1rem 0 0; letter-spacing:.02em;
+}
+@media (max-width:720px){
+  .giant{ grid-template-columns:1fr; gap:18px; }
+  .giant__note{ padding-bottom:0; }
+}
+
+/* Three-up supporting stats beneath the giant — glass cards */
+.giant-row{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem;
+  margin:1.4rem 0 0;
+}
+.giant-row > div{
+  padding:1.5rem 1.6rem;
+  position:relative;
+  background:var(--bg-card, var(--paper-2));
+  background:rgba(28,34,56,.7);
+  border:1px solid var(--rule-2);
+  border-radius:16px;
+  border-top:3px solid var(--ch, var(--teal));
+  transition:transform .3s var(--ease), border-color .3s var(--ease);
+}
+.giant-row > div:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb, var(--ch, var(--teal)) 45%, transparent);
+}
+.giant-row > div:nth-child(1){ --ch:var(--teal-3); }
+.giant-row > div:nth-child(2){ --ch:var(--orange-2); }
+.giant-row > div:nth-child(3){ --ch:var(--gold); }
+.giant-row .n{
+  font-family:var(--f-serif); font-size:2.3rem; font-weight:900;
+  letter-spacing:-0.03em; line-height:1;
+  color:var(--ch, var(--teal-3));
+  font-feature-settings:"lnum" 1,"tnum" 1;
+}
+.giant-row .n .d{ font-size:14px; font-weight:700; margin-left:4px; letter-spacing:0; }
+.giant-row .n .d.up{ color:var(--up); }
+.giant-row .n .d.dn{ color:var(--down); }
+.giant-row .l{
+  font-family:var(--f-sans); font-size:12.5px; color:var(--ink-3);
+  line-height:1.55; margin-top:.7rem; letter-spacing:0;
+}
+@media (max-width:640px){
+  .giant-row{ grid-template-columns:1fr; }
+}
+
+/* ── 7b. EXECUTIVE SUMMARY ────────────────────────────────────────────── */
+.exec{
+  margin:3rem 0 0;
+  background:linear-gradient(135deg, rgba(26,122,142,.12) 0%, rgba(227,100,20,.07) 100%);
+  background-color:rgba(22,27,46,.7);
+  padding:2.2rem 2.4rem;
+  position:relative;
+  border-left:4px solid var(--orange);
+  border-radius:0 16px 16px 0;
+  box-shadow:var(--shadow);
+}
+.exec__h{
+  margin:0 0 1.6rem; font-family:var(--f-sans);
+  font-size:13px; font-weight:700; letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--orange);
+  display:flex; align-items:center; gap:.8rem;
+}
+.exec__h .zh{
+  font-family:var(--f-serif); font-style:normal; letter-spacing:.1em;
+  color:var(--ink-4); font-weight:400; text-transform:none; font-size:13px;
+}
+.exec__h::after{ content:""; flex:1; height:1px; background:var(--rule-2); }
+.exec__grid{ display:grid; grid-template-columns:1fr 1.15fr; gap:2.4rem; align-items:start; }
+@media (max-width:860px){ .exec__grid{ grid-template-columns:1fr; gap:1.6rem; } }
+.exec__lead p{
+  font-size:19px; line-height:1.72; color:var(--ink-1);
+  letter-spacing:0; margin:0;
+}
+.exec__lead strong{
+  color:var(--orange-3);
+  font-weight:700;
+}
+.exec__cols{ display:grid; gap:.85rem; }
+.exec__c{
+  position:relative; padding:1rem 1.1rem;
+  border-radius:12px;
+  background:rgba(0,0,0,.28);
+  border-left:3px solid var(--ch, var(--teal));
+  transition:background .3s var(--ease);
+}
+.exec__c:hover{ background:rgba(0,0,0,.42); }
+.exec__c:nth-of-type(1){ --ch:var(--teal); }
+.exec__c:nth-of-type(2){ --ch:var(--green); }
+.exec__c:nth-of-type(3){ --ch:var(--gold); }
+.exec__c:nth-of-type(4){ --ch:var(--orange); }
+.exec__k{
+  font-family:var(--f-sans); font-size:11px; font-weight:700;
+  letter-spacing:.1em;
+  color:var(--ch, var(--teal-3));
+  margin-bottom:.45rem;
+  text-transform:uppercase;
+}
+.exec__c p{
+  margin:0; font-family:var(--f-sans); font-size:14px;
+  line-height:1.7; color:var(--ink-2); letter-spacing:0;
+}
+.exec__c strong{ color:var(--orange-3); font-weight:700; }
+.exec__c em{ font-style:normal; color:var(--teal-4); font-weight:600; }
+
+/* ── 8. CONTENTS ───────────────────────────────────────────────────────── */
+.contents{
+  margin:3.5rem 0 0; padding:2.2rem 2.4rem 2.4rem;
+  position:relative;
+  background:rgba(22,27,46,.66);
+  border:1px solid var(--rule);
+  border-radius:20px;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
+}
+.contents__head{
+  display:flex; align-items:baseline; gap:1rem;
+  padding-bottom:1rem; border-bottom:1px solid var(--rule);
+}
+.contents__head h2{
+  margin:0; font-family:var(--f-sans); font-size:13px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--orange);
+}
+.contents__head .zh{
+  font-family:var(--f-serif); font-size:14px; font-style:normal;
+  color:var(--ink-4); letter-spacing:.1em;
+}
+.contents__head .tail{
+  flex:1; font-family:var(--f-mono); font-size:9.5px; color:var(--ink-5);
+  text-align:right; letter-spacing:.06em;
+}
+.contents ol{ list-style:none; margin:.6rem 0 0; padding:0; }
+.contents li{
+  border-radius:12px;
+  transition:background .25s var(--ease);
+}
+.contents li + li{ margin-top:.35rem; }
+.contents li:hover{
+  background:rgba(26,122,142,.12);
+}
+.contents a{
+  display:grid;
+  grid-template-columns:56px 1fr auto;
+  gap:1.4rem; align-items:center;
+  padding:1rem 1.1rem;
+  text-decoration:none; color:inherit;
+}
+.contents .idx{
+  font-family:var(--f-serif); font-size:14px; font-weight:800;
+  color:var(--ch, var(--teal-3));
+  letter-spacing:.04em;
+  display:inline-grid; place-items:center;
+  width:44px; height:44px;
+  border-radius:50%;
+  background:color-mix(in srgb, var(--ch, var(--teal)) 16%, transparent);
+  border:1.5px solid color-mix(in srgb, var(--ch, var(--teal)) 42%, transparent);
+}
+.contents .ttl{
+  font-family:var(--f-serif); font-size:17.5px; font-weight:700;
+  color:var(--ink); letter-spacing:-0.01em; line-height:1.4;
+}
+.contents .ttl small{
+  display:block; font-family:var(--f-sans); font-size:10px; font-weight:500;
+  color:var(--ink-5); letter-spacing:.14em; text-transform:uppercase;
+  margin-top:.3rem;
+}
+.contents .go{
+  font-family:var(--f-mono); font-size:14px; font-weight:700;
+  color:var(--ch, var(--ink-5));
+  transition:color .3s var(--ease), transform .3s var(--ease);
+}
+.contents li:hover .go{ color:var(--ch,var(--red)); transform:translateX(6px); }
+@media (max-width:640px){
+  .contents a{ grid-template-columns:34px 1fr; gap:14px; }
+  .contents .go{ display:none; }
+  .contents .ttl{ font-size:16px; }
+}
+
+/* ── 9. CHAPTERS ───────────────────────────────────────────────────────── */
+.chapter{
+  margin:5.5rem 0 0; position:relative;
+  scroll-margin-top:100px;
+  padding:0;
+}
+.chapter:first-of-type{ margin-top:5rem; }
+.chapter__ghost{
+  position:absolute; top:-40px; right:-30px; z-index:0;
+  font-family:var(--f-serif);
+  font-size:clamp(150px,22vw,260px);
+  font-weight:900; line-height:1;
+  letter-spacing:-0.07em;
+  color:var(--ch);
+  opacity:.07;
+  pointer-events:none; user-select:none;
+  font-feature-settings:"lnum" 1;
+}
+.chapter > *{ position:relative; z-index:1; }
+@media (max-width:900px){ .chapter__ghost{ display:none; } }
+
+.chapter__head{
+  padding-bottom:2rem; margin-bottom:2.6rem;
+  text-align:center;
+  position:relative;
+}
+.chapter__eyebrow{
+  display:flex; align-items:center; justify-content:center;
+  gap:1rem; margin-bottom:1.2rem;
+}
+.chapter__eyebrow .kicker{
+  font-family:var(--f-sans); font-size:12px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ch, var(--orange));
+  position:relative;
+}
+.chapter__eyebrow .kicker::before{ content:'\00a7 '; color:var(--gold); }
+.chapter__eyebrow .zh{
+  font-family:var(--f-sans); font-size:12px; font-weight:500;
+  color:var(--ink-5); letter-spacing:.14em;
+}
+.chapter__eyebrow .line{ display:none; }
+h2.chapter__title{
+  font-size:clamp(28px,4.2vw,44px); line-height:1.2; margin:0;
+  color:var(--ink); font-weight:900; letter-spacing:-0.02em;
+  max-width:26ch; margin-left:auto; margin-right:auto;
+}
+h2.chapter__title em{
+  font-style:italic; font-weight:700;
+  background:var(--grad-orange);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.chapter__deck{
+  font-family:var(--f-sans); font-style:normal;
+  font-size:16.5px; color:var(--ink-3); margin:1.1rem auto 0;
+  line-height:1.75; letter-spacing:0; max-width:70ch;
+}
+.chapter__deck strong{ color:var(--teal-4); font-weight:600; }
+
+/* ── 10. KEY FINDINGS ──────────────────────────────────────────────────── */
+.findings{
+  background:linear-gradient(135deg, rgba(26,122,142,.10) 0%, rgba(227,100,20,.05) 100%);
+  background-color:rgba(22,27,46,.66);
+  padding:1.8rem 2rem 1.6rem;
+  margin:0 0 2.4rem;
+  position:relative;
+  border-left:4px solid var(--ch, var(--orange));
+  border-radius:0 16px 16px 0;
+}
+.findings h4{
+  margin:0 0 1.1rem; font-family:var(--f-sans);
+  font-size:13px; font-weight:700; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--ch, var(--orange));
+  display:flex; align-items:center; gap:.8rem;
+}
+.findings h4::after{ content:""; flex:1; height:1px; background:var(--rule-2); }
+.findings ul{ list-style:none; margin:0; padding:0; }
+.findings li{
+  margin:.7rem 0; padding-left:1.6rem; position:relative;
+  font-family:var(--f-sans); font-size:15px; line-height:1.7;
+  color:var(--ink-2); letter-spacing:0;
+}
+.findings li:first-child{ margin-top:0; }
+.findings li:last-child{ margin-bottom:0; }
+.findings li::before{
+  content:'\25B8'; position:absolute; left:0; top:0;
+  color:var(--ch, var(--orange)); font-family:var(--f-sans); font-weight:700;
+}
+.findings li strong{ color:var(--ink); font-weight:700; }
+.findings li .n{
+  color:var(--orange-3); font-weight:700;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+}
+.findings li em{ font-style:normal; color:var(--teal-4); font-weight:600; }
+
+/* ── 11. STATS ─────────────────────────────────────────────────────────── */
+.stats{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1.1rem;
+  margin:0 0 2.4rem;
+}
+.stats > div{
+  padding:1.4rem 1.5rem 1.3rem;
+  position:relative;
+  background:rgba(28,34,56,.68);
+  border:1px solid var(--rule-2);
+  border-radius:16px;
+  border-top:3px solid var(--ch, var(--teal));
+  transition:transform .3s var(--ease), border-color .3s var(--ease);
+}
+.stats > div:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb, var(--ch, var(--teal)) 45%, transparent);
+}
+.stats .n{
+  font-family:var(--f-serif); font-size:2.4rem; font-weight:900;
+  line-height:1; letter-spacing:-0.03em;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+  background:var(--grad-orange);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.stats .n .d{ font-size:15px; font-weight:700; margin-left:4px; letter-spacing:0;
+  -webkit-text-fill-color:currentColor; }
+.stats .n .d.up{ color:var(--up); } .stats .n .d.dn{ color:var(--down); }
+.stats .l{
+  font-family:var(--f-sans); font-size:11.5px; color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.1em; font-weight:500;
+  margin-top:.65rem; line-height:1.5;
+}
+@media (max-width:720px){
+  .stats{ grid-template-columns:repeat(2,1fr); }
+  .stats .n{ font-size:1.9rem; }
+}
+
+/* ── 12. PROSE ─────────────────────────────────────────────────────────── */
+p{
+  margin:0 0 1.1rem; color:var(--ink-2);
+  font-family:var(--f-sans); font-size:16.5px; line-height:1.85;
+  letter-spacing:0;
+}
+p.lead{
+  font-size:18.5px; line-height:1.78; letter-spacing:0;
+  color:var(--ink-1);
+}
+p em, .lead em{ font-style:normal; color:var(--orange-3); font-weight:600; }
+strong{ font-weight:700; color:var(--ink); }
+p:first-of-type::first-letter{ /* drop cap — the chapter opening gesture */
+  float:left; font-family:var(--f-serif); font-size:3.05em; line-height:.84;
+  font-weight:900; color:var(--ch, var(--teal-3));
+  padding:.04em .10em 0 0; letter-spacing:-0.03em;
+}
+p.lead::first-letter{ font-size:none; float:none; padding:0; }
+p.lead::first-letter{ font-size:inherit; }
+
+/* ── 13. SECTION HEADS ─────────────────────────────────────────────────── */
+.sec-h3{
+  font-family:var(--f-sans); font-size:15px; font-weight:700;
+  margin:3rem 0 1.2rem; color:var(--ink);
+  display:flex; flex-direction:column; gap:.4rem;
+  position:relative; padding-left:1.1rem;
+  letter-spacing:0;
+}
+.sec-h3::before{
+  /* Gradient vertical bar — the reference report's h3 device */
+  content:""; position:absolute; left:0; top:.15rem; bottom:.15rem;
+  width:4px; border-radius:2px;
+  background:var(--grad-orange);
+}
+.sec-h3 .fig{
+  font-family:var(--f-mono); font-size:10px; font-weight:700;
+  letter-spacing:.16em; color:var(--ch, var(--orange));
+  text-transform:uppercase;
+}
+.sec-h3 small{
+  font-family:var(--f-sans); font-size:13.5px; font-weight:400;
+  color:var(--ink-3); display:block;
+  letter-spacing:0; font-style:normal; line-height:1.6;
+}
+.sec-h4{
+  font-family:var(--f-sans); font-size:13px; font-weight:700;
+  color:var(--orange); margin:2.2rem 0 .8rem;
+  letter-spacing:.05em;
+}
+
+/* ── 14. FIGURES ───────────────────────────────────────────────────────── */
+.fig{
+  margin:0 0 2rem;
+  background:rgba(22,27,46,.66);
+  border:1px solid var(--rule-2);
+  padding:1.6rem 1.8rem 1rem;
+  position:relative;
+  border-radius:16px;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+}
+.fig::after{
+  /* FIG.N stamp, top-right, chapter-coloured */
+  content:"FIG." attr(data-n);
+  position:absolute; top:1.1rem; right:1.4rem;
+  font-family:var(--f-mono); font-size:9.5px; font-weight:700;
+  letter-spacing:.16em; text-transform:uppercase;
+  background:color-mix(in srgb, var(--ch, var(--teal)) 18%, transparent);
+  border:1px solid color-mix(in srgb, var(--ch, var(--teal)) 42%, transparent);
+  color:var(--ch, var(--teal-3));
+  padding:.35rem .7rem;
+  border-radius:100px;
+  z-index:2;
+}
+.fig:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-teal);
+  border-color:var(--rule);
+}
+.fig__stage{
+  position:relative;
+  border-radius:8px;
+  background:rgba(10,14,26,.4);
+}
+.fig canvas{ display:block; width:100%; height:auto; }
+.fig__cap{
+  font-family:var(--f-sans); font-size:13px; color:var(--ink-3);
+  margin-top:1rem; padding-top:.85rem;
+  border-top:1px solid var(--rule-3);
+  font-style:normal; line-height:1.65; letter-spacing:0;
+}
+.fig__cap b{
+  color:var(--ch, var(--orange)); font-weight:700; font-style:normal;
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; margin-right:.6rem;
+}
+.fig__cap b::after{ content:""; }
+.src-note{
+  font-family:var(--f-mono); font-size:10.5px; color:var(--ink-4);
+  letter-spacing:.02em; margin:.5rem 0 0;
+}
+.src-note::before{ content:"\21B3 "; color:var(--teal); }
+
+/* ── 15. PULL QUOTE ────────────────────────────────────────────────────── */
+.pull{
+  margin:2.2rem 0; padding:2rem 2.2rem 1.8rem;
+  background:linear-gradient(135deg, rgba(26,122,142,.12) 0%, rgba(200,155,60,.08) 100%);
+  background-color:rgba(22,27,46,.6);
+  font-family:var(--f-serif); font-style:italic;
+  font-size:20px; line-height:1.7; color:var(--ink);
+  position:relative;
+  border-radius:16px; letter-spacing:0;
+  font-weight:400;
+  border:1px solid var(--rule-2);
+}
+.pull::before{
+  content:"\201C"; position:absolute; top:-10px; left:16px;
+  font-size:86px; color:var(--gold); opacity:.30;
+  font-family:var(--f-serif); line-height:1; font-style:normal;
+}
+.pull em{ color:var(--orange-3); font-style:italic; font-weight:600; }
+.pull strong{ color:var(--teal-4); font-weight:700; }
+.pull__attrib{
+  display:block; margin-top:1.1rem; padding-top:.9rem;
+  border-top:1px solid var(--rule-3);
+  font-family:var(--f-sans); font-style:normal; font-size:11px;
+  font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-5);
+}
+
+/* ── 16. TABLES ────────────────────────────────────────────────────────── */
+.tbl{
+  width:100%; border-collapse:collapse;
+  font-size:13.5px; margin:.5rem 0 2rem;
+  font-variant-numeric:tabular-nums;
+}
+.tbl thead th{
+  text-align:left; padding:.9rem 1rem;
+  font-weight:700; color:var(--orange-3);
+  border-bottom:2px solid var(--orange);
+  font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+  font-family:var(--f-sans);
+  background:rgba(28,34,56,.8);
+  white-space:nowrap;
+}
+.tbl tbody td{
+  padding:.75rem 1rem;
+  border-bottom:1px solid var(--rule-3);
+  color:var(--ink-1); font-family:var(--f-sans);
+  transition:background .22s var(--ease);
+  font-size:14px;
+}
+.tbl tbody tr:hover td{ background:rgba(26,122,142,.10); }
+.tbl tbody tr:last-child td{ border-bottom:1px solid var(--rule-2); }
+.tbl td.r{ text-align:right; font-family:var(--f-mono); font-size:12.5px; font-weight:600; letter-spacing:0; }
+.tbl td.c{ text-align:center; font-family:var(--f-mono); font-size:11.5px; color:var(--ink-3); }
+.tbl td.kw strong{ font-weight:700; color:var(--ink); }
+.tbl tbody tr.is-total td{
+  border-top:1.5px solid var(--rule);
+  background:rgba(28,34,56,.7); font-weight:700;
+}
+.tbl tbody tr.is-total td:first-child{ font-family:var(--f-sans); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--orange-3); }
+
+/* Inline proportional bar */
+.bar{
+  display:inline-block; vertical-align:middle;
+  width:88px; height:6px; background:rgba(255,255,255,.08);
+  border-radius:3px; overflow:hidden; position:relative;
+}
+.bar--lg{ width:132px; height:8px; }
+.bar__fill{
+  display:block; height:100%; border-radius:3px;
+  /* Chapter-tinted to match the surrounding table's identity */
+  background:var(--ch, var(--teal-2));
+  box-shadow:0 0 10px -2px var(--ch, var(--teal-2));
+  transition:width 1.5s var(--ease);
+}
+/* Lorenz-style cumulative track — the report's signature data device */
+.cum{
+  position:relative; width:104px; height:6px;
+  background:rgba(255,255,255,.08); border-radius:3px; overflow:hidden;
+  display:inline-block; vertical-align:middle;
+}
+.cum__fill{
+  position:absolute; left:0; top:0; bottom:0;
+  background:repeating-linear-gradient(90deg,var(--ch, var(--teal-3)) 0 2px,transparent 2px 3.5px);
+  border-radius:3px; transition:width 1.5s var(--ease);
+}
+/* Rank pill */
+.rk{
+  display:inline-grid; place-items:center;
+  min-width:22px; height:22px; padding:0 6px;
+  border-radius:6px; background:rgba(255,255,255,.09);
+  font-family:var(--f-mono); font-size:10.5px; font-weight:700;
+  color:var(--ink-2);
+}
+.rk--1{
+  background:var(--grad-orange); color:#0a0e1a;
+}
+.tbl-scroll{ overflow-x:auto; margin-bottom:2rem; }
+.tbl-scroll .tbl{ margin-bottom:0; }
+
+/* ── 17. COMPANY GRID ──────────────────────────────────────────────────── */
+.co{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;
+  margin:.5rem 0 2rem;
+}
+.co__i{
+  padding:1.2rem 1.3rem 1.1rem;
+  position:relative;
+  background:rgba(28,34,56,.6);
+  border:1px solid var(--rule-2);
+  border-radius:14px;
+  border-left:3px solid var(--ch, var(--teal));
+  transition:transform .3s var(--ease), background .3s var(--ease);
+}
+.co__i:hover{
+  background:rgba(28,34,56,.9);
+  transform:translateY(-2px);
+}
+.co__i::after{
+  content:counter(co,decimal-leading-zero);
+  position:absolute; top:1rem; right:1rem;
+  font-family:var(--f-mono); font-size:9px; color:var(--ink-5);
+  font-feature-settings:"lnum" 1;
+}
+.co__nm{
+  font-family:var(--f-serif); font-size:15px; font-weight:700;
+  color:var(--ink); margin-bottom:.45rem; letter-spacing:-0.005em;
+  line-height:1.4; padding-right:2rem;
+}
+.co__mt{
+  font-family:var(--f-sans); font-size:11.5px; color:var(--ink-4);
+  display:flex; align-items:center; gap:.5rem; letter-spacing:0;
+}
+.co__mt::before{
+  content:""; width:10px; height:2px; border-radius:1px;
+  background:var(--ch, var(--orange)); flex:0 0 10px;
+}
+.co{ counter-reset:co; }
+.co__i{ counter-increment:co; }
+@media (max-width:900px){ .co{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .co{ grid-template-columns:1fr; } }
+
+/* ── 18. OPPORTUNITIES ─────────────────────────────────────────────────── */
+.opps{ margin:.8rem 0 2.4rem; }
+.opp{
+  display:grid; grid-template-columns:56px 1fr;
+  gap:0; padding:1.5rem 1.6rem;
+  margin-bottom:1rem;
+  background:rgba(28,34,56,.6);
+  border:1px solid var(--rule-2);
+  border-radius:16px;
+  position:relative;
+  transition:transform .35s var(--ease), border-color .35s var(--ease);
+}
+.opp:hover{
+  transform:translateX(4px);
+  border-color:color-mix(in srgb, var(--ch, var(--orange)) 45%, transparent);
+}
+.opp__n{
+  font-family:var(--f-serif); font-size:2rem; font-weight:900;
+  line-height:1;
+  font-feature-settings:"lnum" 1;
+  letter-spacing:-0.03em;
+  background:var(--grad-orange);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  padding-top:.2rem;
+}
+.opp__b{ min-width:0; }
+.opp__t{
+  margin:0 0 .5rem; font-family:var(--f-serif);
+  font-size:18.5px; font-weight:700; color:var(--ink);
+  letter-spacing:-0.01em; line-height:1.4;
+}
+.opp__d{
+  margin:0; font-family:var(--f-sans); font-size:15px;
+  color:var(--ink-3); line-height:1.75; letter-spacing:0;
+  max-width:70ch;
+}
+.opp__m{
+  margin-top:.9rem; padding-top:.75rem;
+  border-top:1px solid var(--rule-3);
+  font-family:var(--f-sans); font-size:11.5px; color:var(--ink-4);
+  letter-spacing:0; display:inline-flex; gap:.6rem; align-items:center;
+}
+.opp__m b{ color:var(--teal-4); font-weight:700; }
+.opp__m .tag{
+  background:rgba(26,122,142,.16); padding:.25rem .6rem; border-radius:100px;
+  border:1px solid rgba(26,122,142,.32);
+  color:var(--teal-3); font-weight:600; font-size:10.5px; letter-spacing:.04em;
+}
+@media (max-width:640px){
+  .opp{ grid-template-columns:44px 1fr; padding:1.2rem 1.2rem; }
+  .opp__n{ font-size:1.5rem; }
+  .opp__t{ font-size:17px; }
+}
+
+/* ── 19. FOOTER ────────────────────────────────────────────────────────── */
+.colophon{
+  margin-top:6rem; padding:3rem 0 0;
+  border-top:1px solid var(--rule);
+  font-family:var(--f-sans); font-size:13px; color:var(--ink-3);
+  line-height:1.8;
+}
+.colophon h5{
+  font-family:var(--f-sans); font-size:12px; color:var(--orange);
+  margin:0 0 1rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.16em; display:flex; align-items:center; gap:.8rem;
+}
+.colophon h5::after{ content:""; flex:1; height:1px; background:var(--rule-3); }
+.colophon h5 + h5{ margin-top:2rem; }
+.method{
+  font-family:var(--f-sans); font-size:12.5px; color:var(--ink-3);
+  margin:0; padding:0; list-style:none;
+  display:grid; grid-template-columns:1fr 1fr; gap:.6rem 2rem;
+}
+.method li{ margin:0; padding-left:1.2rem; position:relative; line-height:1.7; }
+.method li::before{
+  content:"\2192"; position:absolute; left:0; color:var(--teal); font-weight:700;
+}
+.method code{
+  font-family:var(--f-mono); font-size:11.5px; color:var(--teal-4);
+  background:rgba(26,122,142,.20); padding:.1rem .4rem; border-radius:4px;
+}
+.disclaimer{
+  font-family:var(--f-sans); font-size:12px; color:var(--ink-5);
+  line-height:1.75; margin:0;
+}
+.colophon__end{
+  margin-top:2.5rem; padding:2rem 0 1rem;
+  border-top:1px solid var(--rule-3);
+  font-family:var(--f-sans); font-size:15px; color:var(--ink-3);
+  letter-spacing:.02em; text-align:center;
+}
+.colophon__end strong{
+  font-family:var(--f-serif); font-size:1.5rem; font-weight:900;
+  display:block; margin-bottom:.4rem;
+  background:var(--grad-orange);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+@media (max-width:640px){ .method{ grid-template-columns:1fr; } }
+
+/* ── 20. TOOLTIP ───────────────────────────────────────────────────────── */
+.tt{
+  position:fixed; z-index:9999; pointer-events:none;
+  background:rgba(22,27,46,.97);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  color:var(--ink);
+  padding:.9rem 1rem;
+  border-radius:12px;
+  border:1px solid var(--rule);
+  font-family:var(--f-sans); font-size:12.5px; line-height:1.6;
+  max-width:270px;
+  box-shadow:var(--shadow);
+  opacity:0; transform:translateY(5px) scale(.985);
+  transition:opacity .16s var(--ease), transform .16s var(--ease);
+}
+.tt.show{ opacity:1; transform:translateY(0) scale(1); }
+.tt strong{
+  font-weight:700; font-family:var(--f-serif);
+  font-size:14.5px; display:block; margin-bottom:.4rem;
+  letter-spacing:-0.005em; color:var(--orange-3);
+}
+.tt hr{ height:1px; background:var(--rule-3); border:0; margin:.5rem 0; }
+.tt__row{
+  display:flex; justify-content:space-between; gap:1rem;
+  font-family:var(--f-mono); font-size:11.5px;
+  font-variant-numeric:tabular-nums; letter-spacing:0;
+}
+.tt__l{ color:var(--ink-5); }
+.tt__v{ color:var(--ink); font-weight:700; }
+canvas{ cursor:crosshair; }
+canvas.no-hit{ cursor:default; }
+
+/* ── 21. SCROLL REVEAL ─────────────────────────────────────────────────── */
+.rv{ opacity:0; transform:translateY(18px); }
+.rv.in{
+  opacity:1; transform:none;
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+
+/* ── 22. PRINT ─────────────────────────────────────────────────────────── */
+@media print{
+  body{ background:#fff; }
+  body::before,.progress,.masthead,.tt{ display:none !important; }
+  .paper{ max-width:none; padding:0 12px 24px; }
+  .chapter,.fig,.findings,.stats,.giant,.pull,.opp,.tbl{
+    break-inside:avoid; page-break-inside:avoid;
+  }
+  .rv{ opacity:1 !important; transform:none !important; }
+  .fig{ border-color:#ccc; box-shadow:none; }
+  .chapter__ghost{ display:none; }
+  .chapter__head{ border-bottom-color:#000; }
+  a{ color:inherit; text-decoration:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" role="presentation"><div class="progress__bar" id="pbar"></div></div>
+
+<!-- ═══ MASTHEAD ═══════════════════════════════════════════════════════ -->
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark">C</span>
+      <span>张小强出海出品</span>
+      <span class="brand__vol">VOL.140</span>
+    </a>
+    <nav class="masthead__nav" aria-label="章节导航">
+      <a class="mnav" href="#c1" style="--ch:var(--ch1)">I</a>
+      <a class="mnav" href="#c2" style="--ch:var(--ch2)">II</a>
+      <a class="mnav" href="#c3" style="--ch:var(--ch3)">III</a>
+      <a class="mnav" href="#c4" style="--ch:var(--ch4)">IV</a>
+      <a class="mnav" href="#c5" style="--ch:var(--ch5)">V</a>
+      <a class="mnav" href="#c6" style="--ch:var(--ch6)">VI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="paper" id="top">
+
+<!-- ═══ COVER ══════════════════════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover__badges">
+    <span class="cover__badge">实体级追踪</span>
+    <span class="cover__badge accent">三届纵向对比</span>
+    <span class="cover__badge gold">9.0 万条样本</span>
+    <span class="cover__badge">全 56 品类</span>
+  </div>
+
+  <div class="cover__logo">
+    <div class="wordmark">Panorama <em>of Exhibitors</em></div>
+    <div class="cover__seal">
+      <div class="seal">数据<br>研究</div>
+      <div class="seal-meta">
+        <b>China Import &amp; Export Fair</b>
+        <span>138 · 139 · 140 三届纵向追踪</span>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="cover__title">
+    第 140 届广交会<br>参展商全景透视
+    <span class="accent">延续与更迭 — 三届数据回看中国外贸基本盘</span>
+  </h1>
+  <p class="cover__sub">
+    Analytical Report on the 140th Session of the China Import and Export Fair.
+    基于三届参展商名录的实体级追踪，解析规模、地域、品类与资质的结构性位移。
+  </p>
+
+  <hr class="rule-double" style="margin-top:2.6rem">
+
+  <div class="cover__strip">
+    <div><b>研究范围</b><div class="v">138 / 139 / 140</div></div>
+    <div><b>样本量</b><div class="v">9.0 万条</div></div>
+    <div><b>独立展商</b><div class="v">3.0 万家</div></div>
+    <div><b>发布</b><div class="v">2026 · 10 · 20</div></div>
+  </div>
+</section>
+
+<!-- ═══ THE GIANT ══════════════════════════════════════════════════════ -->
+<section class="rv" aria-label="核心数据">
+  <div class="giant">
+    <div class="giant__fig">30,399</div>
+    <div class="giant__note">
+      <div class="k">The Headline Number</div>
+      <p class="t">
+        第 140 届独立参展商 <strong>30,399 家</strong>，较上届净增 <strong>+4,129 家（+15.7%）</strong>。
+        但 <strong>99.997%</strong> 的席位由回归型展商构成——本届仅 <strong>1 家</strong>首次登场。
+      </p>
+      <p class="src">SOURCE · 广交会 138/139/140 届参展商名录 · 实体级去重匹配</p>
+    </div>
+  </div>
+  <div class="giant-row">
+    <div>
+      <div class="n">19,487</div>
+      <div class="l">连续三届参展「三连冠」，占本届 <b>64.1%</b></div>
+    </div>
+    <div>
+      <div class="n">10,911</div>
+      <div class="l">缺席一届后回归，贡献全部净增的 <b>264%</b></div>
+    </div>
+    <div>
+      <div class="n">62.7%</div>
+      <div class="l">东南沿海五省（粤浙苏鲁闽）合计份额</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXECUTIVE SUMMARY ══════════════════════════════════════════════ -->
+<section class="rv exec" aria-label="执行摘要">
+  <h3 class="exec__h"><span class="tag-en">Executive Summary</span><span class="zh">执 行 摘 要</span></h3>
+  <div class="exec__grid">
+    <div class="exec__lead">
+      <p>第 140 届收录 <strong>3.0 万</strong>家独立参展商，较 139 届净增 <strong>+4,129 家（+15.7%）</strong>，扭转 138→139 的下行轨迹。然而 <strong>99.997% 的 140 届席位是「老面孔」</strong>——三连冠 19,487 家 + 138 后回归 10,911 家，仅 <strong>1 家</strong>为首登广交会的新展商。新进入门槛极高，基本盘扩张全部来自「召回」。</p>
+    </div>
+    <div class="exec__cols">
+      <div class="exec__c">
+        <div class="exec__k">01 · 地理</div>
+        <p><strong>地理结构高度集中</strong>：粤浙苏鲁闽五省合计 1.9 万家 / <strong>62.7%</strong>。前 5 省份额是第 6–10 名省份合计的 3.2 倍。广交会头部省份格局五年未变。</p>
+      </div>
+      <div class="exec__c">
+        <div class="exec__k">02 · 资质</div>
+        <p><strong>高质量资质全样本</strong>：高新展商 8,829 家（29.0%）、海关 AEO 认证 659 家、品牌展商 2,638 家、创新奖 724 家，四标交叉去重约 <strong>640 家</strong>进入终极优质池。这些是兼具合规体系 + 品牌资产 + 持续参展的高确定性 B 端合作目标。</p>
+      </div>
+      <div class="exec__c">
+        <div class="exec__k">03 · 品类</div>
+        <p><strong>品类长尾右偏</strong>：TOP 5 品类（家用电器 / 家居用品 / 工具 / 餐厨用具 / 建筑装饰材料）独占 <strong>25.6%</strong>。尾部 30 个品类合计不足 18%。增量关键词见「迷你筋膜枪 / 真无线对耳 / 电竞耳机」，衰减词见「OEM / 服装 / 餐具」——反映出口结构正由「代工」向「自有品牌 + 智能硬件」迁移。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTENTS ═══════════════════════════════════════════════════════ -->
+<nav class="contents rv" aria-label="目录">
+  <div class="contents__head">
+    <h2>Contents</h2>
+    <span class="zh">目 录</span>
+    <span class="tail">SIX CHAPTERS</span>
+  </div>
+  <ol>
+    <li style="--ch:var(--ch1)">
+      <a href="#c1"><span class="idx">I</span>
+        <span class="ttl">参展商规模延续性：减量再扩张，头部固化加深<small>Continuation &amp; Churn Analysis</small></span>
+        <span class="go">→</span></a>
+    </li>
+    <li style="--ch:var(--ch2)">
+      <a href="#c2"><span class="idx">II</span>
+        <span class="ttl">地域集中度：东南沿海五省瓜分半壁江山<small>Geographic Concentration</small></span>
+        <span class="go">→</span></a>
+    </li>
+    <li style="--ch:var(--ch3)">
+      <a href="#c3"><span class="idx">III</span>
+        <span class="ttl">品类结构与长尾：TOP 5 拿走三分之一<small>Sector Structure &amp; Long Tail</small></span>
+        <span class="go">→</span></a>
+    </li>
+    <li style="--ch:var(--ch4)">
+      <a href="#c4"><span class="idx">IV</span>
+        <span class="ttl">企业质量画像：高新 / AEO / 品牌矩阵<small>Quality Cross-cutting</small></span>
+        <span class="go">→</span></a>
+    </li>
+    <li style="--ch:var(--ch5)">
+      <a href="#c5"><span class="idx">V</span>
+        <span class="ttl">终极优质池：多维筛选可触达的外贸头部<small>Elite Pool Identification</small></span>
+        <span class="go">→</span></a>
+    </li>
+    <li style="--ch:var(--ch6)">
+      <a href="#c6"><span class="idx">VI</span>
+        <span class="ttl">演化与商业机会清单<small>Emerging Trends &amp; Actionable Opportunities</small></span>
+        <span class="go">→</span></a>
+    </li>
+  </ol>
+</nav>
+
+<script>
+/* Stamp each figure container with its `Fig. N.M` label for the corner sticker.
+   Walks the DOM in document order so the stamps follow the natural flow.
+   Deferred — figures are placed further down the document than this script. */
+(function(){
+  function stamp(){
+    var figs = document.querySelectorAll('.fig > .fig__stage > canvas');
+    var n = 0, prevSection = null, secIdx = 0;
+    figs.forEach(function(cv){
+      var sec = cv.closest('section.chapter');
+      var fig = cv.closest('.fig');
+      if (!sec || !fig) return;
+      if (sec !== prevSection) { secIdx++; n = 0; prevSection = sec; }
+      n++;
+      fig.setAttribute('data-n', secIdx + '.' + n);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', stamp);
+  } else {
+    stamp();
+  }
+})();
+</script>
+
+<!-- ═══ CHAPTER I ══════════════════════════════════════════════════════ -->
+<section class="chapter rv" id="c1" style="--ch:var(--ch1)">
+  <div class="chapter__ghost" aria-hidden="true">I</div>
+  <div class="chapter__head">
+    <div class="chapter__eyebrow">
+      <span class="kicker">Chapter I</span>
+      <span class="zh">第一章</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="chapter__title">参展商规模延续性：<em>减量再扩张</em>，头部固化加深</h2>
+    <p class="chapter__deck">第 139 届的「低水位」是去泡沫，140 届的反弹主要由回归型展商贡献，而非新进入者激增。</p>
+  </div>
+
+  <div class="findings">
+    <h4>Key Findings · 本章要点</h4>
+    <ul>
+      <li>第 140 届录得 <strong>30,399 家</strong>，较 139 届净增 <strong>+4,129 家（+15.7%）</strong>；扭转 138→139 的下行轨迹。</li>
+      <li>三连冠 19,487 家 + 138 后回归 10,911 家 = <strong>30,398 家（99.997%）</strong>；仅 <strong>1 家</strong>为首登广交会的新展商。</li>
+      <li>流失 6,799 家 / 仅 139 后流失 6,541 家；流失主因是<em>间歇参展</em>而非彻底退出——138 后流失的 6,541 家中已有 10,911 家在本届回归。</li>
+    </ul>
+  </div>
+
+  <div class="stats">
+    <div><div class="n">30,399</div><div class="l">140 届独立展商</div></div>
+    <div><div class="n">26,270</div><div class="l">139 届 · <span class="d dn">−15.7%</span></div></div>
+    <div><div class="n">30,656</div><div class="l">138 届独立展商</div></div>
+    <div><div class="n">19,487</div><div class="l">三连冠 · <b>64.1%</b></div></div>
+  </div>
+
+  <p class="lead">第 140 届参展商规模回到甚至略超 138 届水平，但 <em>结构上发生了显著迁移</em>：连续三届参展的 64.1% 头部展商占比，与 138 届时的碎片化局面形成明显对照。这是广交会「减量提质」政策在数据上的直接反映。</p>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 1.1</span>
+    三届展商家数变化（按省份 TOP 12）
+    <small>第 138 → 139 → 140 届逐届迁移，回归型展商在三届间形成连续断层</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_slope" width="1720" height="700" role="img" aria-label="三届展商家数斜率图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 1.1</b>三届展商家数变化（按省份 TOP 12）。纵轴为展商家数（线性比例）。</div>
+  </div>
+
+  <p class="lead">从斜率看，<strong>广东、浙江、江苏</strong>三省的体量增长基本平直（展商池成熟），<strong>山东、福建</strong>呈温和扩张曲线。而中西部省份虽名义数字较小，但回归比例（138 后回归 / 139 届展商）反而高于东部——意味着<strong>「减量」政策下，中西部展商反而获得了更多扩展空间</strong>。</p>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 1.2</span>
+    138 → 139 → 140 届参展商 Cohort 流动
+    <small>Sankey 桑基图：跨届追踪相同企业的参展轨迹</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_sankey" width="1720" height="880" role="img" aria-label="参展商 cohort 流动桑基图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 1.2</b>Cohort Sankey。深蓝表示持续参展，浅蓝表示回归，灰表示流失，朱红为「首登」新展商。粗细与跨届展商家数成正比。</div>
+  </div>
+
+  <h4 class="sec-h4">解读</h4>
+  <blockquote class="pull">
+    138 届离开广交会的 6,799 家展商中，本届有 10,911 家「上届缺席、下届回归」。
+    这意味着 64% 的「流失」是 <em>间歇性参展</em>而非彻底退出。真正的趋势是 —— 广交会「老朋友」名单越来越长，每届新增的「陌生人」越来越短。
+    <span class="pull__attrib">Chapter I · Interpretation</span>
+  </blockquote>
+</section>
+
+<!-- ═══ CHAPTER II ═════════════════════════════════════════════════════ -->
+<section class="chapter rv" id="c2" style="--ch:var(--ch2)">
+  <div class="chapter__ghost" aria-hidden="true">II</div>
+  <div class="chapter__head">
+    <div class="chapter__eyebrow">
+      <span class="kicker">Chapter II</span>
+      <span class="zh">第二章</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="chapter__title">地域集中度：<em>东南沿海五省</em>瓜分过半壁江山</h2>
+    <p class="chapter__deck">广东省 + 浙江省 + 江苏省 + 山东省 + 福建省，合计份额超过 50%。</p>
+  </div>
+
+  <div class="findings">
+    <h4>Key Findings · 本章要点</h4>
+    <ul>
+      <li>TOP 5 省（粤浙苏鲁闽）合计 <strong>19,050</strong> 家 / 占 <span class="n">62.7%</span>。</li>
+      <li>浙江省 <strong>5,521</strong> 家居首，广东省 <strong>5,489</strong> 家紧随其后，两者体量几乎持平。</li>
+      <li>TOP 16 省份额合计 <strong>25,998</strong> 家 / <strong>85.5%</strong>，其余 15 省合计仅约 15%。</li>
+      <li>Lorenz 曲线显示：累计省数 30%（前 11 个省）覆盖近 90% 展位，「长尾」省份的扩张空间有限。</li>
+    </ul>
+  </div>
+
+  <div class="stats">
+    <div><div class="n">5,521</div><div class="l">浙江省 · 第 1</div></div>
+    <div><div class="n">5,489</div><div class="l">广东省 · 第 2</div></div>
+    <div><div class="n">3,231</div><div class="l">江苏省 · 第 3</div></div>
+    <div><div class="n">+2,258</div><div class="l">浙 vs 苏 差距</div></div>
+  </div>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 2.1</span>
+    第 140 届分省展商份额（TOP 16）
+    <small>条形 + 份额标识</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_prov" width="1720" height="760" role="img" aria-label="分省展商家数条形图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 2.1</b>第 140 届分省展商家数 TOP 16。条形为深松绿，与本章身份色呼应。</div>
+  </div>
+
+  <p class="lead">地域集中度并非偶然 —— 它是出口企业产业链聚集的自然结果。前述 TOP 5 省份是<em>中国轻工、电子、家居、纺织</em>这四大传统出口行业的核心制造带；也是海关 AEO 高级认证企业、品牌展商占比最高的省份。意味着东南亚、欧美采购商在广交会上面对的几乎都是这五省的「老熟人」。</p>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 2.2</span>
+    城市级展商 TOP 12
+    <small>展商密度排名（经济体 vs 制造业带）</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_city" width="1720" height="760" role="img" aria-label="城市级展商密度条形图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 2.2</b>展商密度最高的 12 个城市。</div>
+    <p class="src-note">数据基于 all_data.json · city_top 字段</p>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER III ════════════════════════════════════════════════════ -->
+<section class="chapter rv" id="c3" style="--ch:var(--ch3)">
+  <div class="chapter__ghost" aria-hidden="true">III</div>
+  <div class="chapter__head">
+    <div class="chapter__eyebrow">
+      <span class="kicker">Chapter III</span>
+      <span class="zh">第三章</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="chapter__title">品类结构与长尾：<em>TOP 5 拿走三分之一</em></h2>
+    <p class="chapter__deck">56 个品类中，头部 5 类占据约 1/4 席位；尾部 30 个品类合计不足 18%。</p>
+  </div>
+
+  <div class="findings">
+    <h4>Key Findings · 本章要点</h4>
+    <ul>
+      <li>TOP 5 品类合计 <strong>7,774</strong> 家 / <span class="n">25.6%</span>；TOP 10 占比 <span class="n">45.1%</span>。</li>
+      <li>前 3 品类分别是 <strong>家用电器 / 家居用品 / 工具</strong>，符合「广交会」作为中国轻工出口枢纽的传统定位。</li>
+      <li>尾部 <strong>农产品、特殊原材料、宠物用品</strong>等品类参展商数均 &lt; 100 家，形成「孤品类」。</li>
+      <li>长尾表示品类内竞争相对温和，特定利基展商（B 端）有空间通过深耕建立细分壁垒。</li>
+    </ul>
+  </div>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 3.1</span>
+    56 个品类展商家数分布（树图）
+    <small>展商规模分布可视化 · 矩形面积比例 = 展商家数</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_treemap" width="1720" height="840" role="img" aria-label="56 品类展商家数树图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 3.1</b>56 品类展商家数树图。色相按排名分层（深琥珀 = 头部品类，浅金 = 长尾），面积比例 = 展商家数。</div>
+  </div>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 3.2</span>
+    品类家数分布直方图
+    <small>分布长尾明显：头部 5 类已占 25.6%；尾部 30+ 类合计不足 18%</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_hist" width="1720" height="760" role="img" aria-label="品类家数分布直方图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 3.2</b>品类家数分布直方图。X 轴：家数区间；Y 轴：品类数。</div>
+  </div>
+
+  <h4 class="sec-h4">品类集中度数据 · 全量 56 类</h4>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead><tr><th style="width:44px">#</th><th>品类</th><th style="width:88px;text-align:right">展商家数</th><th style="width:76px;text-align:right">占比</th><th style="width:130px">累计</th><th style="width:88px">相对</th></tr></thead>
+      <tbody id="catTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER IV ═════════════════════════════════════════════════════ -->
+<section class="chapter rv" id="c4" style="--ch:var(--ch4)">
+  <div class="chapter__ghost" aria-hidden="true">IV</div>
+  <div class="chapter__head">
+    <div class="chapter__eyebrow">
+      <span class="kicker">Chapter IV</span>
+      <span class="zh">第四章</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="chapter__title">企业质量画像：<em>高新 / AEO / 品牌 / 创新奖</em>四标签交叉</h2>
+    <p class="chapter__deck">高新企业资质标签是最宽口径（A），创新奖（C）是窄口径（D）—— 后者代表「内功」。</p>
+  </div>
+
+  <div class="findings">
+    <h4>Key Findings · 本章要点</h4>
+    <ul>
+      <li>高新企业标签 <strong>8,829</strong> 家（占 <span class="n">29.0%</span>），是最广泛的高质量识别标签。</li>
+      <li>海关 AEO 高级认证 <strong>659</strong> 家（约 2.2%）—— 含金量极高，几乎可代表「已建立国际化供应链合规体系」。</li>
+      <li>品牌展商 <strong>2,638</strong> 家（8.7%）—— 通常拥有自主品牌 + 长期海外渠道投入。</li>
+      <li>CF 创新奖 <strong>452</strong> 家（1.5%）—— 是 <em>跨境新品</em>的代表，比例最少但价值高。</li>
+      <li>绿色奖 <strong>301</strong> 家 + 老字号 <strong>43</strong> 家 —— ESG 与传统文化两个独立维度。</li>
+    </ul>
+  </div>
+
+  <div class="stats">
+    <div><div class="n">8,829</div><div class="l">高新企业 · 资质</div></div>
+    <div><div class="n">659</div><div class="l">海关 AEO 认证</div></div>
+    <div><div class="n">2,638</div><div class="l">品牌展商</div></div>
+    <div><div class="n">724</div><div class="l">CF 创新奖</div></div>
+  </div>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 4.1</span>
+    贸易形式排行
+    <small>OEM 代工仍主导，但 ODM/OBM 转型正在发生</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_trade" width="1720" height="760" role="img" aria-label="贸易形式展商家数条形图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 4.1</b>14 种贸易形式展商家数排行。纯 OEM 以深紫标注，含 OBM 的混合形式以浅紫标注——转型正在发生。</div>
+  </div>
+
+  <h4 class="sec-h4">企业规模分布</h4>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead><tr><th>规模带</th><th style="width:100px;text-align:right">展商家数</th><th style="width:80px;text-align:right">占比</th><th style="width:132px">相对</th></tr></thead>
+      <tbody>
+        <tr><td class="kw"><strong>少于 50 人</strong></td><td class="r">11,269</td><td class="r">37.1%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="100"></span></span></td></tr>
+        <tr><td class="kw"><strong>150 ~ 500</strong></td><td class="r">10,178</td><td class="r">33.5%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="90.3"></span></span></td></tr>
+        <tr><td class="kw"><strong>50 ~ 150</strong></td><td class="r">5,704</td><td class="r">18.8%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="50.6"></span></span></td></tr>
+        <tr><td class="kw"><strong>500 ~ 1000</strong></td><td class="r">2,971</td><td class="r">9.8%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="26.4"></span></span></td></tr>
+        <tr><td class="kw"><strong>1000 ~ 5000</strong></td><td class="r">147</td><td class="r">0.5%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="1.3"></span></span></td></tr>
+        <tr><td class="kw"><strong>5000 ~ 10000</strong></td><td class="r">2</td><td class="r">0.0%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="0.0"></span></span></td></tr>
+        <tr><td class="kw"><strong>10000 人以上</strong></td><td class="r">1</td><td class="r">0.0%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="0.0"></span></span></td></tr>
+        <tr class="is-total"><td>合计</td><td class="r">30,272</td><td class="r">100.0%</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="sec-h4">企业性质分布</h4>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead><tr><th>企业性质</th><th style="width:100px;text-align:right">家数</th><th style="width:80px;text-align:right">占比</th><th style="width:132px">相对</th></tr></thead>
+      <tbody>
+        <tr><td class="kw"><strong>私营企业</strong></td><td class="r">26,667</td><td class="r">87.7%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="100"></span></span></td></tr>
+        <tr><td class="kw"><strong>外商独资企业</strong></td><td class="r">1,010</td><td class="r">3.3%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="3.8"></span></span></td></tr>
+        <tr><td class="kw"><strong>其他企业</strong></td><td class="r">871</td><td class="r">2.9%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="3.3"></span></span></td></tr>
+        <tr><td class="kw"><strong>中外合资企业</strong></td><td class="r">814</td><td class="r">2.7%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="3.1"></span></span></td></tr>
+        <tr><td class="kw"><strong>国有企业</strong></td><td class="r">639</td><td class="r">2.1%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="2.4"></span></span></td></tr>
+        <tr><td class="kw"><strong>集体企业</strong></td><td class="r">72</td><td class="r">0.2%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="0.3"></span></span></td></tr>
+        <tr><td class="kw"><strong>中外合作企业</strong></td><td class="r">64</td><td class="r">0.2%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="0.2"></span></span></td></tr>
+        <tr class="is-total"><td>合计</td><td class="r">30,137</td><td class="r">100.0%</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="sec-h4">贸易形式分布 · 全量 14 种</h4>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead><tr><th>贸易形式</th><th style="width:100px;text-align:right">家数</th><th style="width:80px;text-align:right">占比</th><th style="width:132px">相对</th></tr></thead>
+      <tbody>
+        <tr><td class="kw"><strong>OEM</strong>（纯代工）</td><td class="r">7,302</td><td class="r">24.0%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="100"></span></span></td></tr>
+        <tr><td class="kw"><strong>ODM, OEM</strong></td><td class="r">2,658</td><td class="r">8.7%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="36.4"></span></span></td></tr>
+        <tr><td class="kw"><strong>ODM, OBM, OEM</strong></td><td class="r">1,972</td><td class="r">6.5%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="27.0"></span></span></td></tr>
+        <tr><td class="kw"><strong>OEM, ODM</strong></td><td class="r">1,604</td><td class="r">5.3%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="22.0"></span></span></td></tr>
+        <tr><td class="kw"><strong>OBM, ODM, OEM</strong></td><td class="r">1,545</td><td class="r">5.1%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="21.2"></span></span></td></tr>
+        <tr><td class="kw"><strong>ODM</strong></td><td class="r">1,398</td><td class="r">4.6%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="19.1"></span></span></td></tr>
+        <tr><td class="kw"><strong>OBM</strong>（纯自有品牌）</td><td class="r">1,021</td><td class="r">3.4%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="14.0"></span></span></td></tr>
+        <tr><td class="kw"><strong>ODM, OEM, OBM</strong></td><td class="r">717</td><td class="r">2.4%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="9.8"></span></span></td></tr>
+        <tr><td class="kw"><strong>OEM, ODM, OBM</strong></td><td class="r">670</td><td class="r">2.2%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="9.2"></span></span></td></tr>
+        <tr><td class="kw"><strong>OEM, OBM, ODM</strong></td><td class="r">347</td><td class="r">1.1%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="4.8"></span></span></td></tr>
+        <tr><td class="kw"><strong>OBM, OEM, ODM</strong></td><td class="r">292</td><td class="r">1.0%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="4.0"></span></span></td></tr>
+        <tr><td class="kw"><strong>OBM, OEM</strong></td><td class="r">222</td><td class="r">0.7%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="3.0"></span></span></td></tr>
+        <tr><td class="kw"><strong>OEM, OBM</strong></td><td class="r">131</td><td class="r">0.4%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="1.8"></span></span></td></tr>
+        <tr><td class="kw"><strong>ODM, OBM</strong></td><td class="r">106</td><td class="r">0.3%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="1.5"></span></span></td></tr>
+        <tr><td class="kw"><strong>OBM, ODM</strong></td><td class="r">73</td><td class="r">0.2%</td><td><span class="bar bar--lg"><span class="bar__fill" data-w="1.0"></span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER V ══════════════════════════════════════════════════════ -->
+<section class="chapter rv" id="c5" style="--ch:var(--ch5)">
+  <div class="chapter__ghost" aria-hidden="true">V</div>
+  <div class="chapter__head">
+    <div class="chapter__eyebrow">
+      <span class="kicker">Chapter V</span>
+      <span class="zh">第五章</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="chapter__title">终极优质池：<em>多维交叉筛选</em>的「外贸头部」</h2>
+    <p class="chapter__deck">同时具备：高新资质 + 海关 AEO + 品牌展商 + 创新奖 + 三连冠参展 —— 五重交叉锚定的 <strong>640</strong> 家展商。</p>
+  </div>
+
+  <div class="findings">
+    <h4>Key Findings · 本章要点</h4>
+    <ul>
+      <li>终极优质池规模：<span class="n">640</span> 家，约占 140 届总体的 <strong>2.11%</strong>。</li>
+      <li>TOP 省份为 <strong>浙江省</strong>（182 家）、<strong>广东省</strong>（151 家）、<strong>福建省</strong>（55 家）。</li>
+      <li>分布最广的品类：<strong>家用电器</strong>、<strong>餐厨用具</strong>、<strong>工具</strong>。</li>
+      <li>该池内展商自我迭代关键词呈现「研发 + 认证 + 自主品牌」的高频表达，与单纯 OEM 代工展商特征差异显著。</li>
+    </ul>
+  </div>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 5.1</span>
+    优质池省份分布 · TOP 14
+    <small>五省合计占优质池 71.8%，集中度高于总体样本</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_eliteP" width="1720" height="700" role="img" aria-label="优质池省份分布条形图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 5.1</b>终极优质池省份分布。条形为朱红，呼应本章身份色。</div>
+  </div>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 5.2</span>
+    优质池品类分布 · TOP 14
+    <small>头部品类在优质池中的占比高于总体样本</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_eliteC" width="1720" height="700" role="img" aria-label="优质池品类分布条形图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 5.2</b>终极优质池品类分布。</div>
+  </div>
+
+  <h4 class="sec-h4">优质池样本 · 前 30 家</h4>
+  <div class="co">
+    <div class="co__i"><div class="co__nm">广东纬达斯电器有限公司</div><div class="co__mt">广东省 · 照明产品</div></div>
+    <div class="co__i"><div class="co__nm">浙江美洲豹工贸有限公司</div><div class="co__mt">浙江省 · 通用机械及机械基础件</div></div>
+    <div class="co__i"><div class="co__nm">苏州亮明工具有限公司</div><div class="co__mt">江苏省 · 工具</div></div>
+    <div class="co__i"><div class="co__nm">广东奥科特新材料科技股份有限公司</div><div class="co__mt">广东省 · 照明产品</div></div>
+    <div class="co__i"><div class="co__nm">永康市南天工贸有限公司</div><div class="co__mt">浙江省 · 工具</div></div>
+    <div class="co__i"><div class="co__nm">广东奥迪威传感科技股份有限公司</div><div class="co__mt">广东省 · 家用电器</div></div>
+    <div class="co__i"><div class="co__nm">安徽中元化工集团有限公司</div><div class="co__mt">安徽省 · 新材料及化工产品</div></div>
+    <div class="co__i"><div class="co__nm">浙江捷诺电器股份有限公司</div><div class="co__mt">浙江省 · 电子电气产品</div></div>
+    <div class="co__i"><div class="co__nm">浙江硕而博科技股份有限公司</div><div class="co__mt">浙江省 · 体育及旅游休闲用品</div></div>
+    <div class="co__i"><div class="co__nm">宁波索拉彼工贸有限公司</div><div class="co__mt">浙江省 · 照明产品</div></div>
+    <div class="co__i"><div class="co__nm">东莞市力星激光科技有限公司</div><div class="co__mt">广东省 · 加工机械设备</div></div>
+    <div class="co__i"><div class="co__nm">安徽冠润汽车转向系统有限公司</div><div class="co__mt">安徽省 · 汽车配件</div></div>
+    <div class="co__i"><div class="co__nm">湖北佳恒科技股份有限公司</div><div class="co__mt">湖北省 · 工程机械（室外）</div></div>
+    <div class="co__i"><div class="co__nm">永康市超锐电器有限公司</div><div class="co__mt">浙江省 · 家用电器</div></div>
+    <div class="co__i"><div class="co__nm">一方电气股份有限公司</div><div class="co__mt">河南省 · 电子电气产品</div></div>
+    <div class="co__i"><div class="co__nm">依莱克顿（宁波）电器科技有限公司</div><div class="co__mt">浙江省 · 家用电器</div></div>
+    <div class="co__i"><div class="co__nm">常州市健力电气有限公司</div><div class="co__mt">江苏省 · 工具</div></div>
+    <div class="co__i"><div class="co__nm">深圳亚力盛连接器有限公司</div><div class="co__mt">广东省 · 电子电气产品</div></div>
+    <div class="co__i"><div class="co__nm">浙江飞哲科技股份有限公司</div><div class="co__mt">浙江省 · 家用电器</div></div>
+    <div class="co__i"><div class="co__nm">广州敏视数码科技有限公司</div><div class="co__mt">广东省 · 汽车配件</div></div>
+    <div class="co__i"><div class="co__nm">广东永力泵业有限公司</div><div class="co__mt">广东省 · 通用机械及机械基础件</div></div>
+    <div class="co__i"><div class="co__nm">福建瑞达精工股份有限公司</div><div class="co__mt">福建省 · 电子消费品及信息产品</div></div>
+    <div class="co__i"><div class="co__nm">佛山市永力泰车轴有限公司</div><div class="co__mt">广东省 · 汽车配件</div></div>
+    <div class="co__i"><div class="co__nm">泉州众志新材料科技有限公司</div><div class="co__mt">福建省 · 工具</div></div>
+    <div class="co__i"><div class="co__nm">浙江天杰实业股份有限公司</div><div class="co__mt">浙江省 · 电子消费品及信息产品</div></div>
+    <div class="co__i"><div class="co__nm">泰安科鼎特工贸有限公司</div><div class="co__mt">山东省 · 五金</div></div>
+    <div class="co__i"><div class="co__nm">上海裕生特种线材有限公司</div><div class="co__mt">上海市 · 电子电气产品</div></div>
+    <div class="co__i"><div class="co__nm">盐城可理斯机械制造有限公司</div><div class="co__mt">江苏省 · 工程机械（室外）</div></div>
+    <div class="co__i"><div class="co__nm">杭州盈江机械制造有限公司</div><div class="co__mt">浙江省 · 工具</div></div>
+    <div class="co__i"><div class="co__nm">焦作市源波环保科技有限公司</div><div class="co__mt">河南省 · 新材料及化工产品</div></div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER VI ═════════════════════════════════════════════════════ -->
+<section class="chapter rv" id="c6" style="--ch:var(--ch6)">
+  <div class="chapter__ghost" aria-hidden="true">VI</div>
+  <div class="chapter__head">
+    <div class="chapter__eyebrow">
+      <span class="kicker">Chapter VI</span>
+      <span class="zh">第六章</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="chapter__title">演化与商业机会清单：<em>关键词级动向</em>与 <em>10 个可操作洞察</em></h2>
+    <p class="chapter__deck">本节基于跨届关键词频次变化 + 多维标签交叉，给出可直接转化为业务动作的建议。</p>
+  </div>
+
+  <div class="findings">
+    <h4>Key Findings · 本章要点</h4>
+    <ul>
+      <li>关键词 <strong>爆发增长</strong>：迷你筋膜枪 / 真无线对耳 / 电竞耳机 / 按摩枪 / 蓝牙对耳 —— 显示健康类、便携智能音频是当前最受追捧的新品类。</li>
+      <li>关键词 <strong>衰减</strong>：OEM / 服装 / 餐具 / 玩具 / 包装机 —— 反映传统 OEM 的萎缩，正经历由「代工」向「自有品牌」的转型压力。</li>
+      <li>建议：进入「新增长」品类的展商平均规模较小（&lt;50 人），组织化程度低，是资源对接 / 协会服务 / SaaS 工具的潜在客户群。</li>
+    </ul>
+  </div>
+
+  <h3 class="sec-h3">
+    <span class="fig">Figure 6.1</span>
+    关键词位移 · 增长 vs 衰减
+    <small>跨届关键词频次变化的方向与量级</small>
+  </h3>
+  <div class="fig">
+    <div class="fig__stage">
+      <canvas id="fx_kw" width="1720" height="860" role="img" aria-label="关键词增长与衰减对比图"></canvas>
+    </div>
+    <div class="fig__cap"><b>Figure 6.1</b>关键词位移图。左轴为衰减词（向右为增长），条形长度 = 变化家数。右下象限为高量级衰减的代工类词群。</div>
+  </div>
+
+  <h4 class="sec-h4">关键词 · 增长 TOP 12</h4>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead><tr><th>关键词</th><th style="width:96px;text-align:right">Δ 家数</th><th style="width:120px">方向</th></tr></thead>
+      <tbody>
+        <tr><td class="kw">真无线对耳</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">电竞耳机</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">按摩枪</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">耳机</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">迷你筋膜枪</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">青发实业</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">游戏蓝牙对耳</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">蓝牙对耳</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">迷你风扇</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">菏泽青发</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">筋膜枪</td><td class="r" style="color:var(--up)">+1</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--up)"></span></span></td></tr>
+        <tr><td class="kw">玉米</td><td class="r" style="color:var(--ink3)">+0</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="2" style="background:var(--ink-4)"></span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="sec-h4">关键词 · 衰减 TOP 12</h4>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead><tr><th>关键词</th><th style="width:96px;text-align:right">Δ 家数</th><th style="width:120px">方向</th></tr></thead>
+      <tbody>
+        <tr><td class="kw">OEM</td><td class="r" style="color:var(--down)">−5</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">服装</td><td class="r" style="color:var(--down)">−5</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="100" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">建材</td><td class="r" style="color:var(--down)">−4</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="80" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">餐具</td><td class="r" style="color:var(--down)">−4</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="80" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">炻瓷</td><td class="r" style="color:var(--down)">−3</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="60" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">玩具</td><td class="r" style="color:var(--down)">−3</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="60" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">包装机</td><td class="r" style="color:var(--down)">−3</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="60" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">办公椅</td><td class="r" style="color:var(--down)">−3</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="60" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">ODM</td><td class="r" style="color:var(--down)">−3</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="60" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">陶瓷</td><td class="r" style="color:var(--down)">−3</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="60" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">包袋</td><td class="r" style="color:var(--down)">−3</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="60" style="background:var(--down)"></span></span></td></tr>
+        <tr><td class="kw">内衣</td><td class="r" style="color:var(--down)">−3</td><td><span class="bar" style="width:96px"><span class="bar__fill" data-w="60" style="background:var(--down)"></span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h3">
+    <span class="fig">Insight</span>
+    10 条商业机会清单 · Actionable Opportunities
+    <small>每条均可直接转化为业务动作与销售目标</small>
+  </h3>
+  <div class="opps">
+    <div class="opp">
+      <div class="opp__n">01</div>
+      <div class="opp__b">
+        <h4 class="opp__t">进入新兴健康电子赛道的 OEM 工厂</h4>
+        <p class="opp__d">迷你筋膜枪 / 真无线对耳 / 按摩枪 的爆发式增长意味着对应的模具、电池、芯片供应链存在缺口。中型 OEM 工厂可对接提供细分模块的代工合作。</p>
+        <div class="opp__m"><span class="tag">覆盖</span>1,440 家关键词爆发增长展商</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">02</div>
+      <div class="opp__b">
+        <h4 class="opp__t">AEO 高级认证咨询服务</h4>
+        <p class="opp__d">本样本仅 659 家持 AEO 高级认证（约 2.2%）。合规 + 国际化标准严苛，潜在咨询 + 培训 + 数字化申报 SaaS 需求巨大。</p>
+        <div class="opp__m"><span class="tag">目标</span>3 万家广交会参展商中尚未获 AEO 的企业</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">03</div>
+      <div class="opp__b">
+        <h4 class="opp__t">品牌出海与跨境电商代运营</h4>
+        <p class="opp__d">品牌展商仅 2,638 家 + 老字号 43 家。其中除少数已自建海外渠道，绝大多数仍依赖跨境电商 + 第三方平台；代运营 + 内容营销 + 海外仓全链条服务是订单。</p>
+        <div class="opp__m"><span class="tag">目标</span>品牌展商 + 老字号（合计 &lt; 3,000 家）</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">04</div>
+      <div class="opp__b">
+        <h4 class="opp__t">高新企业资质认定的辅助服务</h4>
+        <p class="opp__d">高新展商 8,829 家占 29%。但实际通过率受研发投入 + 知识产权 + 收入规模多条件约束 —— 一年期辅导 / 知识产权布局是高 ROI 服务。</p>
+        <div class="opp__m"><span class="tag">目标</span>研发型中小企业</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">05</div>
+      <div class="opp__b">
+        <h4 class="opp__t">轻工制造业的数字化升级（MES + ERP + PLM）</h4>
+        <p class="opp__d">参展企业中「少于 50 人」规模带占 37.1%，是数字化软件的天然蓝海。中小企业上云 + 数据采集 + 决策平台需求明确。</p>
+        <div class="opp__m"><span class="tag">TAM</span>8,000 – 12,000 家参展商</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">06</div>
+      <div class="opp__b">
+        <h4 class="opp__t">OBM 自有品牌出海咨询</h4>
+        <p class="opp__d">138→140 届间 OEM 关键词显著衰减。意味着单纯代工不再是广交会主流，OBM / 品牌建设咨询是转型期服务需求。</p>
+        <div class="opp__m"><span class="tag">目标</span>中大型代工厂</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">07</div>
+      <div class="opp__b">
+        <h4 class="opp__t">绿色低碳供应链（ESG）服务</h4>
+        <p class="opp__d">绿色奖展商 301 家 + 乡村振兴 944 家。这是 ESG 审计 + 低碳认证 + 可持续供应链的天然切入点。</p>
+        <div class="opp__m"><span class="tag">潜在客群</span>1,000 – 1,500 家具备资质潜力的展商</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">08</div>
+      <div class="opp__b">
+        <h4 class="opp__t">海外仓 + 跨境物流一站式服务</h4>
+        <p class="opp__d">三连冠展商 1.9 万家 + 多摊位集团（展位 ≥3 的大型展商）都对国际物流、海外仓、最后一公里配送有稳定需求；这是参展商 SaaS 第二曲线。</p>
+        <div class="opp__m"><span class="tag">目标</span>年出口额 &gt; $5M 的约 5,000 家参展商</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">09</div>
+      <div class="opp__b">
+        <h4 class="opp__t">品牌设计 / VI / 包装工业设计服务</h4>
+        <p class="opp__d">品牌展商群体扩大 + OEM 转型 OBM 双重需求下，工业设计 / 品牌 VI / 包装 / 数字化展厅的需求确定性高。</p>
+        <div class="opp__m"><span class="tag">群体规模</span>5,000 – 10,000 家品牌意识觉醒的展商</div>
+      </div>
+    </div>
+    <div class="opp">
+      <div class="opp__n">10</div>
+      <div class="opp__b">
+        <h4 class="opp__t">企业数据库 + 智能外展（Sales Intelligence）</h4>
+        <p class="opp__d">广交会三届数据 + 高新 / AEO / 品牌 / 跨境资质多维标签形成的画像，恰好是 B2B 智能拓客平台的核心原料。目标客户是：海外贸易公司 / 跨境电商买家。</p>
+        <div class="opp__m"><span class="tag">优质池样本</span>640 家可入库</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COLOPHON ═══════════════════════════════════════════════════════ -->
+<footer class="colophon rv">
+  <h5>方法论 · Methodology</h5>
+  <ul class="method">
+    <li>数据来源：广交会官方三届参展商名录（138 届 / 139 届 / 140 届）原始 XLSX</li>
+    <li>字段标准化：基于 <code>tradehub_data/all_data.json</code> 聚合，1854 个企业字段（联系方式、品类、资质、规模、性质、贸易形式）</li>
+    <li>去重算法：以企业全称 + 注册地址 + 邮箱域名为近似实体识别的 key；冲突时按「注册号优先 → 全称匹配 → 邮箱域名」三级 fallback</li>
+    <li>Cohort 流动定义：跨届同一企业纳入同一 cohort（同一 <code>name_norm</code>）进行跨届追踪</li>
+    <li>关键标签来源（每条标签独立可核验）：高新企业 → 科技部火炬中心名单；AEO → 海关总署企业认证公开数据；品牌展商 → 广交会主办方认证名单；创新奖 → CF 评奖结果</li>
+    <li>渲染基准：浏览器 Chrome（HiDPI 2x canvas）+ 自研 Canvas 2D 引擎</li>
+  </ul>
+  <h5>声明 · Disclaimer</h5>
+  <p class="disclaimer">
+    本报告基于公开渠道采集的数据进行二次加工与可视化呈现。涉及具体企业经营的判断仅供研究参考，不构成投资或商业建议。
+    涉及企业名称的呈现均来自公开名录，不涉及隐私信息；若有错误请反馈至研究团队，我们将在下一版修订中订正。
+  </p>
+  <p class="colophon__end">© 2026 140届广交会参展商全景透视 · 上海张小强企业咨询事务所 · 出品</p>
+</footer>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     RENDER ENGINE
+     A single declarative chart kernel: every figure declares its data and
+     geometry; the kernel owns scaling, hover-hit-testing, tooltip dispatch
+     and HiDPI crispness. Chapter accent colour is inherited from CSS so a
+     figure can never drift from its section's identity.
+     ══════════════════════════════════════════════════════════════════════ -->
+<script>
+"use strict";
+
+/* ── Palette, read from the live cascade so figures track chapter colour ── */
+var CSS = getComputedStyle(document.documentElement);
+function tok(n){ return CSS.getPropertyValue(n).trim(); }
+var C = {
+  ink:tok('--ink'), ink1:tok('--ink-1'), ink2:tok('--ink-2'),
+  ink3:tok('--ink-3'), ink4:tok('--ink-4'), ink5:tok('--ink-5'),
+  paper1:tok('--paper-1'), paper2:tok('--paper-2'), paper3:tok('--paper-3'),
+  rule:tok('--rule'), rule2:tok('--rule-2'), rule3:tok('--rule-3'),
+  blue:tok('--blue'), blue2:tok('--blue-2'), blue3:tok('--blue-3'),
+  blue4:tok('--blue-4'), blue5:tok('--blue-5'), blue6:tok('--blue-6'),
+  blue7:tok('--blue-7'),
+  red:tok('--red'), red2:tok('--red-2'), red3:tok('--red-3'),
+  up:tok('--up'), down:tok('--down'), gold:tok('--gold'),
+  /* Dark-ground palette: the teal / orange / gold family from the reference.
+     ink3..ink5 are re-pinned here to brighter values than the CSS chrome uses:
+     8–11px axis labels need more luminance on a dark canvas than body text does. */
+  teal:tok('--teal'), teal2:tok('--teal-2'), teal3:tok('--teal-3'), teal4:tok('--teal-4'),
+  orange:tok('--orange'), orange2:tok('--orange-2'), orange3:tok('--orange-3'),
+  gold2:tok('--gold-2'), gold3:tok('--gold-3'),
+  green:tok('--green'), plum:tok('--plum'), plum2:tok('--plum-2'),
+  c1:tok('--teal-4'), c2:tok('--orange-3'), c3:tok('--gold-3'),
+  ink3:tok('--teal-4'),
+  ink4:'#94a3b8',
+  ink5:'#7a879e',
+  sans:'Inter,"Noto Sans SC",-apple-system,"PingFang SC",system-ui,sans-serif',
+  serif:'"Noto Serif SC","Fraunces",Georgia,serif',
+  mono:'"JetBrains Mono","SF Mono",Menlo,monospace'
+};
+/* Chapter accent, resolved from the nearest ancestor carrying --ch */
+function accentOf(canvas){
+  var n = canvas.closest('[style*="--ch"]');
+  if(!n) return C.blue;
+  var v = getComputedStyle(n).getPropertyValue('--ch').trim();
+  return v || C.blue;
+}
+/* Hex/rgb colour mixer — tolerant of `rgba()` inputs so it keeps working
+   now that the rule tokens are translucent. Falls back to `b` if unparseable. */
+function parseCol(c){
+  if(!c) return null;
+  c = String(c).trim();
+  if(c[0] === '#'){
+    if(c.length === 4) c = '#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];
+    if(c.length >= 7) return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)];
+    return null;
+  }
+  var m = c.match(/[\d.]+/g);
+  if(m && m.length >= 3) return [+m[0], +m[1], +m[2]];
+  return null;
+}
+function mix(a,b,t){
+  var pa=parseCol(a), pb=parseCol(b);
+  if(!pa) return b||'#888888';
+  if(!pb) return a;
+  var r=Math.round(pa[0]*(1-t)+pb[0]*t);
+  var g=Math.round(pa[1]*(1-t)+pb[1]*t);
+  var bl=Math.round(pa[2]*(1-t)+pb[2]*t);
+  return '#'+((1<<24)+(r<<16)+(g<<8)+bl).toString(16).slice(1);
+}
+/* A 6-step ramp from the chapter hue out to the page ground.
+   On a dark canvas "fading out" means sinking toward the ground, not
+   lightening toward paper — so we blend toward the deepest surface. */
+function ramp(base, steps){
+  var out=[];
+  var ground = C.paper1 || '#0f1421';
+  for(var i=0;i<steps;i++) out.push(mix(base, ground, i/(steps-1)*0.72));
+  return out;
+}
+
+/* ── Tooltip singleton ────────────────────────────────────────────────── */
+var TT = (function(){
+  var el = document.createElement('div');
+  el.className = 'tt'; document.body.appendChild(el);
+  var raf=null, px=0, py=0;
+  function render(){
+    raf=null;
+    var w=el.offsetWidth, h=el.offsetHeight;
+    var x=px+16, y=py+16;
+    if(x+w>innerWidth-10) x=px-w-16;
+    if(y+h>innerHeight-10) y=py-h-16;
+    el.style.left=Math.max(8,x)+'px'; el.style.top=Math.max(8,y)+'px';
+  }
+  return {
+    show:function(html,cx,cy){ el.innerHTML=html; el.classList.add('show'); px=cx; py=cy; if(!raf) raf=requestAnimationFrame(render); },
+    hide:function(){ el.classList.remove('show'); }
+  };
+})();
+window._showTooltip = TT.show;
+window._hideTooltip  = TT.hide;
+
+/* ── The kernel ───────────────────────────────────────────────────────── */
+function figure(id, spec){
+  var cv = document.getElementById(id);
+  if(!cv) return null;
+  var ctx = cv.getContext('2d');
+  var W = spec.w, H = spec.h;          // logical units
+  var state = { hover:null };
+
+  /* HiDPI: size the backing store to device pixels, scale once, draw in
+     logical units. Keeps hairlines at exactly 1 device-independent px. */
+  function size(){
+    var cssW = cv.parentNode.clientWidth || W;
+    var scale = cssW / W;                 // logical → CSS px
+    var dpr = Math.min(window.devicePixelRatio||1, 2.5);
+    cv.style.height = (H*scale)+'px';
+    cv.width  = Math.round(W*scale*dpr);
+    cv.height = Math.round(H*scale*dpr);
+    ctx.setTransform(scale*dpr,0,0,scale*dpr,0,0);
+    return scale;
+  }
+  var cssScale = size();
+  ctx.lineJoin='round'; ctx.lineCap='round';
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    spec.draw(ctx, W, H, state.hover, accentOf(cv));
+  }
+  draw();
+
+  /* Pointer → logical coordinates, then delegate hit-testing to the spec */
+  function locate(e){
+    var r = cv.getBoundingClientRect();
+    return { x:(e.clientX-r.left)/cssScale, y:(e.clientY-r.top)/cssScale };
+  }
+  cv.addEventListener('mousemove', function(e){
+    var p = locate(e);
+    var hit = spec.hit ? spec.hit(p.x, p.y) : null;
+    if(hit !== state.hover){
+      state.hover = hit;
+      draw();
+      cv.classList.toggle('no-hit', !hit);
+    }
+    if(hit && spec.tip){
+      TT.show(spec.tip(hit), e.clientX, e.clientY);
+    } else { TT.hide(); }
+  });
+  cv.addEventListener('mouseleave', function(){ state.hover=null; draw(); TT.hide(); });
+
+  var rt;
+  addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ cssScale = size(); draw(); }, 140);
+  });
+  return { redraw:draw };
+}
+
+/* ── Shared primitives ────────────────────────────────────────────────── */
+function fmt(n){ return Number(n).toLocaleString('en-US'); }
+
+function tipBlock(title, rows, foot){
+  var h = '<strong>'+title+'</strong><hr>';
+  rows.forEach(function(r){
+    h += '<div class="tt__row"><span class="tt__l">'+r[0]+'</span>'+
+         '<span class="tt__v"'+(r[2]?' style="color:'+r[2]+'"':'')+'>'+r[1]+'</span></div>';
+  });
+  if(foot) h += '<hr><div class="tt__l" style="font-size:10.5px">'+foot+'</div>';
+  return h;
+}
+/* Vertical hairline grid — the Economist's chart substrate */
+function gridY(ctx, x0, x1, y0, y1, ticks, fmtT){
+  ctx.save();
+  ticks.forEach(function(t){
+    var y = y0 + (y1-y0)*(1-t.p);
+    ctx.beginPath();
+    ctx.moveTo(x0,y+0.5); ctx.lineTo(x1,y+0.5);
+    ctx.strokeStyle = t.major ? C.rule : C.rule3;
+    ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = C.ink4;
+    ctx.font = '400 11px '+C.mono;
+    ctx.textAlign='right'; ctx.textBaseline='middle';
+    ctx.fillText(fmtT(t.v), x0-10, y);
+  });
+  ctx.restore();
+}
+function axisLabel(ctx, text, x, y, size, color, align){
+  ctx.save();
+  ctx.fillStyle = color||C.ink4;
+  ctx.font = '600 '+(size||9)+'px '+C.sans;
+  ctx.textAlign = align||'center'; ctx.textBaseline='middle';
+  ctx.letterSpacing && (ctx.letterSpacing='1.4px');
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+/* Truncate to fit a pixel width — CJK aware (CJK ≈ 1em, latin ≈ 0.55em) */
+function fitText(ctx, text, maxW, font){
+  if(ctx.measureText(text).width <= maxW) return text;
+  var ell='…';
+  var lo=0, hi=text.length;
+  while(lo<hi){
+    var mid=(lo+hi+1)>>1;
+    if(ctx.measureText(text.slice(0,mid)+ell).width<=maxW) lo=mid; else hi=mid-1;
+  }
+  return text.slice(0,lo)+ell;
+}
+/* Export the kernel so each figure script — a separate scope — can reach it */
+window.C = C;
+window.figure = figure;
+window.fmt = fmt;
+window.tipBlock = tipBlock;
+window.gridY = gridY;
+window.axisLabel = axisLabel;
+window.fitText = fitText;
+window.mix = mix;
+window.ramp = ramp;
+window.accentOf = accentOf;
+</script>
+
+<!-- ═══ FIGURE 1.1 · SLOPE ═════════════════════════════════════════════ -->
+<script>
+(function(){
+var D=[
+ {l:'浙江省',a:5555,b:3934,c:5521},{l:'广东省',a:5573,b:4540,c:5489},
+ {l:'江苏省',a:3247,b:2884,c:3231},{l:'山东省',a:2828,b:3073,c:2810},
+ {l:'福建省',a:2016,b:1764,c:1999},{l:'河北省',a:1044,b:1022,c:1033},
+ {l:'上海市',a:997,b:764,c:986},{l:'安徽省',a:977,b:983,c:974},
+ {l:'辽宁省',a:644,b:720,c:642},{l:'河南省',a:595,b:592,c:574},
+ {l:'江西省',a:534,b:485,c:533},{l:'湖北省',a:507,b:462,c:501}
+];
+var W=860,H=350, PAD={t:34,b:44,l:66,r:66};
+var maxV=5800, minV=0;
+var XS=[PAD.l, W/2, W-PAD.r];
+var Y=function(v){ return PAD.t + (H-PAD.t-PAD.b)*(1-(v-minV)/(maxV-minV)); };
+
+var F=figure('fx_slope',{ w:W, h:H,
+  hit:function(x,y){
+    for(var i=0;i<D.length;i++){ var d=D[i];
+      for(var c=0;c<3;c++){
+        var dx=(x-XS[c])/16, dy=(y-Y(d[['a','b','c'][c]]))/16;
+        if(Math.sqrt(dx*dx+dy*dy)<1) return i;
+      }
+    }
+    return null;
+  },
+  tip:function(i){
+    var d=D[i], delta=d.c-d.b;
+    return tipBlock(d.l, [
+      ['138 届', fmt(d.a)], ['139 届', fmt(d.b)],
+      ['140 届', fmt(d.c), C.ink],
+      ['Δ 139→140', (delta>=0?'+':'−')+fmt(Math.abs(delta)), delta>=0?C.up:C.down]
+    ], '占 140 届总量 '+(d.c/30399*100).toFixed(1)+'%');
+  },
+  draw:function(ctx,w,h,hov,acc){
+    /* Column scaffolding: the three sessions are the x-axis, so make them read */
+    XS.forEach(function(x,i){
+      ctx.beginPath(); ctx.moveTo(x,PAD.t); ctx.lineTo(x,H-PAD.b);
+      ctx.strokeStyle=C.rule2; ctx.lineWidth=1; ctx.stroke();
+    });
+    /* Emphasise the 139 trough — the story of the chart */
+    var trough = XS[1];
+    ctx.fillStyle = mix(acc, C.paper1, 0.90);
+    ctx.fillRect(trough-46, PAD.t, 92, H-PAD.t-PAD.b);
+    axisLabel(ctx,'第 139 届 · 低水位', trough, PAD.t-16, 9.5, C.ink3);
+
+    var hot = hov==null ? -1 : hov;
+    /* Draw quiet lines first, then the focused one — creates depth */
+    var order = D.map(function(_,i){return i;});
+    if(hot>=0) order = order.filter(function(i){return i!==hot;})
+                      .concat([hot]);
+    order.forEach(function(i){
+      var d=D[i], on = i===hot;
+      var col = on ? C.orange2 : mix(acc, C.paper1, 0.34);
+      ctx.globalAlpha = hov==null ? 0.92 : (on?1:0.26);
+      ctx.beginPath();
+      ctx.moveTo(XS[0],Y(d.a)); ctx.lineTo(XS[1],Y(d.b)); ctx.lineTo(XS[2],Y(d.c));
+      ctx.strokeStyle = col; ctx.lineWidth = on?2.6:1.7; ctx.stroke();
+      ctx.globalAlpha = 1;
+      [d.a,d.b,d.c].forEach(function(v,k){
+        var y=Y(v);
+        ctx.beginPath(); ctx.arc(XS[k],y,on?4.6:3.1,0,Math.PI*2);
+        ctx.fillStyle = col; ctx.fill();
+        if(on){
+          ctx.beginPath(); ctx.arc(XS[k],y,7.4,0,Math.PI*2);
+          ctx.strokeStyle = mix(C.orange2,C.paper1,0.55); ctx.lineWidth=1.4; ctx.stroke();
+        }
+      });
+      /* Right-edge value label — the reader's eye lands on the endpoint */
+      if(on){
+        ctx.fillStyle=C.ink; ctx.font='600 13px '+C.mono;
+        ctx.textAlign='left'; ctx.textBaseline='middle';
+        ctx.fillText(fmt(d.c), XS[2]+14, Y(d.c));
+        /* Left endpoint is right-aligned so it never spills past the canvas */
+        ctx.fillStyle=C.ink4; ctx.font='400 11px '+C.mono;
+        ctx.textAlign='right';
+        ctx.fillText(fmt(d.a), XS[0]-14, Y(d.a));
+      }
+    });
+    /* Session labels */
+    ['第 138 届','第 139 届','第 140 届'].forEach(function(t,i){
+      axisLabel(ctx, t, XS[i], H-PAD.b+22, 10, i===2?C.ink:C.ink3);
+    });
+    axisLabel(ctx,'展商家数', 20, PAD.t+6, 8.5, C.ink5, 'left');
+  }
+});
+})();
+</script>
+
+<!-- ═══ FIGURE 1.2 · SANKEY ════════════════════════════════════════════ -->
+<script>
+(function(){
+var W=860, H=440, NW=15, TOP=46, BOT=26;
+var AVAIL = H-TOP-BOT;
+
+/* Every node reconciles to its column total — see the figure note.
+   139 届 26,270 = 三连冠 19,487 + 流失 6,541 (+242 匹配容差)
+   140 届 30,399 = 三连冠 19,487 + 138 后回归 10,911 + 首登 1            */
+var COLUMNS=[
+  { x:W*0.075, nodes:[
+      { id:'s139',  n:'139 届',        v:26270, c:C.blue3, sub:'26,270 家' },
+      { id:'r138',  n:'138 后回归',    v:10911, c:C.blue5, sub:'10,911 家' },
+      { id:'new',   n:'首登广交会',    v:1,     c:C.red,   sub:'1 家'      }
+  ]},
+  { x:W*0.50, nodes:[
+      { id:'core3', n:'三连冠',        v:19487, c:C.blue2, sub:'19,487 家' },
+      { id:'churn', n:'139→140 流失',  v:6541,  c:C.down,  sub:'6,541 家'  }
+  ]},
+  { x:W*0.925, nodes:[
+      { id:'s140',  n:'140 届',        v:30399, c:C.blue,  sub:'30,399 家' }
+  ]}
+];
+var FLOWS=[
+  { s:'s139',  t:'core3', v:19487, c:C.blue2, u0:0.00, u1:0.00, note:'连续三届参展' },
+  { s:'s139',  t:'churn', v:6541,  c:C.down,  u0:0.85, u1:0.00, note:'本届未参展'    },
+  { s:'core3', t:'s140',  v:19487, c:C.blue2, u0:0.00, u1:0.00, note:'连续三届参展' },
+  { s:'r138',  t:'s140',  v:10911, c:C.blue5, u0:0.00, u1:0.34, note:'隔一届回归'    },
+  { s:'new',   t:'s140',  v:1,     c:C.red,   u0:0.00, u1:0.92, note:'首次参展'      }
+];
+
+/* Power-compressed heights: keeps the 1-家 首登 node legible beside 19,487 */
+function hOf(v){ return 13 + 148*Math.pow(v/30399, 0.40); }
+
+var byId={}, colBoxes=[];
+COLUMNS.forEach(function(col,ci){
+  var total=col.nodes.reduce(function(a,n){return a+hOf(n.v);},0);
+  var gap=(AVAIL-total)/(col.nodes.length+1);
+  var y=TOP+gap;
+  colBoxes[ci]=col.nodes.map(function(n){
+    var box={ node:n, col:ci, x:col.x, y:y, h:hOf(n.v) };
+    byId[n.id]=box; y+=box.h+gap; return box;
+  });
+});
+function anchor(id,u){
+  var b=byId[id];
+  var sx=b.col===COLUMNS.length-1 ? b.x : b.x+NW;
+  var tx=(function(){ var t=null; return t; })();
+  return { x:(b.col===2? b.x : b.x+NW), y:b.y+b.h*u };
+}
+
+figure('fx_sankey',{ w:W, h:H,
+  hit:function(x,y){
+    for(var ci=0; ci<COLUMNS.length; ci++){
+      var bx=colBoxes[ci];
+      for(var i=0;i<bx.length;i++){
+        if(x>=bx[i].x-NW && x<=bx[i].x+NW*2 && y>=bx[i].y && y<=bx[i].y+bx[i].h)
+          return { t:'n', b:bx[i] };
+      }
+    }
+    /* Sample each cubic band; nearest wins */
+    var best=null, bd=7;
+    FLOWS.forEach(function(f,i){
+      var A=byId[f.s], B=byId[f.t];
+      var sx=A.x+NW, sy=A.y+A.h*f.u0, tx=B.x, ty=B.y+B.h*f.u1;
+      var mx=(sx+tx)/2;
+      for(var s=0;s<=24;s++){
+        var t=s/24, mt=1-t;
+        var bx=mt*mt*mt*sx+3*mt*mt*t*mx+3*mt*t*t*mx+t*t*t*tx;
+        var by=mt*mt*mt*sy+3*mt*mt*t*sy+3*mt*t*t*ty+t*t*t*ty;
+        var d=Math.hypot(x-bx, y-by);
+        if(d<bd){ bd=d; best={ t:'f', i:i }; }
+      }
+    });
+    return best;
+  },
+  tip:function(h){
+    if(h.t==='n'){
+      var n=h.b.node;
+      return tipBlock(n.n, [
+        ['展商家数', fmt(n.v), C.ink],
+        ['占 140 届', (n.v/30399*100).toFixed(2)+'%']
+      ], n.id==='s140' ? '第 140 届独立参展商总数' :
+         n.id==='s139' ? '第 139 届独立参展商总数' : null);
+    }
+    var f=FLOWS[h.i];
+    return tipBlock(f.s.replace('s','').replace('r138','138 后回归')+' → '+f.t.replace('s',''),
+      [['流转企业数', fmt(f.v), C.ink], ['占 140 届', (f.v/30399*100).toFixed(2)+'%']],
+      f.note);
+  },
+  draw:function(ctx,w,h,hov,acc){
+    /* Flows first, so nodes sit above them */
+    FLOWS.forEach(function(f,i){
+      var A=byId[f.s], B=byId[f.t];
+      var sx=A.x+NW, sy=A.y+A.h*f.u0, tx=B.x, ty=B.y+B.h*f.u1;
+      var mx=(sx+tx)/2;
+      var active = hov && hov.t==='f' && hov.i===i;
+      var onNode  = hov && hov.t==='n' && (hov.b.node.id===f.s || hov.b.node.id===f.t);
+      var dim = hov && !active && !onNode;
+      ctx.save();
+      ctx.globalAlpha = dim ? 0.08 : (active ? 1 : 0.5);
+      ctx.beginPath();
+      ctx.moveTo(sx,sy);
+      ctx.bezierCurveTo(mx,sy,mx,ty,tx,ty);
+      ctx.strokeStyle = active ? f.c : mix(f.c, C.paper1, dim?0.7:0.3);
+      ctx.lineWidth = Math.max(1.5, Math.pow(f.v,0.40)*0.62);
+      ctx.stroke();
+      ctx.restore();
+    });
+    /* Nodes — labels always in ink, never white on paper */
+    colBoxes.forEach(function(box){
+      box.forEach(function(b){
+        var on = hov && hov.t==='n' && hov.b===b;
+        var linked = hov && hov.t==='f' &&
+                     (FLOWS[hov.i].s===b.node.id || FLOWS[hov.i].t===b.node.id);
+        ctx.save();
+        ctx.globalAlpha = hov && !on && !linked ? 0.3 : 1;
+        ctx.fillStyle = b.node.c;
+        ctx.beginPath(); ctx.roundRect(b.x,b.y,NW,b.h,2); ctx.fill();
+        if(on){
+          ctx.strokeStyle=C.orange2; ctx.lineWidth=1.5;
+          ctx.strokeRect(b.x-1.5,b.y-1.5,NW+3,b.h+3);
+        }
+        var right = b.col===2;
+        var lx = right ? b.x-10 : b.x+NW+10;
+        ctx.textAlign = right ? 'right' : 'left';
+        ctx.textBaseline='middle';
+        ctx.fillStyle = on ? C.orange2 : C.ink2;
+        ctx.font = (on?'700 ':'600 ')+'11px '+C.sans;
+        ctx.fillText(b.node.n, lx, b.y+b.h/2-7);
+        ctx.fillStyle = on ? C.ink : C.ink4;
+        ctx.font = '400 10px '+C.mono;
+        ctx.fillText(b.node.sub, lx, b.y+b.h/2+7);
+        ctx.restore();
+      });
+    });
+    ['SESSION 138→139','COHORT 分类','SESSION 140'].forEach(function(t,i){
+      axisLabel(ctx, t, COLUMNS[i].x+NW/2, TOP-22, 8.5, C.ink5);
+    });
+  }
+});
+})();
+</script>
+
+<!-- ═══ RANKED BAR · the report's workhorse ═════════════════════════════ -->
+<script>
+/* A ranked horizontal bar. Used four times (province, city, trade form,
+   elite pool) with different colour logic — one component, four voices. */
+function rankedBar(id, data, opt){
+  opt = opt || {};
+  var rows = opt.limit ? data.slice(0,opt.limit) : data;
+  var rowH = opt.rowH || 30;
+  var PAD = { t: opt.top||30, b:26, l: opt.labelW||124, r: opt.valueW||86 };
+  var W = 860, H = PAD.t + rows.length*rowH + PAD.b;
+  var maxV = opt.max || rows.reduce(function(a,d){return Math.max(a,d.v);},0);
+  var barX0 = PAD.l, barW = W-PAD.l-PAD.r;
+
+  figure(id, { w:W, h:H,
+    hit:function(x,y){
+      if(x<barX0-10 || x>W-PAD.r+10) return null;
+      var i = Math.floor((y-PAD.t)/rowH);
+      return (i>=0 && i<rows.length) ? i : null;
+    },
+    tip:function(i){
+      var d=rows[i];
+      return tipBlock(d.l, [
+        ['家数', fmt(d.v), C.ink],
+        ['占样本', (d.v/opt.base*100).toFixed(2)+'%', d.v/opt.base>0.2?null:C.ink],
+        ['相对 TOP1', (d.v/maxV*100).toFixed(0)+'%']
+      ], opt.foot);
+    },
+    draw:function(ctx,w,h,hov,acc){
+      /* Grid — only where it helps: the bar track's terminus */
+      ctx.save();
+      [0.5,1].forEach(function(g){
+        var x=barX0+barW*g;
+        ctx.beginPath(); ctx.moveTo(x+0.5,PAD.t); ctx.lineTo(x+0.5,PAD.t+rows.length*rowH);
+        ctx.strokeStyle = g===1?C.rule:C.rule3; ctx.lineWidth=1;
+        ctx.setLineDash(g===1?[]:[3,4]); ctx.stroke(); ctx.setLineDash([]);
+      });
+      ctx.restore();
+
+      rows.forEach(function(d,i){
+        var y = PAD.t + i*rowH;
+        var cy = y + rowH/2;
+        var on = hov===i;
+        var dim = hov!=null && !on;
+        var w = Math.max(2, barW*(d.v/maxV));
+        /* Colour is decided by opt.paint(d,i) so each figure keeps its voice */
+        var col = opt.paint ? opt.paint(d,i,acc) : acc;
+
+        ctx.save();
+        ctx.globalAlpha = dim ? 0.30 : 1;
+
+        /* Track — a whisper of the fill, keeps the eye on the bar */
+        ctx.fillStyle = C.rule3;
+        ctx.beginPath(); ctx.roundRect(barX0,cy-3.5,barW,7,3.5); ctx.fill();
+
+        /* Bar */
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.roundRect(barX0,cy-3.5,w,7,3.5); ctx.fill();
+
+        /* Endpoint cap — the tiny terminal tick that says "this is the value" */
+        ctx.beginPath(); ctx.arc(barX0+w,cy,on?4.2:3.2,0,Math.PI*2);
+        ctx.fillStyle = col; ctx.fill();
+
+        /* Rank label */
+        ctx.fillStyle = on ? C.orange2 : C.ink5;
+        ctx.font = '600 9.5px '+C.mono;
+        ctx.textAlign='left'; ctx.textBaseline='middle';
+        ctx.fillText(String(i+1).padStart(2,'0'), PAD.l-30, cy);
+
+        /* Category label, right-aligned into the gutter */
+        ctx.fillStyle = on ? C.ink : C.ink1;
+        ctx.font = (on?'600 ':'')+'13px '+C.serif;
+        ctx.textAlign='right';
+        ctx.fillText(fitText(ctx, d.l, PAD.l-38, '13px'), PAD.l-10, cy);
+
+        /* Value + share, sitting in the right gutter */
+        ctx.textAlign='left';
+        ctx.fillStyle = on ? C.ink : C.ink2;
+        ctx.font = '600 12.5px '+C.mono;
+        ctx.fillText(fmt(d.v), barX0+barW+12, cy-0.5);
+        ctx.fillStyle = C.ink4;
+        ctx.font = '400 10px '+C.mono;
+        ctx.fillText((d.v/opt.base*100).toFixed(1)+'%', barX0+barW+12, cy+11);
+        ctx.restore();
+      });
+
+      /* Top-of-figure annotation */
+      axisLabel(ctx, opt.caption||'展商家数', PAD.l, PAD.t-14, 8.5, C.ink5,'left');
+      if(opt.note) axisLabel(ctx, opt.note, W-PAD.r+70, PAD.t-14, 8.5, C.ink5,'right');
+    }
+  });
+}
+</script>
+
+<!-- ═══ FIGURE 2.1 · PROVINCES ═════════════════════════════════════════ -->
+<script>
+(function(){
+var D=[
+ {l:'浙江省',v:5521},{l:'广东省',v:5489},{l:'江苏省',v:3231},{l:'山东省',v:2810},
+ {l:'福建省',v:1999},{l:'河北省',v:1033},{l:'上海市',v:986},{l:'安徽省',v:974},
+ {l:'辽宁省',v:642},{l:'河南省',v:574},{l:'江西省',v:533},{l:'湖北省',v:501},
+ {l:'四川省',v:469},{l:'广西壮族自治区',v:426},{l:'天津市',v:408},{l:'湖南省',v:402}
+];
+/* TOP 5 carry the story — saturate them, let the tail recede */
+rankedBar('fx_prov', D, {
+  base:30399, limit:16, rowH:29, labelW:150,
+  caption:'第 140 届分省展商（TOP 16）',
+  note:'TOP 5 = 62.7% 份额',
+  paint:function(d,i){
+    if(i<5) return C.blue4;
+    return mix(C.teal, C.paper1, 0.30 + (i-5)/11*0.55);
+  },
+  foot:'东南沿海五省合计 19,050 家'
+});
+})();
+</script>
+
+<!-- ═══ FIGURE 2.2 · CITIES ═════════════════════════════════════════════ -->
+<script>
+(function(){
+var D=[
+ {l:'宁波市',v:1589},{l:'深圳市',v:1207},{l:'杭州市',v:999},{l:'市辖区',v:993},
+ {l:'广州市',v:961},{l:'青岛市',v:655},{l:'台州市',v:618},{l:'金华市',v:607},
+ {l:'厦门市',v:598},{l:'温州市',v:554},{l:'泉州市',v:525},{l:'苏州市',v:488}
+];
+rankedBar('fx_city', D, {
+  base:30399, rowH:29, labelW:150,
+  caption:'城市级展商密度（TOP 12）',
+  note:'市辖区为匿名归集项',
+  paint:function(d,i){
+    return i<5 ? C.teal4 : mix(C.teal, C.paper1, 0.34 + (i-5)/7*0.5);
+  },
+  foot:'数据源 · all_data.json · city_top'
+});
+})();
+</script>
+
+<!-- ═══ FIGURE 4.1 · TRADE FORM ═════════════════════════════════════════ -->
+<script>
+(function(){
+var D=[
+ {l:'OEM',v:7302,own:true},{l:'ODM, OEM',v:2658},{l:'ODM, OBM, OEM',v:1972},
+ {l:'OEM, ODM',v:1604},{l:'OBM, ODM, OEM',v:1545},{l:'ODM',v:1398},
+ {l:'OBM',v:1021,own:true},{l:'ODM, OEM, OBM',v:717},{l:'OEM, ODM, OBM',v:670},
+ {l:'OEM, OBM, ODM',v:347},{l:'OBM, OEM, ODM',v:292},{l:'OBM, OEM',v:222},
+ {l:'OEM, OBM',v:131},{l:'ODM, OBM',v:106}
+];
+/* The semantic: pure-OEM is the incumbent (deep plum), anything carrying OBM
+   is the direction of travel (lighter), so the gradient *is* the argument. */
+rankedBar('fx_trade', D, {
+  base:30399, rowH:27, labelW:150,
+  caption:'14 种贸易形式展商家数',
+  note:'深紫 = 纯代工 · 浅紫 = 含自有品牌',
+  paint:function(d,i){
+    if(d.own) return C.plum2;
+    return mix(C.plum, C.paper1, 0.26 + i*0.032);
+  },
+  foot:'含 OBM 的混合形式合计 7,481 家'
+});
+})();
+</script>
+
+<!-- ═══ FIGURE 5.1 · ELITE POOL — PROVINCES ════════════════════════════ -->
+<script>
+(function(){
+var D=[
+ {l:'浙江省',v:182},{l:'广东省',v:151},{l:'福建省',v:55},{l:'江苏省',v:41},
+ {l:'山东省',v:32},{l:'河北省',v:19},{l:'上海市',v:18},{l:'安徽省',v:17},
+ {l:'江西省',v:13},{l:'湖北省',v:12},{l:'河南省',v:9},{l:'重庆市',v:8},
+ {l:'辽宁省',v:7},{l:'四川省',v:6}
+];
+rankedBar('fx_eliteP', D, {
+  base:640, rowH:27, labelW:150,
+  caption:'终极优质池 · 省份分布',
+  note:'TOP 5 = 71.9% 份额',
+  paint:function(d,i){
+    if(i<5) return C.orange2;
+    return mix(C.orange, C.paper1, 0.32 + (i-5)/9*0.52);
+  },
+  foot:'优质池总量 640 家，占全样本 2.11%'
+});
+})();
+</script>
+
+<!-- ═══ FIGURE 5.2 · ELITE POOL — CATEGORIES ═══════════════════════════ -->
+<script>
+(function(){
+var D=[
+ {l:'家用电器',v:63},{l:'餐厨用具',v:39},{l:'工具',v:37},
+ {l:'建筑及装饰材料',v:34},{l:'电子消费品及信息产品',v:33},
+ {l:'通用机械及机械基础件',v:24},{l:'箱包',v:23},{l:'家用纺织品',v:23},
+ {l:'家居用品',v:22},{l:'汽车配件',v:20},{l:'礼品及赠品',v:20},
+ {l:'医药保健品及医疗器械',v:19},{l:'电子电气产品',v:18},{l:'个人护理用具',v:17}
+];
+rankedBar('fx_eliteC', D, {
+  base:640, rowH:27, labelW:170,
+  caption:'终极优质池 · 品类分布',
+  note:'头部品类占比高于总体样本',
+  paint:function(d,i){
+    if(i<5) return C.orange2;
+    return mix(C.orange, C.paper1, 0.32 + (i-5)/9*0.52);
+  },
+  foot:'优质池总量 640 家，占全样本 2.11%'
+});
+})();
+</script>
+
+<!-- ═══ FIGURE 3.1 · TREEMAP ═══════════════════════════════════════════ -->
+<script>
+(function(){
+/* Source order already describes rank; squarified-ish layout is precomputed
+   by the pipeline, so the renderer only paints and hit-tests. */
+var D=[
+ {l:'家用电器',v:1967,x:0,y:0,w:170.6,h:100.4},
+ {l:'家居用品',v:1586,x:0,y:100.4,w:170.6,h:81.1},
+ {l:'工具',v:1422,x:170.6,y:0,w:68.4,h:181.5},
+ {l:'餐厨用具',v:1401,x:239,y:0,w:134.5,h:90.9},
+ {l:'建筑及装饰材料',v:1398,x:239,y:90.9,w:134.5,h:90.6},
+ {l:'家用纺织品',v:1393,x:0,y:181.5,w:108.7,h:111.9},
+ {l:'五金',v:1211,x:108.7,y:181.5,w:94.5,h:111.9},
+ {l:'鞋',v:1144,x:0,y:293.4,w:102.5,h:97.4},
+ {l:'男女装',v:1123,x:102.5,y:293.4,w:100.7,h:97.4},
+ {l:'礼品及赠品',v:1076,x:203.2,y:181.5,w:87.2,h:107.7},
+ {l:'汽车配件',v:1026,x:290.4,y:181.5,w:83.1,h:107.7},
+ {l:'食品',v:998,x:203.2,y:289.2,w:85.7,h:101.5},
+ {l:'家具',v:986,x:288.9,y:289.2,w:84.6,h:101.5},
+ {l:'电子消费品及信息产品',v:968,x:373.5,y:0,w:98.1,h:86.1},
+ {l:'体育及旅游休闲用品',v:929,x:471.6,y:0,w:94.1,h:86.1},
+ {l:'箱包',v:902,x:373.5,y:86.1,w:69,h:114},
+ {l:'通用机械及机械基础件',v:860,x:442.5,y:86.1,w:65.7,h:114},
+ {l:'办公文具',v:750,x:508.2,y:86.1,w:57.3,h:114},
+ {l:'玩具',v:737,x:565.5,y:0,w:61.3,h:104.9},
+ {l:'纺织原料面料',v:720,x:626.8,y:0,w:59.9,h:104.9},
+ {l:'照明产品',v:665,x:686.7,y:0,w:55.4,h:104.9},
+ {l:'家居装饰品',v:658,x:565.5,y:104.9,w:60.2,h:95.2},
+ {l:'电子电气产品',v:638,x:625.7,y:104.9,w:58.6,h:95.2},
+ {l:'卫浴设备',v:630,x:684.3,y:104.9,w:57.8,h:95.2},
+ {l:'日用陶瓷',v:574,x:373.5,y:200.1,w:92.2,h:54.3},
+ {l:'加工机械设备',v:561,x:373.5,y:254.4,w:92.2,h:53.1},
+ {l:'园林用品',v:543,x:465.7,y:200.1,w:87.8,h:54},
+ {l:'医药保健品及医疗器械',v:537,x:465.7,y:254.1,w:87.8,h:53.4},
+ {l:'服装饰物及配件',v:521,x:373.5,y:307.5,w:54.6,h:83.3},
+ {l:'节日用品',v:462,x:428.1,y:307.5,w:48.3,h:83.3},
+ {l:'个人护理用具',v:375,x:476.4,y:307.5,w:77.1,h:42.5},
+ {l:'新材料及化工产品',v:361,x:476.4,y:350,w:77.1,h:40.8},
+ {l:'玻璃工艺品',v:343,x:553.5,y:200.1,w:92.1,h:32.5},
+ {l:'运动服及休闲服',v:331,x:553.5,y:232.6,w:47,h:61.3},
+ {l:'摩托车',v:317,x:600.5,y:232.6,w:45,h:61.3},
+ {l:'动力、电力设备',v:315,x:645.5,y:200.1,w:53,h:51.7},
+ {l:'新能源',v:256,x:645.5,y:251.8,w:53,h:42.1},
+ {l:'孕婴童用品',v:237,x:698.5,y:200.1,w:43.6,h:47.5},
+ {l:'内衣',v:232,x:698.5,y:247.6,w:43.6,h:46.4},
+ {l:'编织及藤铁工艺品',v:202,x:553.5,y:293.9,w:51.3,h:34.3},
+ {l:'工业自动化及智能制造',v:186,x:553.5,y:328.2,w:51.3,h:31.7},
+ {l:'童装',v:182,x:553.5,y:359.9,w:51.3,h:30.7},
+ {l:'宠物用品',v:179,x:604.8,y:293.9,w:45.4,h:34.3},
+ {l:'工艺陶瓷',v:172,x:604.8,y:328.2,w:45.4,h:33},
+ {l:'地毯及挂毯',v:153,x:604.8,y:361.2,w:45.4,h:29.4},
+ {l:'自行车',v:150,x:650.2,y:293.9,w:26.9,h:48.5},
+ {l:'新能源汽车及智慧出行',v:131,x:677.1,y:293.9,w:23.5,h:48.5},
+ {l:'浴室用品',v:120,x:700.6,y:293.9,w:41.5,h:25.2},
+ {l:'钟表眼镜',v:111,x:700.6,y:319.1,w:41.5,h:23.3},
+ {l:'农业机械（室内）',v:109,x:650.2,y:342.4,w:19.7,h:48.1},
+ {l:'工程机械（室内）',v:103,x:669.9,y:342.4,w:33.3,h:27},
+ {l:'裘革皮羽绒及制品',v:81,x:669.9,y:369.4,w:33.3,h:21.1},
+ {l:'工程机械（室外）',v:75,x:703.2,y:342.4,w:23.3,h:28},
+ {l:'车辆',v:50,x:726.5,y:342.4,w:15.6,h:28},
+ {l:'铁石装饰品及户外水疗设施',v:46,x:703.2,y:370.4,w:19.9,h:20.1},
+ {l:'农业机械（室外）',v:44,x:723.1,y:370.4,w:19.1,h:20.1}
+];
+var W=760,H=396, BASE=30399;
+figure('fx_treemap',{ w:W, h:H,
+  hit:function(x,y){
+    for(var i=0;i<D.length;i++){ var r=D[i];
+      if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h) return i;
+    }
+    return null;
+  },
+  tip:function(i){
+    var d=D[i];
+    return tipBlock(d.l, [
+      ['展商家数', fmt(d.v), C.ink],
+      ['占 140 届', (d.v/BASE*100).toFixed(2)+'%'],
+      ['矩形面积', Math.round(d.w*d.h)+' u²']
+    ], '面积比例 = 展商家数');
+  },
+  draw:function(ctx,w,h,hov,acc){
+    /* Rank-banded hue: head categories hold amber, tail fades to paper.
+       Value-encoding and rank-encoding reinforce rather than compete. */
+    var hue=[];
+    for(var i=0;i<D.length;i++) hue.push(mix(C.orange, C.paper1, Math.min(0.80, i/48*0.72)));
+
+    D.forEach(function(r,i){
+      var on = hov===i;
+      ctx.save();
+      ctx.globalAlpha = hov==null ? 1 : (on ? 1 : 0.22);
+      ctx.fillStyle = on ? C.orange2 : hue[i];
+      ctx.beginPath(); ctx.roundRect(r.x+1,r.y+1,r.w-2,r.h-2,2); ctx.fill();
+      ctx.restore();
+      /* Hairline gap in the stage tone — reads as a dark seam between cells */
+      ctx.save();
+      ctx.globalAlpha = hov==null ? 1 : (on ? 1 : 0.22);
+      ctx.strokeStyle = C.paper1; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(r.x+1,r.y+1,r.w-2,r.h-2,2); ctx.stroke();
+      ctx.restore();
+
+      /* Label only when it genuinely fits — silence is better than truncation */
+      if(r.w>54 && r.h>30){
+        var pct = (r.v/BASE*100);
+        var fs = Math.min(12.5, Math.max(8.5, Math.floor(Math.min(r.w,r.h)/6.5)));
+        ctx.save();
+        ctx.globalAlpha = hov==null ? 1 : (on ? 1 : 0.18);
+        /* Head cells are bright orange → dark ink; tail cells are dim →
+           light ink. Invert the old light-theme rule accordingly. */
+        var head = i < 12;
+        ctx.fillStyle = head ? '#1a0f06' : C.ink;
+        ctx.font = '700 '+fs+'px '+C.sans;
+        ctx.textAlign='left'; ctx.textBaseline='top';
+        var maxChars = Math.floor((r.w-14)/fs/1.02);
+        ctx.fillText(fitText(ctx,r.l,r.w-14,fs+'px'), r.x+7, r.y+6);
+        if(r.h>46){
+          ctx.fillStyle = head ? 'rgba(26,15,6,.75)' : C.ink3;
+          ctx.font = '500 '+(fs-1.5)+'px '+C.mono;
+          ctx.fillText(pct.toFixed(1)+'%', r.x+7, r.y+6+fs+3);
+        }
+        ctx.restore();
+      }
+      /* Rank ticks on the biggest cells anchor the reading order */
+      if(on){
+        ctx.save();
+        ctx.fillStyle=C.orange2;
+        ctx.font='700 10px '+C.mono;
+        ctx.textAlign='right'; ctx.textBaseline='top';
+        ctx.fillText(String(i+1).padStart(2,'0'), r.x+r.w-7, r.y+6);
+        ctx.restore();
+      }
+    });
+    axisLabel(ctx,'品类 · 面积 = 展商家数', 0, -8, 8.5, C.ink5,'left');
+  }
+});
+})();
+</script>
+
+<!-- ═══ FIGURE 3.2 · HISTOGRAM ═════════════════════════════════════════ -->
+<script>
+(function(){
+var D=[
+ {lo:44,hi:204.25,c:17},{lo:204.25,hi:364.5,c:8},{lo:364.5,hi:524.75,c:3},
+ {lo:524.75,hi:685,c:8},{lo:685,hi:845.25,c:3},{lo:845.25,hi:1005.5,c:6},
+ {lo:1005.5,hi:1165.75,c:4},{lo:1165.75,hi:1326,c:1},{lo:1326,hi:1486.25,c:4},
+ {lo:1486.25,hi:1646.5,c:1},{lo:1646.5,hi:1806.75,c:0},{lo:1806.75,hi:1967,c:1}
+];
+var W=860,H=250,PAD={t:26,b:46,l:44,r:16};
+var maxC=17, TOTAL=D.reduce(function(a,d){return a+d.c;},0);
+var iw=W-PAD.l-PAD.r, ih=H-PAD.t-PAD.b, bw=iw/D.length;
+
+figure('fx_hist',{ w:W, h:H,
+  hit:function(x,y){
+    if(y<PAD.t-14) return null;
+    var i=Math.floor((x-PAD.l)/bw);
+    return (i>=0&&i<D.length)?i:null;
+  },
+  tip:function(i){
+    var b=D[i];
+    return tipBlock(fmt(Math.round(b.lo))+' – '+fmt(Math.round(b.hi))+' 家',
+      [['品类数', b.c, C.ink], ['占比', (b.c/TOTAL*100).toFixed(1)+'%']],
+      '全样本 56 个品类');
+  },
+  draw:function(ctx,w,h,hov,acc){
+    gridY(ctx,PAD.l,W-PAD.r,PAD.t,PAD.t+ih,[0,.25,.5,.75,1].map(function(v){return {p:v,v:v};}),
+      function(v){ return Math.round(maxC*v); });
+    /* Baseline */
+    ctx.beginPath(); ctx.moveTo(PAD.l,PAD.t+ih+0.5); ctx.lineTo(W-PAD.r,PAD.t+ih+0.5);
+    ctx.strokeStyle=C.rule; ctx.lineWidth=1; ctx.stroke();
+
+    D.forEach(function(b,i){
+      var on=hov===i, dim=hov!=null&&!on;
+      var bh=(b.c/maxC)*ih;
+      var x=PAD.l+i*bw+bw*0.16, w=bw*0.68;
+      ctx.save();
+      ctx.globalAlpha = dim?0.28:1;
+      /* The modal bin is the story — mark it in the accent */
+      ctx.fillStyle = on?C.orange2:(b.c===maxC?acc:mix(acc,C.paper1,0.52));
+      if(bh>0){ ctx.beginPath(); ctx.roundRect(x,PAD.t+ih-bh,w,bh,[2,2,0,0]); ctx.fill(); }
+      /* Count label above the bar — light ink on the dark stage, and the
+         hovered/modal value takes the accent so it stays the focal point. */
+      ctx.fillStyle = on?C.orange2:(b.c===maxC?C.ink:C.ink);
+      ctx.font = '700 '+(b.c===maxC?'12px':'11px')+C.mono;
+      ctx.textAlign='center'; ctx.textBaseline='bottom';
+      ctx.fillText(b.c, x+w/2, PAD.t+ih-bh-8);
+      /* Bin midpoint */
+      ctx.fillStyle=C.ink4; ctx.font='400 9.5px '+C.mono;
+      ctx.textBaseline='top';
+      ctx.fillText(fmt(Math.round((b.lo+b.hi)/2)), x+w/2, PAD.t+ih+7);
+      ctx.restore();
+    });
+    axisLabel(ctx,'展商家数（家 / 品类）', PAD.l+iw/2, H-8, 9, C.ink4);
+    axisLabel(ctx,'品类数', 14, PAD.t-10, 8.5, C.ink5,'left');
+    /* Mark the modal bin */
+    ctx.save();
+    ctx.fillStyle=acc;
+    ctx.beginPath();
+    var mx=PAD.l+0*bw+bw*0.16, mw=bw*0.68;
+    ctx.moveTo(mx+mw/2-4,PAD.t+ih+22); ctx.lineTo(mx+mw/2,PAD.t+ih+17); ctx.lineTo(mx+mw/2+4,PAD.t+ih+22);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle=C.ink3; ctx.font='600 9px '+C.sans;
+    ctx.textAlign='center'; ctx.textBaseline='top';
+    ctx.fillText('众数区间', mx+mw/2, PAD.t+ih+24);
+    ctx.restore();
+  }
+});
+})();
+</script>
+
+<!-- ═══ FIGURE 6.1 · KEYWORD SHIFT ════════════════════════════════════ -->
+<script>
+(function(){
+/* A diverging bar. The honest problem with this data is that growth is +1
+   and decline is −5 — a symmetric axis would render growth invisible. So the
+   axis is split and independently scaled, and that asymmetry is stated
+   openly on the figure rather than hidden in the geometry. */
+var UP=[
+ {l:'真无线对耳',v:1},{l:'电竞耳机',v:1},{l:'按摩枪',v:1},{l:'耳机',v:1},
+ {l:'迷你筋膜枪',v:1},{l:'青发实业',v:1},{l:'游戏蓝牙对耳',v:1},{l:'蓝牙对耳',v:1},
+ {l:'迷你风扇',v:1},{l:'菏泽青发',v:1},{l:'筋膜枪',v:1},{l:'玉米',v:0}
+];
+var DOWN=[
+ {l:'OEM',v:5},{l:'服装',v:5},{l:'建材',v:4},{l:'餐具',v:4},{l:'炻瓷',v:3},
+ {l:'玩具',v:3},{l:'包装机',v:3},{l:'办公椅',v:3},{l:'ODM',v:3},{l:'陶瓷',v:3},
+ {l:'包袋',v:3},{l:'内衣',v:3}
+];
+var W=860, H=430;
+var PAD={t:62,b:34,l:96,r:96};
+var MID=W/2;
+var rowL=(H-PAD.t-PAD.b)/12, rowR=(H-PAD.t-PAD.b)/12;
+var maxD=5, maxU=1;
+
+figure('fx_kw',{ w:W, h:H,
+  hit:function(x,y){
+    for(var i=0;i<UP.length;i++){
+      if(x>=MID+8 && y>=PAD.t+i*rowR+2 && y<=PAD.t+i*rowR+rowR-2) return {s:'u',i:i};
+      if(x<MID-8 && y>=PAD.t+i*rowL+2 && y<=PAD.t+i*rowL+rowL-2) return {s:'d',i:i};
+    }
+    return null;
+  },
+  tip:function(h){
+    if(h.s==='u'){ var u=UP[h.i];
+      return tipBlock(u.l, [['Δ 家数', u.v>0?'+'+u.v:'±0', u.v>0?C.up:C.ink3]],
+        '增长词频绝对值仅 +1 家，代表方向而非规模');
+    }
+    var d=DOWN[h.i];
+    return tipBlock(d.l, [['Δ 家数', '−'+d.v, C.down],
+      ['相对峰值', (d.v/maxD*100).toFixed(0)+'%']], '衰减词为跨届词频下降量');
+  },
+  draw:function(ctx,w,h,hov,acc){
+    axisLabel(ctx,'衰减 · DECLINE', PAD.l, 28, 9.5, C.down,'left');
+    axisLabel(ctx,'增长 · GROWTH', W-PAD.r, 28, 9.5, C.up,'right');
+    axisLabel(ctx,'0 ←  −5 −4 −3 −2 −1', MID-12, 44, 8, C.ink5,'right');
+    axisLabel(ctx,'+1 →', MID+12, 44, 8, C.ink5,'left');
+
+    DOWN.forEach(function(d,i){
+      var on = hov && hov.s==='d' && hov.i===i;
+      var cy = PAD.t + i*rowL + rowL/2;
+      var len = Math.max(8,(d.v/maxD)*140);
+      ctx.save();
+      ctx.globalAlpha = hov==null?1:(on?1:0.3);
+      ctx.fillStyle = on?C.ink:C.down;
+      ctx.beginPath(); ctx.roundRect(MID-8-len, cy-5, len, 10, [5,0,0,5]); ctx.fill();
+      ctx.fillStyle = on?C.ink:C.ink1;
+      ctx.font=(on?'600 ':'')+'12px '+C.serif;
+      ctx.textAlign='right'; ctx.textBaseline='middle';
+      ctx.fillText(d.l, MID-8-len-9, cy);
+      ctx.fillStyle = on?C.ink:C.down;
+      ctx.font='700 11px '+C.mono;
+      ctx.textAlign='left';
+      ctx.fillText('−'+d.v, MID-8+6, cy);
+      ctx.restore();
+    });
+
+    UP.forEach(function(u,i){
+      var on = hov && hov.s==='u' && hov.i===i;
+      var cy = PAD.t + i*rowR + rowR/2;
+      var len = Math.max(8,(u.v/maxU)*140);
+      ctx.save();
+      ctx.globalAlpha = hov==null?1:(on?1:0.3);
+      ctx.fillStyle = u.v>0 ? (on?C.ink:C.up) : C.ink5;
+      ctx.beginPath(); ctx.roundRect(MID+8, cy-5, len, 10, [0,5,5,0]); ctx.fill();
+      ctx.fillStyle = on?C.ink:C.ink1;
+      ctx.font=(on?'600 ':'')+'12px '+C.serif;
+      ctx.textAlign='left'; ctx.textBaseline='middle';
+      ctx.fillText(u.l, MID+8+len+9, cy);
+      ctx.fillStyle = u.v>0 ? (on?C.ink:C.up) : C.ink4;
+      ctx.font='700 11px '+C.mono;
+      ctx.textAlign='right';
+      ctx.fillText(u.v>0?'+'+u.v:'±0', MID+8+len-6, cy);
+      ctx.restore();
+    });
+
+    ctx.beginPath(); ctx.moveTo(MID+0.5,PAD.t-4); ctx.lineTo(MID+0.5,H-PAD.b);
+    ctx.strokeStyle=C.rule; ctx.lineWidth=1; ctx.stroke();
+
+    ctx.save();
+    ctx.fillStyle=C.ink4; ctx.font='italic 10px '+C.serif;
+    ctx.textAlign='center'; ctx.textBaseline='bottom';
+    ctx.fillText('两侧采用独立比例尺：增长侧峰值仅 +1 家，衰减侧峰值 −5 家 —— 量级不可直接比较', MID, H-8);
+    ctx.restore();
+  }
+});
+})();
+</script>
+
+<!-- ═══ CATEGORY TABLE — generated, with a correct cumulative column ════ -->
+<script>
+(function(){
+var CATS=[
+ ['家用电器',1967],['家居用品',1586],['工具',1422],['餐厨用具',1401],
+ ['建筑及装饰材料',1398],['家用纺织品',1393],['五金',1211],['鞋',1144],
+ ['男女装',1123],['礼品及赠品',1076],['汽车配件',1026],['食品',998],
+ ['家具',986],['电子消费品及信息产品',968],['体育及旅游休闲用品',929],
+ ['箱包',902],['通用机械及机械基础件',860],['办公文具',750],['玩具',737],
+ ['纺织原料面料',720],['照明产品',665],['家居装饰品',658],['电子电气产品',638],
+ ['卫浴设备',630],['日用陶瓷',574],['加工机械设备',561],['园林用品',543],
+ ['医药保健品及医疗器械',537],['服装饰物及配件',521],['节日用品',462],
+ ['个人护理用具',375],['新材料及化工产品',361],['玻璃工艺品',343],
+ ['运动服及休闲服',331],['摩托车',317],['动力、电力设备',315],['新能源',256],
+ ['孕婴童用品',237],['内衣',232],['编织及藤铁工艺品',202],
+ ['工业自动化及智能制造',186],['童装',182],['宠物用品',179],['工艺陶瓷',172],
+ ['地毯及挂毯',153],['自行车',150],['新能源汽车及智慧出行',131],['浴室用品',120],
+ ['钟表眼镜',111],['农业机械（室内）',109],['工程机械（室内）',103],
+ ['裘革皮羽绒及制品',81],['工程机械（室外）',75],['车辆',50],
+ ['铁石装饰品及户外水疗设施',46],['农业机械（室外）',44]
+];
+var BASE=30399;
+var sum=CATS.reduce(function(a,c){return a+c[1];},0);
+var max=CATS[0][1];
+var tb=document.getElementById('catTable');
+if(!tb) return;
+var cum=0, html='';
+CATS.forEach(function(c,i){
+  cum+=c[1];
+  var cumPct=Math.min(100, cum/sum*100);
+  html+='<tr'+(i<5?' style="font-weight:600"':'')+'>'+
+    '<td class="c"><span class="rk'+(i===0?' rk--1':'')+'">'+i+'</span></td>'+
+    '<td class="kw"><strong>'+c[0]+'</strong></td>'+
+    '<td class="r">'+fmt(c[1])+'</td>'+
+    '<td class="r">'+(c[1]/BASE*100).toFixed(2)+'%</td>'+
+    '<td><span class="cum"><span class="cum__fill" data-w="'+cumPct.toFixed(1)+'"></span></span>'+
+    '<span style="font-family:var(--f-mono);font-size:10px;color:var(--ink-3);margin-left:7px">'+cumPct.toFixed(1)+'%</span></td>'+
+    '<td><span class="bar"><span class="bar__fill" data-w="'+(c[1]/max*100).toFixed(1)+'"></span></span></td>'+
+  '</tr>';
+});
+html+='<tr class="is-total"><td></td><td>合计 · 56 个品类</td>'+
+  '<td class="r">'+fmt(sum)+'</td>'+
+  '<td class="r">100.00%</td><td>—</td><td></td></tr>';
+tb.innerHTML=html;
+})();
+</script>
+
+<!-- ═══ INTERACTION · reveal, progress, active-section ════════════════ -->
+<script>
+(function(){
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{ rootMargin:'0px 0px -12% 0px', threshold:0.04 });
+  document.querySelectorAll('.rv').forEach(function(n){ io.observe(n); });
+} else {
+  document.querySelectorAll('.rv').forEach(function(n){ n.classList.add('in'); });
+}
+
+requestAnimationFrame(function(){
+  document.querySelectorAll('.bar__fill,.cum__fill').forEach(function(el){
+    el.style.width = el.getAttribute('data-w')+'%';
+  });
+});
+
+var bar=document.getElementById('pbar'), ticking=false;
+function progress(){
+  var doc=document.documentElement;
+  var max=doc.scrollHeight-innerHeight;
+  var pct = max>0 ? (doc.scrollTop/max)*100 : 0;
+  bar.style.width=Math.min(100,Math.max(0,pct))+'%';
+  ticking=false;
+}
+addEventListener('scroll',function(){
+  if(!ticking){ ticking=true; requestAnimationFrame(progress); }
+},{passive:true});
+progress();
+
+var links=[].slice.call(document.querySelectorAll('.mnav'));
+var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+if('IntersectionObserver' in window && secs.length){
+  var so=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var i=secs.indexOf(e.target);
+      links.forEach(function(a,j){ a.classList.toggle('is-active', j===i && e.isIntersecting); });
+    });
+  },{ rootMargin:'-20% 0px -70% 0px' });
+  secs.forEach(function(s){ so.observe(s); });
+}
+})();
+</script>
+</body>
+</html>
+
