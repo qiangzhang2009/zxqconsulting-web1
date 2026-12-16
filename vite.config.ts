@@ -17,15 +17,14 @@ import { visualizer } from "rollup-plugin-visualizer"
 // 按包大小切分，避免大依赖混入主 bundle
 const manualChunks = (id: string): string | undefined => {
   if (!id.includes('node_modules')) return undefined;
-  const pkg = (name:string)=> id.includes(`/node_modules/${name}/`)&& !id.includes(`/node_modules/${name}/node_modules/`);
-  // react only exact packages (avoid matching react-* libs into vendor-react)
-  if (pkg('react')||pkg('react-dom')||pkg('scheduler')) return 'vendor-react';
-  if (pkg('react-router-dom')||pkg('react-router')) return 'vendor-router';
+  // NOTE: react/react-dom/react-router/i18next are intentionally NOT manual-chunked.
+  // Splitting react-i18next (which imports react) away from react creates a
+  // vendor-react <-> vendor-i18n circular chunk -> React undefined at runtime.
+  // Let Rollup place shared deps automatically; only split heavy leaf libs.
   if (id.includes('/node_modules/gsap')) return 'vendor-gsap';
-  if (pkg('i18next')||pkg('react-i18next')||pkg('i18next-http-backend')||pkg('i18next-browser-languagedetector')) return 'vendor-i18n';
   if (id.includes('/node_modules/lucide-react')) return 'vendor-lucide';
   if (id.includes('/node_modules/@radix-ui/')) return 'vendor-radix';
-  if (pkg('recharts')) return 'vendor-charts';
+  if (id.includes('/node_modules/recharts')) return 'vendor-charts';
   if (id.includes('/node_modules/matter-js')) return 'vendor-matter';
   return undefined;
 };

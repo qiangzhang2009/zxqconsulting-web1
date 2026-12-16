@@ -30,23 +30,35 @@
     "china-global-framework-2026",
     "tcm-overseas-full-2026",
     "muse-ai-rise-2026",
-    "duanju-overseas-monetization-2026"
+    "duanju-overseas-monetization-2026",
+    "linqingxuan-overseas-2026",
+    "germany-consumer-persona-tcm-2026",
+    "canton-fair-140-exhibitors-2026"
   ],
   "requiredChunks": [
     {
-      "name": "vendor-react",
-      "glob": "dist/assets/vendor-react-*.js",
-      "mustContainAny": ["react", "jsx"]
-    },
-    {
       "name": "vendor-gsap",
       "glob": "dist/assets/vendor-gsap-*.js",
-      "mustContainAny": ["gsap", "ScrollTrigger"]
+      "mustContainAny": [
+        "gsap",
+        "ScrollTrigger"
+      ]
     },
     {
       "name": "index-bundle",
       "glob": "dist/assets/index-*.js",
-      "mustContainAny": ["react", "jsx"]
+      "mustContainAny": [
+        "react",
+        "jsx"
+      ]
+    },
+    {
+      "name": "vendor-radix",
+      "glob": "dist/assets/vendor-radix-*.js",
+      "mustContainAny": [
+        "radix",
+        "Dialog"
+      ]
     }
   ],
   "deployTargets": {
