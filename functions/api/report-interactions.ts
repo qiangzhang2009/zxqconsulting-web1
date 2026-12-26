@@ -54,7 +54,11 @@ function getGeoFromCf(request: Request) {
   };
 }
 
+// Per-isolate memo: see report-comments.ts — indexes now live in migrations/003.
+const _ensured = new WeakSet<D1Database>();
 function ensureTable(DB: D1Database): Promise<void> {
+  if (_ensured.has(DB)) return Promise.resolve();
+  _ensured.add(DB);
   return DB.prepare(
     `CREATE TABLE IF NOT EXISTS report_interactions (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -76,7 +80,10 @@ function ensureTable(DB: D1Database): Promise<void> {
   ).run().then(() => undefined);
 }
 
+const _indexed = new WeakSet<D1Database>();
 function ensureIndexes(DB: D1Database): Promise<void> {
+  if (_indexed.has(DB)) return Promise.resolve();
+  _indexed.add(DB);
   return DB.batch([
     DB.prepare(`CREATE INDEX IF NOT EXISTS idx_ri_report ON report_interactions(report_id, event_type)`),
     DB.prepare(`CREATE INDEX IF NOT EXISTS idx_ri_created ON report_interactions(created_at)`),

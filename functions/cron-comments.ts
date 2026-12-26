@@ -129,15 +129,8 @@ async function processUnrepliedComments(env: Env): Promise<{processed: number; f
     return { processed: 0, failed: 0 };
   }
 
-  // Test DB connectivity
-  try {
-    const testQuery = await env.DB.prepare('SELECT COUNT(*) as cnt FROM comments').first();
-    console.log('[Cron] DB test query result:', JSON.stringify(testQuery));
-  } catch (e) {
-    console.error('[Cron] DB test query failed:', (e as Error).message);
-    return { processed: 0, failed: 0 };
-  }
-
+  /* 不再为“测试连接”每分钟执行 SELECT COUNT(*) FROM comments。
+     那条语句会造成整表扫描，是 D1 免费层读取额度被耗尽的主因。 */
   // Find comments without replies
   try {
     const commentsResult = await env.DB.prepare(`

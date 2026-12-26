@@ -4,8 +4,12 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With, Accept, Origin',
 };
 
+/* 公开评论列表短缓存：同一排序/分页在 30 秒内复用，避免首页重复扫描 D1。 */
+const LIST_CACHE_MS = 30_000;
+const listCache = new Map<string, { at: number; data: Record<string, unknown> }>();
+
 const ok = (data: unknown, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
+  new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=15', ...corsHeaders } });
 const err = (msg: string, status = 500) =>
   new Response(JSON.stringify({ error: msg }), { status, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
 
@@ -61,26 +65,34 @@ export async function onRequest(context: { request: Request; env: Env; ctx: Exec
 
   if (method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
 
-  // GET /api/comments
+  // GET /api/comments（短缓存 + 不逐页全表 COUNT）
   if (path === '/api/comments' && method === 'GET') {
     if (!env.zxqconsulting_comments) return ok({ success: true, comments: [], total: 0, totalPages: 0 });
     const sort = url.searchParams.get('sort') || 'latest';
     const order = sort === 'popular' ? 'likes DESC' : 'timestamp DESC';
     const limit = Math.min(parseInt(url.searchParams.get('limit') || '20'), 100);
-    const page = parseInt(url.searchParams.get('page') || '1');
-    const offset = (page - 1) * limit;
+    const page = Math.max(1, parseInt(url.searchParams.get('page') || '1') || 1);
+    const cacheKey = `comments:${sort}:${limit}:${page}`;
+    const now = Date.now();
+    const cached = listCache.get(cacheKey);
+    if (cached && now - cached.at < LIST_CACHE_MS) {
+      return ok({ ...cached.data, _cache: 'hit' });
+    }
     try {
-      const countResult = await env.zxqconsulting_comments
-        .prepare(`SELECT COUNT(*) as cnt FROM comments WHERE status = 'approved'`)
-        .first() as { cnt: number } | null;
-      const total = countResult?.cnt || 0;
       const results = await env.zxqconsulting_comments
         .prepare(`SELECT id, user_name, user_email, content, timestamp, likes, liked_by, replies, status, geo_country, geo_region, geo_city, lang FROM comments WHERE status = 'approved' ORDER BY ${order} LIMIT ? OFFSET ?`)
-        .bind(limit, offset)
+        .bind(limit, (page - 1) * limit)
         .all();
-      const totalPages = Math.ceil(total / limit);
-      return ok({ success: true, comments: results.results || [], total, totalPages });
+      /* 用多取一页探测“是否还有下一页”，避免每次请求都扫描全表计算 COUNT(*)。
+         total 保留兼容字段：第一页有下一页时至少要 2 页，否则就是当前页条数。 */
+      const rows = results.results || [];
+      const hasMore = rows.length === limit;
+      const total = hasMore ? page * limit + 1 : (page - 1) * limit + rows.length;
+      const data = { success: true, comments: hasMore ? rows.slice(0, limit) : rows, total, totalPages: Math.ceil(total / limit), hasMore };
+      listCache.set(cacheKey, { at: now, data });
+      return ok(data);
     } catch (e: unknown) {
+      if (cached) return ok({ ...cached.data, _cache: 'stale', _error: (e as Error).message });
       return ok({ success: true, comments: [], total: 0, totalPages: 0, _error: (e as Error).message });
     }
   }
@@ -109,6 +121,7 @@ export async function onRequest(context: { request: Request; env: Env; ctx: Exec
         ctx?.waitUntil?.(triggerAiReply(env, id, body.content, lang));
       }
 
+      listCache.clear();
       return ok({ success: true, id, timestamp }, 201);
     } catch (e: unknown) { return err((e as Error).message, 500); }
   }
@@ -133,6 +146,7 @@ export async function onRequest(context: { request: Request; env: Env; ctx: Exec
       await env.zxqconsulting_comments.prepare('UPDATE comments SET likes = ?, liked_by = ? WHERE id = ?')
         .bind(newLikes, JSON.stringify(likedBy), id).run();
 
+      listCache.clear();
       return ok({ success: true, liked: idx < 0, likes: newLikes });
     } catch (e: unknown) { return err((e as Error).message, 500); }
   }

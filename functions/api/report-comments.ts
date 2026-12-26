@@ -53,7 +53,12 @@ async function hashIp(ip: string, ua: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Per-isolate memo: CREATE TABLE/INDEX IF NOT EXISTS still costs D1 read+write metering
+// on every request; run once per isolate instead. Indexes are applied in migrations/003.
+const _ensured = new WeakSet<D1Database>();
 function ensureTable(DB: D1Database): Promise<void> {
+  if (_ensured.has(DB)) return Promise.resolve();
+  _ensured.add(DB);
   return DB.prepare(
     `CREATE TABLE IF NOT EXISTS report_comments (
        id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,7 +77,10 @@ function ensureTable(DB: D1Database): Promise<void> {
   ).run().then(() => undefined);
 }
 
+const _indexed = new WeakSet<D1Database>();
 function ensureIndexes(DB: D1Database): Promise<void> {
+  if (_indexed.has(DB)) return Promise.resolve();
+  _indexed.add(DB);
   return DB.batch([
     DB.prepare(`CREATE INDEX IF NOT EXISTS idx_rc_report ON report_comments(report_id, created_at)`),
     DB.prepare(`CREATE INDEX IF NOT EXISTS idx_rc_ip ON report_comments(ip_hash, created_at)`),

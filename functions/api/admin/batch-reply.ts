@@ -196,27 +196,32 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
 }
 
 export async function onRequestGet(context: { request: Request; env: Env }) {
-  const session = await verifySession({ request: context.request, env });
+  const session = await verifySession({ request: context.request, env: context.env });
   if (!session) return new Response(JSON.stringify({ error: 'Unauthorized' }), {
     status: 401,
     headers: { 'Content-Type': 'application/json', ...corsHeaders }
   });
 
-  const DB = getDB(env);
+  const DB = getDB(context.env);
   if (!DB) {
     return new Response(JSON.stringify({ missing_replies: 0, warning: 'D1 database binding not configured' }), {
       headers: { 'Content-Type': 'application/json', ...corsHeaders }
     });
   }
 
+  /* 最多探测 101 条：后台只需要展示“是否有待回复”及数量级，
+     避免每次打开管理页都扫描整张评论表。 */
   const result = await DB.prepare(`
-    SELECT COUNT(*) as cnt FROM comments
+    SELECT id FROM comments
     WHERE status = 'approved'
       AND (replies IS NULL OR replies = '' OR replies = '[]')
-  `).first() as { cnt: number };
+    LIMIT 101
+  `).all();
 
+  const count = result.results?.length || 0;
   return new Response(JSON.stringify({
-    missing_replies: result?.cnt || 0
+    missing_replies: count > 100 ? '100+' : count,
+    has_more: count > 100
   }), {
     headers: { 'Content-Type': 'application/json', ...corsHeaders }
   });
