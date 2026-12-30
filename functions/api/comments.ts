@@ -1,3 +1,5 @@
+import { computePagination, probeLimit, slicePage } from '../_lib/commentsPagination';
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': 'https://www.zxqconsulting.com',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
@@ -7,6 +9,10 @@ const corsHeaders = {
 /* 公开评论列表短缓存：同一排序/分页在 30 秒内复用，避免首页重复扫描 D1。 */
 const LIST_CACHE_MS = 30_000;
 const listCache = new Map<string, { at: number; data: Record<string, unknown> }>();
+/* 精确总数短缓存：COUNT(*) 走 status 索引，但仍按分钟级缓存，避免每请求全表计数。
+   历史教训：不得用“本页满页即猜 total”冒充总数——那会把 993 条显示成 21 条。 */
+const TOTAL_CACHE_MS = 60_000;
+let totalCache: { at: number; total: number } | null = null;
 
 const ok = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=15', ...corsHeaders } });
@@ -79,16 +85,29 @@ export async function onRequest(context: { request: Request; env: Env; ctx: Exec
       return ok({ ...cached.data, _cache: 'hit' });
     }
     try {
+      const offset = (page - 1) * limit;
+      /* 精确总数：走 (status, timestamp) 索引的 COUNT，60 秒内复用。
+         失败时回退到 limit+1 探针推断（见 _lib/commentsPagination），
+         绝不能再用“满页即 total=page*limit+1”冒充真实总数。 */
+      let exactTotal: number | null = null;
+      if (totalCache && now - totalCache.at < TOTAL_CACHE_MS) {
+        exactTotal = totalCache.total;
+      } else {
+        try {
+          const counted = await env.zxqconsulting_comments
+            .prepare(`SELECT COUNT(*) AS cnt FROM comments WHERE status = 'approved'`)
+            .first() as { cnt: number } | null;
+          exactTotal = counted?.cnt ?? 0;
+          totalCache = { at: now, total: exactTotal };
+        } catch { exactTotal = null; }
+      }
       const results = await env.zxqconsulting_comments
         .prepare(`SELECT id, user_name, user_email, content, timestamp, likes, liked_by, replies, status, geo_country, geo_region, geo_city, lang FROM comments WHERE status = 'approved' ORDER BY ${order} LIMIT ? OFFSET ?`)
-        .bind(limit, (page - 1) * limit)
+        .bind(probeLimit(limit), offset)
         .all();
-      /* 用多取一页探测“是否还有下一页”，避免每次请求都扫描全表计算 COUNT(*)。
-         total 保留兼容字段：第一页有下一页时至少要 2 页，否则就是当前页条数。 */
       const rows = results.results || [];
-      const hasMore = rows.length === limit;
-      const total = hasMore ? page * limit + 1 : (page - 1) * limit + rows.length;
-      const data = { success: true, comments: hasMore ? rows.slice(0, limit) : rows, total, totalPages: Math.ceil(total / limit), hasMore };
+      const pg = computePagination({ page, limit, rowsReceived: rows.length, exactTotal });
+      const data = { success: true, comments: slicePage(rows, limit), total: pg.total, totalPages: pg.totalPages, hasMore: pg.hasMore };
       listCache.set(cacheKey, { at: now, data });
       return ok(data);
     } catch (e: unknown) {
@@ -122,6 +141,7 @@ export async function onRequest(context: { request: Request; env: Env; ctx: Exec
       }
 
       listCache.clear();
+      totalCache = null;
       return ok({ success: true, id, timestamp }, 201);
     } catch (e: unknown) { return err((e as Error).message, 500); }
   }
